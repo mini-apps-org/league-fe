@@ -34,6 +34,30 @@ export const isSessionPageSize = (value: number): value is SessionPageSize => {
   return SESSION_PAGE_SIZES.some((size) => size === value);
 };
 
+const PAGE_SIZE_PARAM = 'limit';
+
+// Same rule as the filters: an unknown size in a hand-edited URL falls back to the default.
+export const parseSessionPageSize = (params: URLSearchParams): SessionPageSize => {
+  const pageSize = Number(params.get(PAGE_SIZE_PARAM));
+
+  return isSessionPageSize(pageSize) ? pageSize : DEFAULT_SESSION_PAGE_SIZE;
+};
+
+// The default size stays out of the URL, like the default sort.
+export const writeSessionPageSize = (
+  params: URLSearchParams,
+  pageSize: SessionPageSize,
+): URLSearchParams => {
+  const next = new URLSearchParams(params);
+  if (pageSize === DEFAULT_SESSION_PAGE_SIZE) {
+    next.delete(PAGE_SIZE_PARAM);
+  } else {
+    next.set(PAGE_SIZE_PARAM, String(pageSize));
+  }
+
+  return next;
+};
+
 // Every session in the default order, for the stats, the nav badge, the year options and the
 // form's checks. The table loads its own pages.
 export const ALL_SESSIONS: SessionListParams = { sort: DEFAULT_SESSION_SORT };

@@ -1,6 +1,11 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 
-import { DEFAULT_SESSION_PAGE_SIZE, type SessionPageSize } from '@/lib/session-filters';
+import {
+  parseSessionPageSize,
+  type SessionPageSize,
+  writeSessionPageSize,
+} from '@/lib/session-filters';
 import type { SessionListParams } from '@/types/sessions';
 
 export interface SessionPagination {
@@ -23,9 +28,11 @@ interface CursorStack {
 
 // league-be pages by cursor, so the way back is the cursors used to get here. They belong to
 // one set of filters, sort and page size: a change to any of them returns to the first page
-// instead of reusing a cursor from another ordering or a page of another length.
+// instead of reusing a cursor from another ordering or a page of another length. The page size
+// is in the URL; the cursors are not, since Previous needs the whole stack of them.
 export const useSessionPagination = (filters: SessionListParams): SessionPagination => {
-  const [pageSize, setPageSize] = useState<SessionPageSize>(DEFAULT_SESSION_PAGE_SIZE);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const pageSize = parseSessionPageSize(searchParams);
   const stackKey = JSON.stringify({ filters, pageSize });
   const [stack, setStack] = useState<CursorStack>({ stackKey, cursors: [] });
   const cursors = stack.stackKey === stackKey ? stack.cursors : [];
@@ -42,6 +49,15 @@ export const useSessionPagination = (filters: SessionListParams): SessionPaginat
     setStack({ stackKey, cursors: [] });
   };
 
+  const changePageSize = (nextPageSize: SessionPageSize): void => {
+    setSearchParams(
+      (current) => {
+        return writeSessionPageSize(current, nextPageSize);
+      },
+      { replace: true },
+    );
+  };
+
   return {
     cursor: cursors.at(-1),
     pageSize,
@@ -50,6 +66,6 @@ export const useSessionPagination = (filters: SessionListParams): SessionPaginat
     goToNextPage,
     goToPreviousPage,
     goToFirstPage,
-    changePageSize: setPageSize,
+    changePageSize,
   };
 };
