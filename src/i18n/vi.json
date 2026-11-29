@@ -249,8 +249,8 @@
         "starts_on": "Bắt đầu sớm nhất",
         "name": "Tên A–Z",
         "-name": "Tên Z–A",
-        "-season_year": "Năm, mới nhất trước",
-        "season_year": "Năm, cũ nhất trước"
+        "-session_year": "Năm, mới nhất trước",
+        "session_year": "Năm, cũ nhất trước"
       },
       "columns": {
         "name": "Tên",
@@ -322,7 +322,7 @@
           "nameTooLong": "Tên dài tối đa 60 ký tự.",
           "duplicateName": "Đã có mùa giải trùng tên này.",
           "type": "Chọn loại mùa giải.",
-          "seasonYear": "Nhập năm gồm 4 chữ số, từ 2000 đến 2100.",
+          "sessionYear": "Nhập năm gồm 4 chữ số, từ 2000 đến 2100.",
           "startsOn": "Chọn ngày bắt đầu.",
           "endsOn": "Chọn ngày kết thúc.",
           "endsBeforeStart": "Ngày kết thúc phải bằng hoặc sau ngày bắt đầu."

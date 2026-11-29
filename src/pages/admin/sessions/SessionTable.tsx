@@ -107,7 +107,7 @@ export const SessionTable = ({
             <TableHead>{t('admin.sessions.columns.type')}</TableHead>
             <SortableHead
               label={t('admin.sessions.columns.year')}
-              column="season_year"
+              column="session_year"
               sort={sort}
               onSortChange={onSortChange}
             />
@@ -151,7 +151,7 @@ export const SessionTable = ({
               <TableCell className="max-md:hidden">
                 {t(`admin.sessions.type.${session.session_type}`)}
               </TableCell>
-              <TableCell className="tabular max-md:hidden">{session.season_year}</TableCell>
+              <TableCell className="tabular max-md:hidden">{session.session_year}</TableCell>
               <TableCell className={cn(MOBILE_CELL, 'text-muted-foreground max-md:col-start-1')}>
                 {formatDateRange(session.starts_on, session.ends_on)}
               </TableCell>

@@ -12,7 +12,7 @@ const SESSION_WIRE = {
   league_id: 'league-1',
   name: 'Spring 2027',
   session_type: 'SPRING',
-  season_year: 2027,
+  session_year: 2027,
   starts_on: '2027-01-10',
   ends_on: '2027-04-30',
   status: 'DRAFT',
@@ -61,12 +61,16 @@ describe('LeagueAdminAPI sessions', () => {
 
     const sessions = await LeagueAdminAPI.fetchSessions({
       session_type: 'SPRING',
-      season_year: 2027,
+      session_year: 2027,
       sort: '-starts_on',
     });
 
-    expect(search).toBe('?session_type=SPRING&season_year=2027&sort=-starts_on&limit=200');
-    expect(sessions[0]).toMatchObject({ session_type: 'SPRING', season_year: 2027, week_count: 0 });
+    expect(search).toBe('?session_type=SPRING&session_year=2027&sort=-starts_on&limit=200');
+    expect(sessions[0]).toMatchObject({
+      session_type: 'SPRING',
+      session_year: 2027,
+      week_count: 0,
+    });
   });
 
   it('follows next_cursor until the last page', async () => {
@@ -127,7 +131,7 @@ describe('LeagueAdminAPI sessions', () => {
     const created = await LeagueAdminAPI.createSession({
       name: 'Spring 2027',
       session_type: 'SPRING',
-      season_year: 2027,
+      session_year: 2027,
       starts_on: '2027-01-10',
       ends_on: '2027-04-30',
     });
@@ -135,7 +139,7 @@ describe('LeagueAdminAPI sessions', () => {
     expect(getBody()).toStrictEqual({
       name: 'Spring 2027',
       session_type: 'SPRING',
-      season_year: 2027,
+      session_year: 2027,
       starts_on: '2027-01-10',
       ends_on: '2027-04-30',
     });

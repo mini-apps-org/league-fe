@@ -17,7 +17,7 @@ const SESSION_FORM_ERRORS = [
   'nameTooLong',
   'duplicateName',
   'type',
-  'seasonYear',
+  'sessionYear',
   'startsOn',
   'endsOn',
   'endsBeforeStart',
@@ -39,11 +39,11 @@ export const sessionFormSchema = z
       .min(NAME_MIN_LENGTH, 'nameTooShort')
       .max(NAME_MAX_LENGTH, 'nameTooLong'),
     session_type: z.enum(SESSION_TYPES, { error: 'type' }),
-    season_year: z
+    session_year: z
       .string()
-      .regex(/^\d{4}$/, 'seasonYear')
+      .regex(/^\d{4}$/, 'sessionYear')
       .transform(Number)
-      .pipe(z.number().min(YEAR_MIN, 'seasonYear').max(YEAR_MAX, 'seasonYear')),
+      .pipe(z.number().min(YEAR_MIN, 'sessionYear').max(YEAR_MAX, 'sessionYear')),
     starts_on: z.iso.date({ error: 'startsOn' }),
     ends_on: z.iso.date({ error: 'endsOn' }),
     status: z.enum(SESSION_STATUSES),
@@ -68,7 +68,7 @@ export const getSessionFormValues = (
     return {
       name: session.name,
       session_type: session.session_type,
-      season_year: String(session.season_year),
+      session_year: String(session.session_year),
       starts_on: session.starts_on,
       ends_on: session.ends_on,
       status: session.status,
@@ -78,7 +78,7 @@ export const getSessionFormValues = (
 
   return {
     name: '',
-    season_year: '',
+    session_year: '',
     starts_on: '',
     ends_on: '',
     status: 'DRAFT',

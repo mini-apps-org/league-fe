@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { X } from '@/lib/icons';
 import type { SessionListParams } from '@/types/sessions';
 
-type FilterKey = 'q' | 'session_type' | 'season_year' | 'status';
+type FilterKey = 'q' | 'session_type' | 'session_year' | 'status';
 
 interface FilterChip {
   key: FilterKey;
@@ -32,8 +32,8 @@ export const SessionFilterChips = ({
   if (filters.session_type !== undefined) {
     chips.push({ key: 'session_type', label: t(`admin.sessions.type.${filters.session_type}`) });
   }
-  if (filters.season_year !== undefined) {
-    chips.push({ key: 'season_year', label: String(filters.season_year) });
+  if (filters.session_year !== undefined) {
+    chips.push({ key: 'session_year', label: String(filters.session_year) });
   }
   if (filters.status !== undefined) {
     chips.push({ key: 'status', label: t(`admin.sessions.status.${filters.status}`) });

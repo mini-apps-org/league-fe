@@ -14,7 +14,7 @@ import { CalendarRange, Funnel, Plus, TriangleAlert } from '@/lib/icons';
 import {
   ALL_SESSIONS,
   DEFAULT_SESSION_SORT,
-  getSeasonYears,
+  getSessionYears,
   hasSessionFilters,
 } from '@/lib/session-filters';
 import type { Session } from '@/types/sessions';
@@ -167,7 +167,7 @@ export const SessionsPage = () => {
 
       <SessionsToolbar
         filters={filters}
-        seasonYears={getSeasonYears(allSessions.data ?? [])}
+        sessionYears={getSessionYears(allSessions.data ?? [])}
         isDisabled={!sessions.isSuccess || hasNoSessions}
         onFiltersChange={updateFilters}
       />

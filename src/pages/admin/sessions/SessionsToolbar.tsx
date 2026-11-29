@@ -59,14 +59,14 @@ const pickOption = <T extends string>(value: string, allowed: readonly T[]): T |
 
 interface SessionsToolbarProps {
   filters: SessionListParams;
-  seasonYears: number[];
+  sessionYears: number[];
   isDisabled: boolean;
   onFiltersChange: (changes: Partial<SessionListParams>) => void;
 }
 
 export const SessionsToolbar = ({
   filters,
-  seasonYears,
+  sessionYears,
   isDisabled,
   onFiltersChange,
 }: SessionsToolbarProps) => {
@@ -85,7 +85,7 @@ export const SessionsToolbar = ({
   ];
   const yearOptions: FilterOption[] = [
     { value: ALL, label: t('admin.sessions.filters.allYears') },
-    ...seasonYears.map((year) => ({ value: String(year), label: String(year) })),
+    ...sessionYears.map((year) => ({ value: String(year), label: String(year) })),
   ];
   const statusOptions: FilterOption[] = [
     { value: ALL, label: t('admin.sessions.filters.allStatuses') },
@@ -131,11 +131,11 @@ export const SessionsToolbar = ({
       />
       <FilterSelect
         label={t('admin.sessions.filters.year')}
-        value={filters.season_year === undefined ? ALL : String(filters.season_year)}
+        value={filters.session_year === undefined ? ALL : String(filters.session_year)}
         options={yearOptions}
         isDisabled={isDisabled}
         onValueChange={(value) => {
-          onFiltersChange({ season_year: value === ALL ? undefined : Number(value) });
+          onFiltersChange({ session_year: value === ALL ? undefined : Number(value) });
         }}
       />
       <FilterSelect

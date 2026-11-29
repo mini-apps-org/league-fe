@@ -5,7 +5,7 @@ export type SessionType = 'SPRING' | 'SUMMER' | 'FALL';
 // Uppercase, unlike the match statuses: league-be's league_sessions CHECK uses these spellings.
 export type SessionStatus = 'DRAFT' | 'IN_PROGRESS' | 'COMPLETE' | 'CANCELLED';
 
-export type SessionSortField = 'name' | 'starts_on' | 'season_year';
+export type SessionSortField = 'name' | 'starts_on' | 'session_year';
 export type SessionSort = SessionSortField | `-${SessionSortField}`;
 
 export interface Session {
@@ -13,7 +13,7 @@ export interface Session {
   league_id: string;
   name: string;
   session_type: SessionType;
-  season_year: number;
+  session_year: number;
   // ISO dates (YYYY-MM-DD): DATE columns, no time or zone.
   starts_on: string;
   ends_on: string;
@@ -38,7 +38,7 @@ export interface SessionWeek {
 export interface SessionListParams {
   q?: string;
   session_type?: SessionType;
-  season_year?: number;
+  session_year?: number;
   status?: SessionStatus;
   sort?: SessionSort;
 }
@@ -51,7 +51,7 @@ export interface SessionPageRequest {
 export interface CreateSessionInput {
   name: string;
   session_type: SessionType;
-  season_year: number;
+  session_year: number;
   starts_on: string;
   ends_on: string;
   status?: SessionStatus;

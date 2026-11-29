@@ -26,7 +26,7 @@ export const useSessionFilters = (): SessionFiltersState => {
     updateFilters({
       q: undefined,
       session_type: undefined,
-      season_year: undefined,
+      session_year: undefined,
       status: undefined,
     });
   };

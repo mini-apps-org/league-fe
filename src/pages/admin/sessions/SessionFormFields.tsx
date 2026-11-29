@@ -29,7 +29,7 @@ import {
   type SessionFormValues,
 } from '@/lib/session-form';
 
-type TextFieldName = 'name' | 'season_year' | 'starts_on' | 'ends_on';
+type TextFieldName = 'name' | 'session_year' | 'starts_on' | 'ends_on';
 
 interface TextFieldConfig {
   name: TextFieldName;
@@ -89,8 +89,8 @@ export const SessionFormFields = ({ otherActiveSessionName }: SessionFormFieldsP
                 id={fieldId(name)}
                 type={type}
                 placeholder={placeholder}
-                inputMode={name === 'season_year' ? 'numeric' : undefined}
-                className={type === 'date' || name === 'season_year' ? 'tabular' : undefined}
+                inputMode={name === 'session_year' ? 'numeric' : undefined}
+                className={type === 'date' || name === 'session_year' ? 'tabular' : undefined}
                 aria-invalid={fieldState.invalid}
                 aria-required
               />
@@ -153,7 +153,7 @@ export const SessionFormFields = ({ otherActiveSessionName }: SessionFormFieldsP
       />
 
       {renderTextField({
-        name: 'season_year',
+        name: 'session_year',
         label: t('admin.sessions.form.year'),
         placeholder: t('admin.sessions.form.yearPlaceholder'),
       })}

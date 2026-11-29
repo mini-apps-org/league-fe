@@ -15,8 +15,8 @@ export const SESSION_SORTS = [
   'starts_on',
   'name',
   '-name',
-  '-season_year',
-  'season_year',
+  '-session_year',
+  'session_year',
 ] as const satisfies readonly SessionSort[];
 
 export type SessionSortOption = (typeof SESSION_SORTS)[number];
@@ -41,7 +41,7 @@ export const ALL_SESSIONS: SessionListParams = { sort: DEFAULT_SESSION_SORT };
 const PARAM = {
   q: 'q',
   session_type: 'type',
-  season_year: 'year',
+  session_year: 'year',
   status: 'status',
   sort: 'sort',
 } as const;
@@ -68,7 +68,7 @@ export const parseSessionFilters = (params: URLSearchParams): SessionListParams 
   return {
     q: q === '' ? undefined : q,
     session_type: pickAllowed(params.get(PARAM.session_type), SESSION_TYPES),
-    season_year: parseYear(params.get(PARAM.season_year)),
+    session_year: parseYear(params.get(PARAM.session_year)),
     status: pickAllowed(params.get(PARAM.status), SESSION_STATUSES),
     sort: pickAllowed(params.get(PARAM.sort), SESSION_SORTS) ?? DEFAULT_SESSION_SORT,
   };
@@ -84,7 +84,7 @@ export const writeSessionFilters = (
   const values: Record<keyof typeof PARAM, string | undefined> = {
     q: merged.q,
     session_type: merged.session_type,
-    season_year: merged.season_year === undefined ? undefined : String(merged.season_year),
+    session_year: merged.session_year === undefined ? undefined : String(merged.session_year),
     status: merged.status,
     sort: merged.sort === DEFAULT_SESSION_SORT ? undefined : merged.sort,
   };
@@ -107,17 +107,17 @@ export const hasSessionFilters = (filters: SessionListParams): boolean => {
   return (
     filters.q !== undefined ||
     filters.session_type !== undefined ||
-    filters.season_year !== undefined ||
+    filters.session_year !== undefined ||
     filters.status !== undefined
   );
 };
 
-export const getSeasonYears = (sessions: readonly { season_year: number }[]): number[] => {
-  return [...new Set(sessions.map((session) => session.season_year))].sort((a, b) => b - a);
+export const getSessionYears = (sessions: readonly { session_year: number }[]): number[] => {
+  return [...new Set(sessions.map((session) => session.session_year))].sort((a, b) => b - a);
 };
 
 // The table columns that sort, by the API field they sort on.
-export type SessionSortColumn = 'name' | 'season_year' | 'starts_on';
+export type SessionSortColumn = 'name' | 'session_year' | 'starts_on';
 
 export const getColumnSortDirection = (
   sort: SessionSortOption,
