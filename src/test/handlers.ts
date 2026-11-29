@@ -5,9 +5,9 @@ import type { User } from '@/types/auth';
 import type { Permission, Role } from '@/types/league';
 import { ROLE } from '@/utils';
 
-import { apiUrl, envelope, noContent } from './mocks/http';
+import { apiUrl, envelope, noContent } from './http';
 
-export { apiError, apiUrl, envelope } from './mocks/http';
+export { apiError, apiUrl, envelope } from './http';
 
 export const LINKED_USER: User = {
   id: 'user-1',
