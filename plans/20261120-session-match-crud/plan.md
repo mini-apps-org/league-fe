@@ -113,7 +113,7 @@ Each session in a response also carries two derived fields, added for the
 `POST` and `PATCH` with `isActive: true` deactivate the league's other sessions (one active
 session per league).
 
-Sample `LeagueSession`:
+Sample `Session`:
 ```json
 { "id": "uuid", "leagueId": "uuid", "name": "Spring 2026", "sessionType": "SPRING",
   "seasonYear": 2026, "startsOn": "2026-02-02", "endsOn": "2026-05-18",
@@ -177,8 +177,8 @@ gone. The contract above changed in these places:
 
 - **Bodies and responses are snake_case** (`session_type`, `season_year`, `starts_on`,
   `is_active`, `week_count`, `has_submitted_results`, …), as `league-be/internal/sessions/model_handlers.go`
-  defines them. `src/api/league-session-mappers.ts` converts them, and the screens keep the
-  camelCase types in `src/types/league.ts`. The wire types are in `src/types/league-wire.ts`.
+  defines them. The screens use these shapes directly, as the teams module does: the types are
+  in `src/types/sessions.ts` and nothing maps them.
 - **The envelope is `{data, metadata?}`**, where `metadata` = `{count, has_more, total?, next_cursor?}`
   on lists only (`src/types/api.ts`). There is no `session_id` or top-level `count`.
 - **The list is paged by cursor** (`limit` 1–200, default 10; `metadata.next_cursor` until the

@@ -1,8 +1,8 @@
 import { omit } from 'lodash-es';
 import { z } from 'zod';
 
-import { toLeagueSession } from '@/api/league-session-mappers';
-import type { Division, LeagueSession, VenueOption } from '@/types/league';
+import type { Division, VenueOption } from '@/types/league';
+import type { Session } from '@/types/sessions';
 
 import sessionsResponse from './data/sessions.json';
 import { buildNight, MATCHES_PER_NIGHT } from './league-night';
@@ -22,8 +22,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const NIGHT_START_UTC = 'T12:00:00.000Z';
 
 // data/sessions.json is a GET /api/v1/sessions response in league-be's snake_case shape, so it
-// doubles as a sample of the contract. The store seeds its sessions from `data`, through the
-// app's own mapper, then generates `weekCount` weeks of matches for each one.
+// doubles as a sample of the contract. The store seeds its sessions from `data`, then generates `week_count` weeks of matches for each one.
 const sessionsResponseSchema = z.object({
   metadata: z.object({ count: z.int(), has_more: z.boolean() }),
   data: z.array(
@@ -45,14 +44,12 @@ const sessionsResponseSchema = z.object({
   ),
 });
 
-type SessionFixture = LeagueSession;
+type SessionFixture = Session;
 
 // Parsed, not cast: a typo in the JSON fails loudly at startup instead of rendering nonsense.
-const SESSION_FIXTURES: SessionFixture[] = sessionsResponseSchema
-  .parse(sessionsResponse)
-  .data.map(toLeagueSession);
+const SESSION_FIXTURES: SessionFixture[] = sessionsResponseSchema.parse(sessionsResponse).data;
 
-export const MOCK_LEAGUE_ID = SESSION_FIXTURES[0]?.leagueId ?? 'league-mock';
+export const MOCK_LEAGUE_ID = SESSION_FIXTURES[0]?.league_id ?? 'league-mock';
 
 const DIVISION_NAMES = ['8-Ball Open', '8-Ball Classic'];
 const TEAM_NAMES = [
@@ -94,9 +91,9 @@ const addDays = (isoDate: string, days: number): string => {
   return new Date(date.getTime() + days * DAY_MS).toISOString().slice(0, 10);
 };
 
-// weekCount and hasSubmittedResults are derived from the generated matches, as the server does.
+// week_count and has_submitted_results are derived from the generated matches, as the server does.
 const buildSession = (fixture: SessionFixture): SessionRow => {
-  return omit(fixture, ['weekCount', 'hasSubmittedResults']);
+  return omit(fixture, ['week_count', 'has_submitted_results']);
 };
 
 // A finished or cancelled session has every week submitted and a draft none. An in-progress
@@ -106,12 +103,12 @@ const getSubmittedWeeks = (fixture: SessionFixture, today: Date): number => {
     return 0;
   }
   if (fixture.status !== 'IN_PROGRESS') {
-    return fixture.weekCount;
+    return fixture.week_count;
   }
 
   const todayIso = today.toISOString().slice(0, 10);
-  const nights = Array.from({ length: fixture.weekCount }, (_, index) => {
-    return addDays(fixture.startsOn, index * 7);
+  const nights = Array.from({ length: fixture.week_count }, (_, index) => {
+    return addDays(fixture.starts_on, index * 7);
   });
 
   return nights.filter((night) => night < todayIso).length;
@@ -174,7 +171,7 @@ const buildDivisionSchedule = (schedule: DivisionSchedule): LeagueStore => {
   const teamMatches: TeamMatchRow[] = [];
   const individualMatches: IndividualMatchRow[] = [];
 
-  for (let weekNo = 1; weekNo <= schedule.fixture.weekCount; weekNo += 1) {
+  for (let weekNo = 1; weekNo <= schedule.fixture.week_count; weekNo += 1) {
     const round = ROUNDS[(weekNo - 1) % ROUNDS.length] ?? [];
     const isReturnLeg = Math.floor((weekNo - 1) / ROUNDS.length) % 2 === 1;
     const playedMatches = playedMatchesFor(schedule.submittedWeeks, weekNo);
@@ -193,7 +190,7 @@ const buildDivisionSchedule = (schedule: DivisionSchedule): LeagueStore => {
         homeTeamId: home.id,
         awayTeamId: away.id,
         venueId: home.venueId,
-        scheduledAt: `${addDays(schedule.session.startsOn, (weekNo - 1) * 7)}${NIGHT_START_UTC}`,
+        scheduledAt: `${addDays(schedule.session.starts_on, (weekNo - 1) * 7)}${NIGHT_START_UTC}`,
         status: statusFor(playedMatches),
         homePoints: 0,
         awayPoints: 0,

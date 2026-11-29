@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { DEFAULT_SESSION_PAGE_SIZE, type SessionPageSize } from '@/lib/session-filters';
-import type { SessionFilters } from '@/types/league';
+import type { SessionListParams } from '@/types/sessions';
 
 export interface SessionPagination {
   // undefined on the first page.
@@ -24,7 +24,7 @@ interface CursorStack {
 // league-be pages by cursor, so the way back is the cursors used to get here. They belong to
 // one set of filters, sort and page size: a change to any of them returns to the first page
 // instead of reusing a cursor from another ordering or a page of another length.
-export const useSessionPagination = (filters: SessionFilters): SessionPagination => {
+export const useSessionPagination = (filters: SessionListParams): SessionPagination => {
   const [pageSize, setPageSize] = useState<SessionPageSize>(DEFAULT_SESSION_PAGE_SIZE);
   const stackKey = JSON.stringify({ filters, pageSize });
   const [stack, setStack] = useState<CursorStack>({ stackKey, cursors: [] });

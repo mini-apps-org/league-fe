@@ -1,11 +1,11 @@
 ## Unreleased
 
 - [#PR11](https://github.com/mini-apps-org/league-fe/pull/11)
-  - feat(sessions): `/admin/sessions` uses league-be's `/api/v1/sessions`. Sessions are snake_case on the wire, and `src/api/league-session-mappers.ts` converts them
+  - feat(sessions): `/admin/sessions` uses league-be's `/api/v1/sessions`. Session types in `src/types/sessions.ts` are snake_case, as league-be sends them, like the teams module, so there is no mapping layer
   - feat(sessions): the sessions table is paged, with a rows-per-page select (10, 20 or 50; 10 by default), previous and next buttons and a “Showing 11–20 of 34” range, following league-be's cursor paging of `GET /sessions`. Changing a filter, the sort or the page size, or deleting a session, returns to the first page. The stats, nav badge and duplicate-name check still load every page, at 200 per request
   - fix(sessions): deleting a session is now a soft delete in league-be. The drawer says its divisions, teams and results are kept, warns when it is the active session, and no longer asks you to type the name
   - chore(dev): the MSW dev worker no longer serves sessions; it serves only the Teams pickers' division and venue lists until league-be does. MSW's session handlers for Vitest now answer in league-be's shape
-  - test(sessions): cover the session mappers, the page request and the request bodies and params the admin client sends
+  - test(sessions): cover the page request and the request bodies and params the admin client sends
 
 ## [0.4.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.4.0) - 2026-11-28
 - [#PR13](https://github.com/mini-apps-org/league-fe/pull/13)

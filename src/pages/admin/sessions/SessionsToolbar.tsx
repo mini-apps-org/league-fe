@@ -17,7 +17,7 @@ import {
   SESSION_TYPES,
   type SessionSortOption,
 } from '@/lib/session-filters';
-import type { SessionFilters, SessionStatus, SessionType } from '@/types/league';
+import type { SessionListParams, SessionStatus, SessionType } from '@/types/sessions';
 
 const SEARCH_DEBOUNCE_MS = 300;
 // Radix Select cannot hold an empty value, so "no filter" needs a value of its own.
@@ -58,10 +58,10 @@ const pickOption = <T extends string>(value: string, allowed: readonly T[]): T |
 };
 
 interface SessionsToolbarProps {
-  filters: SessionFilters;
+  filters: SessionListParams;
   seasonYears: number[];
   isDisabled: boolean;
-  onFiltersChange: (changes: Partial<SessionFilters>) => void;
+  onFiltersChange: (changes: Partial<SessionListParams>) => void;
 }
 
 export const SessionsToolbar = ({
@@ -122,20 +122,20 @@ export const SessionsToolbar = ({
 
       <FilterSelect
         label={t('admin.sessions.filters.type')}
-        value={filters.sessionType ?? ALL}
+        value={filters.session_type ?? ALL}
         options={typeOptions}
         isDisabled={isDisabled}
         onValueChange={(value) => {
-          onFiltersChange({ sessionType: pickOption<SessionType>(value, SESSION_TYPES) });
+          onFiltersChange({ session_type: pickOption<SessionType>(value, SESSION_TYPES) });
         }}
       />
       <FilterSelect
         label={t('admin.sessions.filters.year')}
-        value={filters.seasonYear === undefined ? ALL : String(filters.seasonYear)}
+        value={filters.season_year === undefined ? ALL : String(filters.season_year)}
         options={yearOptions}
         isDisabled={isDisabled}
         onValueChange={(value) => {
-          onFiltersChange({ seasonYear: value === ALL ? undefined : Number(value) });
+          onFiltersChange({ season_year: value === ALL ? undefined : Number(value) });
         }}
       />
       <FilterSelect

@@ -1,4 +1,4 @@
-import type { SessionFilters, SessionSort, SessionStatus, SessionType } from '@/types/league';
+import type { SessionListParams, SessionSort, SessionStatus, SessionType } from '@/types/sessions';
 
 export const SESSION_TYPES: readonly SessionType[] = ['SPRING', 'SUMMER', 'FALL'];
 
@@ -36,12 +36,12 @@ export const isSessionPageSize = (value: number): value is SessionPageSize => {
 
 // Every session in the default order, for the stats, the nav badge, the year options and the
 // form's checks. The table loads its own pages.
-export const ALL_SESSIONS: SessionFilters = { sort: DEFAULT_SESSION_SORT };
+export const ALL_SESSIONS: SessionListParams = { sort: DEFAULT_SESSION_SORT };
 
 const PARAM = {
   q: 'q',
-  sessionType: 'type',
-  seasonYear: 'year',
+  session_type: 'type',
+  season_year: 'year',
   status: 'status',
   sort: 'sort',
 } as const;
@@ -62,13 +62,13 @@ const parseYear = (value: string | null): number | undefined => {
 };
 
 // A hand-edited URL must not reach the API as an invalid filter, so unknown values are dropped.
-export const parseSessionFilters = (params: URLSearchParams): SessionFilters => {
+export const parseSessionFilters = (params: URLSearchParams): SessionListParams => {
   const q = params.get(PARAM.q)?.trim();
 
   return {
     q: q === '' ? undefined : q,
-    sessionType: pickAllowed(params.get(PARAM.sessionType), SESSION_TYPES),
-    seasonYear: parseYear(params.get(PARAM.seasonYear)),
+    session_type: pickAllowed(params.get(PARAM.session_type), SESSION_TYPES),
+    season_year: parseYear(params.get(PARAM.season_year)),
     status: pickAllowed(params.get(PARAM.status), SESSION_STATUSES),
     sort: pickAllowed(params.get(PARAM.sort), SESSION_SORTS) ?? DEFAULT_SESSION_SORT,
   };
@@ -77,14 +77,14 @@ export const parseSessionFilters = (params: URLSearchParams): SessionFilters => 
 // Leaves params this screen does not own untouched, and keeps the default sort out of the URL.
 export const writeSessionFilters = (
   params: URLSearchParams,
-  changes: Partial<SessionFilters>,
+  changes: Partial<SessionListParams>,
 ): URLSearchParams => {
   const next = new URLSearchParams(params);
   const merged = { ...parseSessionFilters(params), ...changes };
   const values: Record<keyof typeof PARAM, string | undefined> = {
     q: merged.q,
-    sessionType: merged.sessionType,
-    seasonYear: merged.seasonYear === undefined ? undefined : String(merged.seasonYear),
+    session_type: merged.session_type,
+    season_year: merged.season_year === undefined ? undefined : String(merged.season_year),
     status: merged.status,
     sort: merged.sort === DEFAULT_SESSION_SORT ? undefined : merged.sort,
   };
@@ -103,17 +103,17 @@ export const writeSessionFilters = (
 
 // Sort is a view choice, not a filter: an empty list under a non-default sort is still "no
 // sessions at all".
-export const hasSessionFilters = (filters: SessionFilters): boolean => {
+export const hasSessionFilters = (filters: SessionListParams): boolean => {
   return (
     filters.q !== undefined ||
-    filters.sessionType !== undefined ||
-    filters.seasonYear !== undefined ||
+    filters.session_type !== undefined ||
+    filters.season_year !== undefined ||
     filters.status !== undefined
   );
 };
 
-export const getSeasonYears = (sessions: readonly { seasonYear: number }[]): number[] => {
-  return [...new Set(sessions.map((session) => session.seasonYear))].sort((a, b) => b - a);
+export const getSeasonYears = (sessions: readonly { season_year: number }[]): number[] => {
+  return [...new Set(sessions.map((session) => session.season_year))].sort((a, b) => b - a);
 };
 
 // The table columns that sort, by the API field they sort on.

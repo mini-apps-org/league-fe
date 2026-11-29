@@ -17,7 +17,7 @@ import {
   getSeasonYears,
   hasSessionFilters,
 } from '@/lib/session-filters';
-import type { LeagueSession } from '@/types/league';
+import type { Session } from '@/types/sessions';
 
 import { DeleteSessionDrawer } from './DeleteSessionDrawer';
 import { SessionFilterChips } from './SessionFilterChips';
@@ -31,7 +31,7 @@ import { SessionTableSkeleton } from './SessionTableSkeleton';
 // The session stays set while a drawer closes, so its content doesn't change mid-animation.
 interface DrawerTarget {
   isOpen: boolean;
-  session: LeagueSession | null;
+  session: Session | null;
 }
 
 const CLOSED: DrawerTarget = { isOpen: false, session: null };
@@ -51,7 +51,7 @@ export const SessionsPage = () => {
   const [deleteTarget, setDeleteTarget] = useState<DrawerTarget>(CLOSED);
   const totalCount = allSessions.data?.length ?? 0;
   const hasNoSessions =
-    sessions.isSuccess && sessions.data.sessions.length === 0 && !hasSessionFilters(filters);
+    sessions.isSuccess && sessions.data.data.length === 0 && !hasSessionFilters(filters);
 
   const openCreate = (): void => {
     setFormTarget({ isOpen: true, session: null });
@@ -110,7 +110,7 @@ export const SessionsPage = () => {
       );
     }
 
-    if (sessions.data.sessions.length === 0) {
+    if (sessions.data.data.length === 0) {
       return (
         <StateCard
           bordered={false}
@@ -128,13 +128,13 @@ export const SessionsPage = () => {
 
     return (
       <SessionTable
-        sessions={sessions.data.sessions}
+        sessions={sessions.data.data}
         pagination={
           <SessionPagination
             pagination={pagination}
-            shownCount={sessions.data.sessions.length}
-            totalCount={firstPage.data?.total ?? sessions.data.sessions.length}
-            nextCursor={sessions.data.nextCursor}
+            shownCount={sessions.data.data.length}
+            totalCount={firstPage.data?.metadata.total ?? sessions.data.data.length}
+            nextCursor={sessions.data.metadata.next_cursor}
             isChangingPage={sessions.isPlaceholderData}
           />
         }

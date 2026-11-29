@@ -6,13 +6,13 @@ import { Button } from '@/components/ui/button';
 import { DrawerClose, DrawerFooter } from '@/components/ui/drawer';
 import { useDeleteSession } from '@/hooks/useSessionMutations';
 import { LoaderCircle, TriangleAlert } from '@/lib/icons';
-import type { LeagueSession } from '@/types/league';
+import type { Session } from '@/types/sessions';
 
 import { ResponsiveDrawer } from './ResponsiveDrawer';
 import { ServerErrorAlert } from './ServerErrorAlert';
 
 interface DeleteSessionBodyProps {
-  session: LeagueSession;
+  session: Session;
   onDeleted: () => void;
 }
 
@@ -40,7 +40,7 @@ const DeleteSessionBody = ({ session, onDeleted }: DeleteSessionBodyProps) => {
           />
         )}
 
-        {session.isActive && (
+        {session.is_active && (
           <Alert className="border-highlight/55 bg-highlight-soft">
             <TriangleAlert className="text-highlight-foreground" aria-hidden />
             <AlertTitle>{t('admin.sessions.deleteConfirm.activeTitle')}</AlertTitle>
@@ -52,7 +52,7 @@ const DeleteSessionBody = ({ session, onDeleted }: DeleteSessionBodyProps) => {
           <p className="font-semibold">{t('admin.sessions.deleteConfirm.keptTitle')}</p>
           <ul className="tabular list-disc pl-4.5 text-muted-foreground">
             <li>{t('admin.sessions.deleteConfirm.keptTeams')}</li>
-            <li>{t('admin.sessions.deleteConfirm.keptWeeks', { count: session.weekCount })}</li>
+            <li>{t('admin.sessions.deleteConfirm.keptWeeks', { count: session.week_count })}</li>
             <li>{t('admin.sessions.deleteConfirm.keptResults')}</li>
           </ul>
         </div>
@@ -83,7 +83,7 @@ const DeleteSessionBody = ({ session, onDeleted }: DeleteSessionBodyProps) => {
 interface DeleteSessionDrawerProps {
   open: boolean;
   // Kept after close, so the title doesn't empty while the drawer animates out.
-  session: LeagueSession | null;
+  session: Session | null;
   onOpenChange: (open: boolean) => void;
   onDeleted: () => void;
 }

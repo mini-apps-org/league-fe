@@ -47,24 +47,27 @@ const captureRequestBody = ({ method, path, response }: CapturedWrite): (() => u
 };
 
 describe('LeagueAdminAPI sessions', () => {
-  it('sends list filters as league-be query params and returns camelCase sessions', async () => {
+  it('sends list filters as league-be query params and returns them as league-be sends them', async () => {
     let search = '';
     server.use(
       http.get(apiUrl(ENDPOINTS.SESSIONS), ({ request }) => {
         search = new URL(request.url).search;
 
-        return envelope([SESSION_WIRE]);
+        return HttpResponse.json({
+          data: [SESSION_WIRE],
+          metadata: { count: 1, total: 1, has_more: false },
+        });
       }),
     );
 
     const sessions = await LeagueAdminAPI.fetchSessions({
-      sessionType: 'SPRING',
-      seasonYear: 2027,
+      session_type: 'SPRING',
+      season_year: 2027,
       sort: '-starts_on',
     });
 
     expect(search).toBe('?session_type=SPRING&season_year=2027&sort=-starts_on&limit=200');
-    expect(sessions[0]).toMatchObject({ sessionType: 'SPRING', seasonYear: 2027, weekCount: 0 });
+    expect(sessions[0]).toMatchObject({ session_type: 'SPRING', season_year: 2027, week_count: 0 });
   });
 
   it('follows next_cursor until the last page', async () => {
@@ -110,12 +113,12 @@ describe('LeagueAdminAPI sessions', () => {
     const page = await LeagueAdminAPI.fetchSessionPage({ status: 'DRAFT' }, { limit: 10 });
 
     expect(search).toBe('?status=DRAFT&limit=10');
-    expect(page.total).toBe(11);
-    expect(page.nextCursor).toBe('page-2');
-    expect(page.sessions.map((session) => session.id)).toStrictEqual(['session-new']);
+    expect(page.metadata.total).toBe(11);
+    expect(page.metadata.next_cursor).toBe('page-2');
+    expect(page.data.map((session) => session.id)).toStrictEqual(['session-new']);
   });
 
-  it('creates a session with a snake_case body', async () => {
+  it('creates a session', async () => {
     const getBody = captureRequestBody({
       method: 'post',
       path: ENDPOINTS.SESSIONS,
@@ -124,10 +127,10 @@ describe('LeagueAdminAPI sessions', () => {
 
     const created = await LeagueAdminAPI.createSession({
       name: 'Spring 2027',
-      sessionType: 'SPRING',
-      seasonYear: 2027,
-      startsOn: '2027-01-10',
-      endsOn: '2027-04-30',
+      session_type: 'SPRING',
+      season_year: 2027,
+      starts_on: '2027-01-10',
+      ends_on: '2027-04-30',
     });
 
     expect(getBody()).toStrictEqual({
@@ -137,7 +140,7 @@ describe('LeagueAdminAPI sessions', () => {
       starts_on: '2027-01-10',
       ends_on: '2027-04-30',
     });
-    expect(created).toMatchObject({ id: 'session-new', startsOn: '2027-01-10', isActive: false });
+    expect(created).toMatchObject({ id: 'session-new', starts_on: '2027-01-10', is_active: false });
   });
 
   it('patches only the changed fields', async () => {
@@ -147,10 +150,10 @@ describe('LeagueAdminAPI sessions', () => {
       response: { ...SESSION_WIRE, is_active: true },
     });
 
-    const updated = await LeagueAdminAPI.updateSession('session-new', { isActive: true });
+    const updated = await LeagueAdminAPI.updateSession('session-new', { is_active: true });
 
     expect(getBody()).toStrictEqual({ is_active: true });
-    expect(updated.isActive).toBe(true);
+    expect(updated.is_active).toBe(true);
   });
 
   it('reads the default mock, which answers in league-be’s shape', async () => {
@@ -161,6 +164,10 @@ describe('LeagueAdminAPI sessions', () => {
 
     const session = await LeagueAdminAPI.fetchSession(seeded.id);
 
-    expect(session).toMatchObject({ id: seeded.id, name: seeded.name, leagueId: seeded.leagueId });
+    expect(session).toMatchObject({
+      id: seeded.id,
+      name: seeded.name,
+      league_id: seeded.league_id,
+    });
   });
 });

@@ -4,10 +4,9 @@ import type {
   AdminTeamMatch,
   AdminTeamMatchDetail,
   IndividualMatch,
-  LeagueSession,
-  SessionWeek,
   TeamOption,
 } from '@/types/league';
+import type { Session, SessionWeek } from '@/types/sessions';
 
 import type {
   IndividualMatchRow,
@@ -106,31 +105,31 @@ export const getSessionWeeks = (store: LeagueStore, sessionId: string): SessionW
 
   getSessionTeamMatches(store, sessionId).forEach((teamMatch) => {
     const week = weeks.get(teamMatch.weekNo) ?? {
-      weekNo: teamMatch.weekNo,
-      matchCount: 0,
-      submittedCount: 0,
-      firstScheduledAt: teamMatch.scheduledAt,
+      week_no: teamMatch.weekNo,
+      match_count: 0,
+      submitted_count: 0,
+      first_scheduled_at: teamMatch.scheduledAt,
     };
 
     weeks.set(teamMatch.weekNo, {
       ...week,
-      matchCount: week.matchCount + 1,
-      submittedCount: week.submittedCount + (teamMatch.status === 'submitted' ? 1 : 0),
-      firstScheduledAt:
-        teamMatch.scheduledAt < week.firstScheduledAt
+      match_count: week.match_count + 1,
+      submitted_count: week.submitted_count + (teamMatch.status === 'submitted' ? 1 : 0),
+      first_scheduled_at:
+        teamMatch.scheduledAt < week.first_scheduled_at
           ? teamMatch.scheduledAt
-          : week.firstScheduledAt,
+          : week.first_scheduled_at,
     });
   });
 
-  return [...weeks.values()].sort((a, b) => a.weekNo - b.weekNo);
+  return [...weeks.values()].sort((a, b) => a.week_no - b.week_no);
 };
 
-export const toSessionView = (store: LeagueStore, session: SessionRow): LeagueSession => {
+export const toSessionView = (store: LeagueStore, session: SessionRow): Session => {
   return {
     ...session,
-    weekCount: getSessionWeeks(store, session.id).length,
-    hasSubmittedResults: getSessionTeamMatches(store, session.id).some(
+    week_count: getSessionWeeks(store, session.id).length,
+    has_submitted_results: getSessionTeamMatches(store, session.id).some(
       (teamMatch) => teamMatch.status === 'submitted',
     ),
   };

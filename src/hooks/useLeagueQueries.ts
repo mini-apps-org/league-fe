@@ -2,33 +2,30 @@ import type { UseQueryResult } from '@tanstack/react-query';
 import { useQuery } from '@tanstack/react-query';
 
 import { leagueQueries } from '@/queries/league';
+import type { ApiPage } from '@/types/api';
 import type {
   AdminTeamMatch,
   AdminTeamMatchDetail,
   Division,
-  LeagueSession,
   RosterEntry,
-  SessionFilters,
-  SessionPage,
-  SessionPageRequest,
-  SessionWeek,
   TeamMatchFilters,
   TeamOption,
   VenueOption,
 } from '@/types/league';
+import type { Session, SessionListParams, SessionPageRequest, SessionWeek } from '@/types/sessions';
 
-export const useSessions = (filters: SessionFilters): UseQueryResult<LeagueSession[]> => {
+export const useSessions = (filters: SessionListParams): UseQueryResult<Session[]> => {
   return useQuery(leagueQueries.sessions(filters));
 };
 
 export const useSessionPage = (
-  filters: SessionFilters,
+  filters: SessionListParams,
   page: SessionPageRequest,
-): UseQueryResult<SessionPage> => {
+): UseQueryResult<ApiPage<Session>> => {
   return useQuery(leagueQueries.sessionPage(filters, page));
 };
 
-export const useSession = (sessionId: string): UseQueryResult<LeagueSession> => {
+export const useSession = (sessionId: string): UseQueryResult<Session> => {
   return useQuery(leagueQueries.session(sessionId));
 };
 

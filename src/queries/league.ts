@@ -2,7 +2,8 @@ import { keepPreviousData, queryOptions, skipToken } from '@tanstack/react-query
 
 import { LeagueAdminAPI } from '@/api/leagueAdminAPI';
 import { LeagueAPI } from '@/api/leagueAPI';
-import type { SessionFilters, SessionPageRequest, TeamMatchFilters } from '@/types/league';
+import type { TeamMatchFilters } from '@/types/league';
+import type { SessionListParams, SessionPageRequest } from '@/types/sessions';
 
 // Keys nest so one prefix invalidates a whole family: every filtered list, or a session's
 // detail together with its weeks and divisions.
@@ -15,7 +16,7 @@ export const leagueQueries = {
     return [...leagueQueries.allSessions(), 'list'] as const;
   },
 
-  sessions: (filters: SessionFilters) => {
+  sessions: (filters: SessionListParams) => {
     return queryOptions({
       queryKey: [...leagueQueries.sessionLists(), filters],
       queryFn: () => {
@@ -26,7 +27,7 @@ export const leagueQueries = {
 
   // Keys hash as JSON, which drops undefined: the first page's key is the same with or without
   // `cursor: undefined`, so it and the total it carries are shared by every page of a size.
-  sessionPage: (filters: SessionFilters, page: SessionPageRequest) => {
+  sessionPage: (filters: SessionListParams, page: SessionPageRequest) => {
     return queryOptions({
       queryKey: [...leagueQueries.sessionLists(), 'page', filters, page],
       queryFn: () => {

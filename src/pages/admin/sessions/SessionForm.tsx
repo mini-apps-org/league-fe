@@ -19,14 +19,14 @@ import {
   type SessionFormValues,
 } from '@/lib/session-form';
 import { ERROR_CODE } from '@/types/errors';
-import type { LeagueSession } from '@/types/league';
+import type { Session } from '@/types/sessions';
 
 import { ServerErrorAlert } from './ServerErrorAlert';
 import { SessionFormFields } from './SessionFormFields';
 
 interface SessionFormProps {
   // Absent when creating.
-  session?: LeagueSession;
+  session?: Session;
   onDone: () => void;
 }
 
@@ -38,7 +38,7 @@ export const SessionForm = ({ session, onDone }: SessionFormProps) => {
   const mutation = session ? updateSession : createSession;
   const { data: allSessions = [] } = useSessions(ALL_SESSIONS);
   const otherActiveSession = allSessions.find((candidate) => {
-    return candidate.isActive && candidate.id !== session?.id;
+    return candidate.is_active && candidate.id !== session?.id;
   });
   const form = useForm<SessionFormValues, unknown, SessionFormOutput>({
     resolver: zodResolver(sessionFormSchema),

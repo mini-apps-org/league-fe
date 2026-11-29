@@ -29,7 +29,7 @@ import {
   type SessionFormValues,
 } from '@/lib/session-form';
 
-type TextFieldName = 'name' | 'seasonYear' | 'startsOn' | 'endsOn';
+type TextFieldName = 'name' | 'season_year' | 'starts_on' | 'ends_on';
 
 interface TextFieldConfig {
   name: TextFieldName;
@@ -89,8 +89,8 @@ export const SessionFormFields = ({ otherActiveSessionName }: SessionFormFieldsP
                 id={fieldId(name)}
                 type={type}
                 placeholder={placeholder}
-                inputMode={name === 'seasonYear' ? 'numeric' : undefined}
-                className={type === 'date' || name === 'seasonYear' ? 'tabular' : undefined}
+                inputMode={name === 'season_year' ? 'numeric' : undefined}
+                className={type === 'date' || name === 'season_year' ? 'tabular' : undefined}
                 aria-invalid={fieldState.invalid}
                 aria-required
               />
@@ -115,19 +115,19 @@ export const SessionFormFields = ({ otherActiveSessionName }: SessionFormFieldsP
       })}
 
       <Controller
-        name="sessionType"
+        name="session_type"
         control={form.control}
         render={({ field, fieldState }) => {
           return (
             <Field data-invalid={fieldState.invalid}>
-              <FieldTitle id={fieldId('sessionType')}>
+              <FieldTitle id={fieldId('session_type')}>
                 {t('admin.sessions.form.type')} {required}
               </FieldTitle>
               <ToggleGroup
                 type="single"
                 variant="outline"
                 className="w-full"
-                aria-labelledby={fieldId('sessionType')}
+                aria-labelledby={fieldId('session_type')}
                 value={field.value ?? ''}
                 onValueChange={(value) => {
                   const sessionType = SESSION_TYPES.find((type) => type === value);
@@ -153,18 +153,18 @@ export const SessionFormFields = ({ otherActiveSessionName }: SessionFormFieldsP
       />
 
       {renderTextField({
-        name: 'seasonYear',
+        name: 'season_year',
         label: t('admin.sessions.form.year'),
         placeholder: t('admin.sessions.form.yearPlaceholder'),
       })}
 
       <div className="grid grid-cols-2 gap-3">
         {renderTextField({
-          name: 'startsOn',
+          name: 'starts_on',
           label: t('admin.sessions.form.startsOn'),
           type: 'date',
         })}
-        {renderTextField({ name: 'endsOn', label: t('admin.sessions.form.endsOn'), type: 'date' })}
+        {renderTextField({ name: 'ends_on', label: t('admin.sessions.form.endsOn'), type: 'date' })}
       </div>
 
       <Controller
@@ -201,13 +201,13 @@ export const SessionFormFields = ({ otherActiveSessionName }: SessionFormFieldsP
       />
 
       <Controller
-        name="isActive"
+        name="is_active"
         control={form.control}
         render={({ field }) => {
           return (
             <Field orientation="horizontal" className="rounded-lg border p-3.5">
               <FieldContent>
-                <FieldLabel htmlFor={fieldId('isActive')}>
+                <FieldLabel htmlFor={fieldId('is_active')}>
                   {t('admin.sessions.form.isActive')}
                 </FieldLabel>
                 <FieldDescription>
@@ -221,7 +221,7 @@ export const SessionFormFields = ({ otherActiveSessionName }: SessionFormFieldsP
                 </FieldDescription>
               </FieldContent>
               <Switch
-                id={fieldId('isActive')}
+                id={fieldId('is_active')}
                 name={field.name}
                 checked={field.value}
                 onCheckedChange={field.onChange}
