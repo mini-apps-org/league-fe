@@ -32,7 +32,7 @@ export const NavDrawer = () => {
 
       <DrawerContent className="gap-2 px-3 pt-[max(1rem,env(safe-area-inset-top))] pb-4">
         <div className="flex items-center gap-2.5 px-2 pt-1 pb-4">
-          <HeaderMark tone="ink" />
+          <HeaderMark />
           <div className="flex flex-col">
             <DrawerTitle className="text-[15px] font-semibold">{t('app.name')}</DrawerTitle>
             <DrawerDescription className="text-xs text-muted-foreground">

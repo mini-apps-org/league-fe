@@ -5,7 +5,6 @@ interface HeaderMarkProps {
   className?: string;
 }
 
-// The "8" ball mark with the design's highlight dot on its corner.
 export const HeaderMark = ({ tone = 'accent', className }: HeaderMarkProps) => {
   return (
     <span
