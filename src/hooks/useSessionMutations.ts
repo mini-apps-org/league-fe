@@ -4,21 +4,21 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { LeagueAdminAPI } from '@/api/leagueAdminAPI';
 import type { ApiRequestError } from '@/lib/errors';
 import { leagueQueries } from '@/queries/league';
-import type { LeagueSession, SessionInput, SessionPatch } from '@/types/league';
+import type { CreateSessionInput, Session, UpdateSessionInput } from '@/types/sessions';
 
 export interface UpdateSessionVariables {
   sessionId: string;
-  patch: SessionPatch;
+  patch: UpdateSessionInput;
 }
 
 export const useCreateSession = (): UseMutationResult<
-  LeagueSession,
+  Session,
   ApiRequestError,
-  SessionInput
+  CreateSessionInput
 > => {
   const queryClient = useQueryClient();
 
-  return useMutation<LeagueSession, ApiRequestError, SessionInput>({
+  return useMutation<Session, ApiRequestError, CreateSessionInput>({
     mutationFn: (input) => {
       return LeagueAdminAPI.createSession(input);
     },
@@ -29,13 +29,13 @@ export const useCreateSession = (): UseMutationResult<
 };
 
 export const useUpdateSession = (): UseMutationResult<
-  LeagueSession,
+  Session,
   ApiRequestError,
   UpdateSessionVariables
 > => {
   const queryClient = useQueryClient();
 
-  return useMutation<LeagueSession, ApiRequestError, UpdateSessionVariables>({
+  return useMutation<Session, ApiRequestError, UpdateSessionVariables>({
     mutationFn: ({ sessionId, patch }) => {
       return LeagueAdminAPI.updateSession(sessionId, patch);
     },
@@ -53,7 +53,8 @@ export const useDeleteSession = (): UseMutationResult<void, ApiRequestError, str
     mutationFn: (sessionId) => {
       return LeagueAdminAPI.deleteSession(sessionId);
     },
-    // The delete cascades to divisions and matches, so their cached lists go stale too.
+    // A soft delete hides the session from every read, its matches included, so their cached
+    // lists go stale too.
     onSuccess: async (_, sessionId) => {
       queryClient.removeQueries({ queryKey: leagueQueries.sessionDetail(sessionId) });
       await Promise.all([

@@ -6,21 +6,23 @@ import { PageTitle } from '@/components/PageTitle';
 import { PermissionGate } from '@/components/PermissionGate';
 import { StateCard } from '@/components/StateCard';
 import { Button } from '@/components/ui/button';
-import { useSessions } from '@/hooks/useLeagueQueries';
+import { useSessionPage, useSessions } from '@/hooks/useLeagueQueries';
 import { useSessionFilters } from '@/hooks/useSessionFilters';
+import { useSessionPagination } from '@/hooks/useSessionPagination';
 import { messageFor } from '@/lib/errors';
 import { CalendarRange, Funnel, Plus, TriangleAlert } from '@/lib/icons';
 import {
   ALL_SESSIONS,
   DEFAULT_SESSION_SORT,
-  getSeasonYears,
+  getSessionYears,
   hasSessionFilters,
 } from '@/lib/session-filters';
-import type { LeagueSession } from '@/types/league';
+import type { Session } from '@/types/sessions';
 
 import { DeleteSessionDrawer } from './DeleteSessionDrawer';
 import { SessionFilterChips } from './SessionFilterChips';
 import { SessionFormDrawer } from './SessionFormDrawer';
+import { SessionPagination } from './SessionPagination';
 import { SessionStats } from './SessionStats';
 import { SessionsToolbar } from './SessionsToolbar';
 import { SessionTable } from './SessionTable';
@@ -29,7 +31,7 @@ import { SessionTableSkeleton } from './SessionTableSkeleton';
 // The session stays set while a drawer closes, so its content doesn't change mid-animation.
 interface DrawerTarget {
   isOpen: boolean;
-  session: LeagueSession | null;
+  session: Session | null;
 }
 
 const CLOSED: DrawerTarget = { isOpen: false, session: null };
@@ -37,13 +39,19 @@ const CLOSED: DrawerTarget = { isOpen: false, session: null };
 export const SessionsPage = () => {
   const { t } = useTranslation();
   const { filters, updateFilters, clearFilters } = useSessionFilters();
-  const sessions = useSessions(filters);
+  const pagination = useSessionPagination(filters);
+  const sessions = useSessionPage(filters, {
+    cursor: pagination.cursor,
+    limit: pagination.pageSize,
+  });
+  // Cached from the first page: league-be sends the filtered total with it only.
+  const firstPage = useSessionPage(filters, { limit: pagination.pageSize });
   const allSessions = useSessions(ALL_SESSIONS);
   const [formTarget, setFormTarget] = useState<DrawerTarget>(CLOSED);
   const [deleteTarget, setDeleteTarget] = useState<DrawerTarget>(CLOSED);
   const totalCount = allSessions.data?.length ?? 0;
   const hasNoSessions =
-    sessions.isSuccess && sessions.data.length === 0 && !hasSessionFilters(filters);
+    sessions.isSuccess && sessions.data.data.length === 0 && !hasSessionFilters(filters);
 
   const openCreate = (): void => {
     setFormTarget({ isOpen: true, session: null });
@@ -102,7 +110,7 @@ export const SessionsPage = () => {
       );
     }
 
-    if (sessions.data.length === 0) {
+    if (sessions.data.data.length === 0) {
       return (
         <StateCard
           bordered={false}
@@ -120,8 +128,16 @@ export const SessionsPage = () => {
 
     return (
       <SessionTable
-        sessions={sessions.data}
-        totalCount={totalCount}
+        sessions={sessions.data.data}
+        pagination={
+          <SessionPagination
+            pagination={pagination}
+            shownCount={sessions.data.data.length}
+            totalCount={firstPage.data?.metadata.total ?? sessions.data.data.length}
+            nextCursor={sessions.data.metadata.next_cursor}
+            isChangingPage={sessions.isPlaceholderData}
+          />
+        }
         sort={filters.sort ?? DEFAULT_SESSION_SORT}
         onSortChange={(sort) => {
           updateFilters({ sort });
@@ -151,7 +167,7 @@ export const SessionsPage = () => {
 
       <SessionsToolbar
         filters={filters}
-        seasonYears={getSeasonYears(allSessions.data ?? [])}
+        sessionYears={getSessionYears(allSessions.data ?? [])}
         isDisabled={!sessions.isSuccess || hasNoSessions}
         onFiltersChange={updateFilters}
       />
@@ -180,6 +196,7 @@ export const SessionsPage = () => {
             return { ...current, isOpen };
           });
         }}
+        onDeleted={pagination.goToFirstPage}
       />
     </div>
   );

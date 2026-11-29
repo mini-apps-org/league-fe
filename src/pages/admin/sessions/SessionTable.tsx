@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import type { MouseEvent } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath, Link, useNavigate } from 'react-router';
 
@@ -22,7 +22,7 @@ import {
   type SessionSortColumn,
   type SessionSortOption,
 } from '@/lib/session-filters';
-import type { LeagueSession } from '@/types/league';
+import type { Session } from '@/types/sessions';
 import { ROUTES } from '@/utils';
 
 const SORT_ICON = {
@@ -65,17 +65,17 @@ const SortableHead = ({ label, column, sort, onSortChange }: SortableHeadProps) 
 };
 
 interface SessionTableProps {
-  sessions: LeagueSession[];
-  totalCount: number;
+  sessions: Session[];
+  pagination: ReactNode;
   sort: SessionSortOption;
   onSortChange: (sort: SessionSortOption) => void;
-  onEdit: (session: LeagueSession) => void;
-  onDelete: (session: LeagueSession) => void;
+  onEdit: (session: Session) => void;
+  onDelete: (session: Session) => void;
 }
 
 export const SessionTable = ({
   sessions,
-  totalCount,
+  pagination,
   sort,
   onSortChange,
   onEdit,
@@ -84,7 +84,7 @@ export const SessionTable = ({
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const sessionPath = (session: LeagueSession): string => {
+  const sessionPath = (session: Session): string => {
     return generatePath(ROUTES.ADMIN_SESSION, { sessionId: session.id });
   };
 
@@ -107,7 +107,7 @@ export const SessionTable = ({
             <TableHead>{t('admin.sessions.columns.type')}</TableHead>
             <SortableHead
               label={t('admin.sessions.columns.year')}
-              column="season_year"
+              column="session_year"
               sort={sort}
               onSortChange={onSortChange}
             />
@@ -143,17 +143,17 @@ export const SessionTable = ({
                   {session.name}
                 </Link>
                 <span className="block text-xs text-muted-foreground">
-                  {session.weekCount > 0
-                    ? t('admin.sessions.weeksScheduled', { count: session.weekCount })
+                  {session.week_count > 0
+                    ? t('admin.sessions.weeksScheduled', { count: session.week_count })
                     : t('admin.sessions.noWeeks')}
                 </span>
               </TableCell>
               <TableCell className="max-md:hidden">
-                {t(`admin.sessions.type.${session.sessionType}`)}
+                {t(`admin.sessions.type.${session.session_type}`)}
               </TableCell>
-              <TableCell className="tabular max-md:hidden">{session.seasonYear}</TableCell>
+              <TableCell className="tabular max-md:hidden">{session.session_year}</TableCell>
               <TableCell className={cn(MOBILE_CELL, 'text-muted-foreground max-md:col-start-1')}>
-                {formatDateRange(session.startsOn, session.endsOn)}
+                {formatDateRange(session.starts_on, session.ends_on)}
               </TableCell>
               <TableCell
                 className={cn(
@@ -164,7 +164,7 @@ export const SessionTable = ({
                 <SessionStatusBadge status={session.status} />
               </TableCell>
               <TableCell className={cn(MOBILE_CELL, 'max-md:col-start-1')}>
-                {session.isActive ? (
+                {session.is_active ? (
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
                     <span aria-hidden className="size-2 rounded-full bg-primary" />
                     {t('admin.sessions.active')}
@@ -215,11 +215,9 @@ export const SessionTable = ({
           ))}
         </TableBody>
       </Table>
-      <div className="flex justify-between gap-4 border-t px-4 py-2.5 text-xs text-muted-foreground">
-        <span className="tabular">
-          {t('admin.sessions.footer.showing', { shown: sessions.length, total: totalCount })}
-        </span>
+      <div className="flex items-center justify-between gap-4 border-t px-4 py-2.5 text-xs text-muted-foreground">
         <span className="max-md:hidden">{t('admin.sessions.footer.rowHint')}</span>
+        {pagination}
       </div>
     </>
   );

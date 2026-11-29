@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { X } from '@/lib/icons';
-import type { SessionFilters } from '@/types/league';
+import type { SessionListParams } from '@/types/sessions';
 
-type FilterKey = 'q' | 'sessionType' | 'seasonYear' | 'status';
+type FilterKey = 'q' | 'session_type' | 'session_year' | 'status';
 
 interface FilterChip {
   key: FilterKey;
@@ -13,8 +13,8 @@ interface FilterChip {
 }
 
 interface SessionFilterChipsProps {
-  filters: SessionFilters;
-  onFiltersChange: (changes: Partial<SessionFilters>) => void;
+  filters: SessionListParams;
+  onFiltersChange: (changes: Partial<SessionListParams>) => void;
   onClearFilters: () => void;
 }
 
@@ -29,11 +29,11 @@ export const SessionFilterChips = ({
   if (filters.q !== undefined) {
     chips.push({ key: 'q', label: t('admin.sessions.chips.name', { q: filters.q }) });
   }
-  if (filters.sessionType !== undefined) {
-    chips.push({ key: 'sessionType', label: t(`admin.sessions.type.${filters.sessionType}`) });
+  if (filters.session_type !== undefined) {
+    chips.push({ key: 'session_type', label: t(`admin.sessions.type.${filters.session_type}`) });
   }
-  if (filters.seasonYear !== undefined) {
-    chips.push({ key: 'seasonYear', label: String(filters.seasonYear) });
+  if (filters.session_year !== undefined) {
+    chips.push({ key: 'session_year', label: String(filters.session_year) });
   }
   if (filters.status !== undefined) {
     chips.push({ key: 'status', label: t(`admin.sessions.status.${filters.status}`) });

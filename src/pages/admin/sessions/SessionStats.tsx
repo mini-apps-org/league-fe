@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import { useTranslation } from 'react-i18next';
 
-import type { LeagueSession } from '@/types/league';
+import type { Session } from '@/types/sessions';
 
 interface StatCardProps {
   label: string;
@@ -31,12 +31,12 @@ const StatCard = ({ label, value, isHighlighted = false }: StatCardProps) => {
 };
 
 interface SessionStatsProps {
-  sessions: LeagueSession[];
+  sessions: Session[];
 }
 
 export const SessionStats = ({ sessions }: SessionStatsProps) => {
   const { t } = useTranslation();
-  const activeSession = sessions.find((session) => session.isActive);
+  const activeSession = sessions.find((session) => session.is_active);
 
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

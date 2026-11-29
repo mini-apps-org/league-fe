@@ -1,11 +1,11 @@
 import { useSearchParams } from 'react-router';
 
 import { parseSessionFilters, writeSessionFilters } from '@/lib/session-filters';
-import type { SessionFilters } from '@/types/league';
+import type { SessionListParams } from '@/types/sessions';
 
 export interface SessionFiltersState {
-  filters: SessionFilters;
-  updateFilters: (changes: Partial<SessionFilters>) => void;
+  filters: SessionListParams;
+  updateFilters: (changes: Partial<SessionListParams>) => void;
   clearFilters: () => void;
 }
 
@@ -13,7 +13,7 @@ export interface SessionFiltersState {
 export const useSessionFilters = (): SessionFiltersState => {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const updateFilters = (changes: Partial<SessionFilters>): void => {
+  const updateFilters = (changes: Partial<SessionListParams>): void => {
     setSearchParams(
       (current) => {
         return writeSessionFilters(current, changes);
@@ -25,8 +25,8 @@ export const useSessionFilters = (): SessionFiltersState => {
   const clearFilters = (): void => {
     updateFilters({
       q: undefined,
-      sessionType: undefined,
-      seasonYear: undefined,
+      session_type: undefined,
+      session_year: undefined,
       status: undefined,
     });
   };

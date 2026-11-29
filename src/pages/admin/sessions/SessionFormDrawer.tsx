@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import type { LeagueSession } from '@/types/league';
+import type { Session } from '@/types/sessions';
 
 import { ResponsiveDrawer } from './ResponsiveDrawer';
 import { SessionForm } from './SessionForm';
@@ -9,7 +9,7 @@ interface SessionFormDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   // Absent when creating.
-  session?: LeagueSession;
+  session?: Session;
 }
 
 export const SessionFormDrawer = ({ open, onOpenChange, session }: SessionFormDrawerProps) => {
