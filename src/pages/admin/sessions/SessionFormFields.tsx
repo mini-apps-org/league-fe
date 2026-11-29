@@ -140,7 +140,7 @@ export const SessionFormFields = ({ otherActiveSessionName }: SessionFormFieldsP
                   <ToggleGroupItem
                     key={type}
                     value={type}
-                    className="flex-1 data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary/90"
+                    className="flex-1 data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary-hover"
                   >
                     {t(`admin.sessions.type.${type}`)}
                   </ToggleGroupItem>

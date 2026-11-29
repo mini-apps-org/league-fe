@@ -7,7 +7,7 @@ interface PlayerAvatarProps {
   player: RosterPlayer;
 }
 
-// Initials, filled teal for the captain.
+// Initials, filled primary for the captain.
 export const PlayerAvatar = ({ player }: PlayerAvatarProps) => {
   return (
     <span

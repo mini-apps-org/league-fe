@@ -1,5 +1,5 @@
 // Badges stay stock shadcn; a status only picks the badge variant and its colours, from the
-// Sessions Redesign: draft outlined, in progress yellow, complete teal, cancelled red.
+// Sessions Redesign: draft outlined, in progress yellow, complete green, cancelled red.
 export type StatusTone = 'neutral' | 'progress' | 'done' | 'danger';
 
 export interface StatusToneStyle {
@@ -21,7 +21,7 @@ export const STATUS_TONE_STYLE: Record<StatusTone, StatusToneStyle> = {
   },
   done: {
     variant: 'secondary',
-    className: 'bg-primary-soft text-primary',
+    className: 'bg-success-soft text-success',
     dotClassName: 'bg-current',
   },
   danger: {
