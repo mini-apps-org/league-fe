@@ -4,15 +4,20 @@ import { z } from 'zod';
 import { ENDPOINTS } from '@/api/endpoints';
 import { ERROR_CODE } from '@/types/errors';
 import type { SessionFilters } from '@/types/league';
-import type { LeagueSessionWire } from '@/types/league-wire';
+import type {
+  BulkDeleteSessionFailureWire,
+  BulkDeleteSessionsWire,
+  LeagueSessionWire,
+} from '@/types/league-wire';
 
 import {
   apiError,
   apiUrl,
   envelope,
   listEnvelope,
-  noContent,
   notFound,
+  pageEnvelope,
+  type PageRequest,
   readJsonBody,
   validationFailed,
 } from '../http';
@@ -24,7 +29,7 @@ import {
   type SessionRow,
   updateLeagueStore,
 } from '../league-store';
-import { getSessionDivisionIds, getSessionWeeks, toSessionView } from '../league-views';
+import { getSessionWeeks, toSessionView } from '../league-views';
 import { applyLeagueSessionBody, toLeagueSessionWire, toSessionWeekWire } from '../league-wire';
 
 const SESSION_TYPES = ['SPRING', 'SUMMER', 'FALL'] as const;
@@ -52,6 +57,12 @@ const sessionInputSchema = z.strictObject({
 
 const sessionPatchSchema = sessionInputSchema.partial();
 
+// league-be's normaliseBulkSessionIDs: 1 to 100 ids, repeats ignored. league-be also
+// requires uuids; mock ids are not.
+const bulkDeleteSessionsSchema = z.strictObject({
+  ids: z.array(z.string()).min(1).max(100),
+});
+
 const sessionQuerySchema = z.object({
   q: z.string().optional(),
   sessionType: z.enum(SESSION_TYPES).optional(),
@@ -59,6 +70,21 @@ const sessionQuerySchema = z.object({
   status: z.enum(SESSION_STATUSES).optional(),
   sort: z.enum(SESSION_SORTS).default('-starts_on'),
 });
+
+// league-be's default and maximum page size for GET /sessions.
+const sessionPageSchema = z.object({
+  limit: z.coerce.number().int().min(1).max(200).default(10),
+  cursor: z.string().min(1).optional(),
+});
+
+const readSessionPage = (url: URL): PageRequest | null => {
+  const parsed = sessionPageSchema.safeParse({
+    limit: url.searchParams.get('limit') ?? undefined,
+    cursor: url.searchParams.get('cursor') ?? undefined,
+  });
+
+  return parsed.success ? parsed.data : null;
+};
 
 const readSessionQuery = (url: URL): SessionFilters | null => {
   const parsed = sessionQuerySchema.safeParse({
@@ -119,28 +145,10 @@ const rejectProblem = (problem: 'invalid' | 'conflict'): ReturnType<typeof valid
   return problem === 'conflict' ? apiError(409, ERROR_CODE.CONFLICT) : validationFailed();
 };
 
-const deleteSessionCascade = (store: LeagueStore, sessionId: string): LeagueStore => {
-  const divisionIds = getSessionDivisionIds(store, sessionId);
-  const teamIds = new Set(
-    store.teams.filter((team) => divisionIds.has(team.divisionId)).map((team) => team.id),
-  );
-  const teamMatchIds = new Set(
-    store.teamMatches
-      .filter((teamMatch) => divisionIds.has(teamMatch.divisionId))
-      .map((teamMatch) => teamMatch.id),
-  );
-
-  return {
-    ...store,
-    sessions: store.sessions.filter((session) => session.id !== sessionId),
-    divisions: store.divisions.filter((division) => !divisionIds.has(division.id)),
-    teams: store.teams.filter((team) => !teamIds.has(team.id)),
-    players: store.players.filter((player) => !teamIds.has(player.teamId)),
-    teamMatches: store.teamMatches.filter((teamMatch) => !teamMatchIds.has(teamMatch.id)),
-    individualMatches: store.individualMatches.filter(
-      (match) => !teamMatchIds.has(match.teamMatchId),
-    ),
-  };
+// A soft delete, like league-be's: the session leaves every read, its divisions, teams and
+// matches stay. The mock keeps no tombstone because nothing here reads deleted sessions.
+const softDeleteSession = (store: LeagueStore, sessionId: string): LeagueStore => {
+  return { ...store, sessions: store.sessions.filter((session) => session.id !== sessionId) };
 };
 
 // One active session per league: activating a session deactivates the league's others.
@@ -168,16 +176,19 @@ const SESSION_PATH = `${ENDPOINTS.SESSIONS}/:sessionId`;
 
 export const sessionHandlers = [
   http.get(apiUrl(ENDPOINTS.SESSIONS), ({ request }) => {
-    const filters = readSessionQuery(new URL(request.url));
-    if (!filters) {
+    const url = new URL(request.url);
+    const filters = readSessionQuery(url);
+    const page = readSessionPage(url);
+    if (!filters || !page) {
       return validationFailed();
     }
 
     const store = getLeagueStore();
+    const sessions = filterSessions(store.sessions, filters).map((session) => {
+      return toSessionWire(store, session);
+    });
 
-    return listEnvelope(
-      filterSessions(store.sessions, filters).map((session) => toSessionWire(store, session)),
-    );
+    return pageEnvelope(sessions, page);
   }),
 
   http.get<{ sessionId: string }>(apiUrl(SESSION_PATH), ({ params }) => {
@@ -253,15 +264,32 @@ export const sessionHandlers = [
     return envelope(toSessionWire(getLeagueStore(), session));
   }),
 
-  http.delete<{ sessionId: string }>(apiUrl(SESSION_PATH), ({ params }) => {
-    if (!findSession(params.sessionId)) {
-      return notFound();
+  // Best effort like league-be: always 200 once the body is valid, with each id either
+  // deleted or failed.
+  http.delete(apiUrl(ENDPOINTS.SESSIONS), async ({ request }) => {
+    const parsed = bulkDeleteSessionsSchema.safeParse(await readJsonBody(request));
+    if (!parsed.success) {
+      return validationFailed();
     }
 
-    updateLeagueStore((store) => {
-      return deleteSessionCascade(store, params.sessionId);
-    });
+    const result: BulkDeleteSessionsWire = { deleted_ids: [], failed: [] };
+    for (const sessionId of new Set(parsed.data.ids)) {
+      if (!findSession(sessionId)) {
+        const failure: BulkDeleteSessionFailureWire = {
+          id: sessionId,
+          code: ERROR_CODE.NOT_FOUND,
+          message: 'league session not found',
+        };
+        result.failed.push(failure);
+        continue;
+      }
 
-    return noContent();
+      updateLeagueStore((store) => {
+        return softDeleteSession(store, sessionId);
+      });
+      result.deleted_ids.push(sessionId);
+    }
+
+    return envelope(result);
   }),
 ];

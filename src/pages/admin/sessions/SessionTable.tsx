@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import type { MouseEvent } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePath, Link, useNavigate } from 'react-router';
 
@@ -66,7 +66,7 @@ const SortableHead = ({ label, column, sort, onSortChange }: SortableHeadProps) 
 
 interface SessionTableProps {
   sessions: LeagueSession[];
-  totalCount: number;
+  pagination: ReactNode;
   sort: SessionSortOption;
   onSortChange: (sort: SessionSortOption) => void;
   onEdit: (session: LeagueSession) => void;
@@ -75,7 +75,7 @@ interface SessionTableProps {
 
 export const SessionTable = ({
   sessions,
-  totalCount,
+  pagination,
   sort,
   onSortChange,
   onEdit,
@@ -215,11 +215,9 @@ export const SessionTable = ({
           ))}
         </TableBody>
       </Table>
-      <div className="flex justify-between gap-4 border-t px-4 py-2.5 text-xs text-muted-foreground">
-        <span className="tabular">
-          {t('admin.sessions.footer.showing', { shown: sessions.length, total: totalCount })}
-        </span>
+      <div className="flex items-center justify-between gap-4 border-t px-4 py-2.5 text-xs text-muted-foreground">
         <span className="max-md:hidden">{t('admin.sessions.footer.rowHint')}</span>
+        {pagination}
       </div>
     </>
   );

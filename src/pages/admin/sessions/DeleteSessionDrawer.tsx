@@ -1,12 +1,9 @@
-import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { DrawerClose, DrawerFooter } from '@/components/ui/drawer';
-import { Field, FieldLabel } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
 import { useDeleteSession } from '@/hooks/useSessionMutations';
 import { LoaderCircle, TriangleAlert } from '@/lib/icons';
 import type { LeagueSession } from '@/types/league';
@@ -14,44 +11,27 @@ import type { LeagueSession } from '@/types/league';
 import { ResponsiveDrawer } from './ResponsiveDrawer';
 import { ServerErrorAlert } from './ServerErrorAlert';
 
-interface DeleteConfirmValues {
-  confirmName: string;
-}
-
 interface DeleteSessionBodyProps {
   session: LeagueSession;
-  onDone: () => void;
+  onDeleted: () => void;
 }
 
-// Mounted inside the drawer's content, so the typed name and any error reset on every open.
-const DeleteSessionBody = ({ session, onDone }: DeleteSessionBodyProps) => {
+// Mounted inside the drawer's content, so an earlier error resets on every open.
+const DeleteSessionBody = ({ session, onDeleted }: DeleteSessionBodyProps) => {
   const { t } = useTranslation();
   const deleteSession = useDeleteSession();
-  const form = useForm<DeleteConfirmValues>({ defaultValues: { confirmName: '' } });
-  const confirmName = useWatch({ control: form.control, name: 'confirmName' });
-  const isConfirmed = confirmName === session.name;
 
   const handleDelete = (): void => {
-    if (!isConfirmed) {
-      return;
-    }
-
     deleteSession.mutate(session.id, {
       onSuccess: () => {
         toast.success(t('admin.sessions.toast.deleted', { name: session.name }));
-        onDone();
+        onDeleted();
       },
     });
   };
 
   return (
-    <form
-      noValidate
-      onSubmit={(event) => {
-        void form.handleSubmit(handleDelete)(event);
-      }}
-      className="flex min-h-0 flex-1 flex-col"
-    >
+    <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-4 py-5">
         {deleteSession.error !== null && (
           <ServerErrorAlert
@@ -60,39 +40,22 @@ const DeleteSessionBody = ({ session, onDone }: DeleteSessionBodyProps) => {
           />
         )}
 
-        {session.hasSubmittedResults && (
+        {session.isActive && (
           <Alert className="border-highlight/55 bg-highlight-soft">
             <TriangleAlert className="text-highlight-foreground" aria-hidden />
-            <AlertTitle>{t('admin.sessions.deleteConfirm.submittedTitle')}</AlertTitle>
-            <AlertDescription>
-              {t('admin.sessions.deleteConfirm.submittedBody', { name: session.name })}
-            </AlertDescription>
+            <AlertTitle>{t('admin.sessions.deleteConfirm.activeTitle')}</AlertTitle>
+            <AlertDescription>{t('admin.sessions.deleteConfirm.activeBody')}</AlertDescription>
           </Alert>
         )}
 
         <div className="flex flex-col gap-1 rounded-lg bg-muted p-3.5">
-          <p className="font-semibold">{t('admin.sessions.deleteConfirm.cascadeTitle')}</p>
+          <p className="font-semibold">{t('admin.sessions.deleteConfirm.keptTitle')}</p>
           <ul className="tabular list-disc pl-4.5 text-muted-foreground">
-            <li>{t('admin.sessions.deleteConfirm.cascadeTeams')}</li>
-            <li>{t('admin.sessions.deleteConfirm.cascadeWeeks', { count: session.weekCount })}</li>
-            <li>{t('admin.sessions.deleteConfirm.cascadeResults')}</li>
+            <li>{t('admin.sessions.deleteConfirm.keptTeams')}</li>
+            <li>{t('admin.sessions.deleteConfirm.keptWeeks', { count: session.weekCount })}</li>
+            <li>{t('admin.sessions.deleteConfirm.keptResults')}</li>
           </ul>
         </div>
-
-        <Controller
-          name="confirmName"
-          control={form.control}
-          render={({ field }) => {
-            return (
-              <Field>
-                <FieldLabel htmlFor="delete-session-confirm">
-                  {t('admin.sessions.deleteConfirm.confirmLabel', { name: session.name })}
-                </FieldLabel>
-                <Input {...field} id="delete-session-confirm" autoComplete="off" />
-              </Field>
-            );
-          }}
-        />
       </div>
 
       <DrawerFooter className="flex-row justify-end border-t">
@@ -102,9 +65,10 @@ const DeleteSessionBody = ({ session, onDone }: DeleteSessionBodyProps) => {
           </Button>
         </DrawerClose>
         <Button
-          type="submit"
+          type="button"
           variant="destructive"
-          disabled={!isConfirmed || deleteSession.isPending}
+          disabled={deleteSession.isPending}
+          onClick={handleDelete}
         >
           {deleteSession.isPending && <LoaderCircle className="animate-spin" aria-hidden />}
           {deleteSession.isPending
@@ -112,7 +76,7 @@ const DeleteSessionBody = ({ session, onDone }: DeleteSessionBodyProps) => {
             : t('admin.sessions.deleteConfirm.confirm')}
         </Button>
       </DrawerFooter>
-    </form>
+    </div>
   );
 };
 
@@ -121,9 +85,15 @@ interface DeleteSessionDrawerProps {
   // Kept after close, so the title doesn't empty while the drawer animates out.
   session: LeagueSession | null;
   onOpenChange: (open: boolean) => void;
+  onDeleted: () => void;
 }
 
-export const DeleteSessionDrawer = ({ open, session, onOpenChange }: DeleteSessionDrawerProps) => {
+export const DeleteSessionDrawer = ({
+  open,
+  session,
+  onOpenChange,
+  onDeleted,
+}: DeleteSessionDrawerProps) => {
   const { t } = useTranslation();
 
   return (
@@ -136,8 +106,9 @@ export const DeleteSessionDrawer = ({ open, session, onOpenChange }: DeleteSessi
       {session && (
         <DeleteSessionBody
           session={session}
-          onDone={() => {
+          onDeleted={() => {
             onOpenChange(false);
+            onDeleted();
           }}
         />
       )}

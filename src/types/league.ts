@@ -218,6 +218,19 @@ export interface SessionFilters {
   sort?: SessionSort;
 }
 
+// One page of GET /sessions. league-be pages by cursor, not by offset.
+export interface SessionPage {
+  sessions: LeagueSession[];
+  // Rows matching the filters across every page. league-be sends it on the first page only.
+  total: number | undefined;
+  nextCursor: string | undefined;
+}
+
+export interface SessionPageRequest {
+  cursor?: string;
+  limit: number;
+}
+
 // A week is not a table: it is the distinct team_matches.week_no values across the session.
 export interface SessionWeek {
   weekNo: number;

@@ -35,3 +35,19 @@ export interface LeagueSessionBodyWire {
   status?: SessionStatus;
   is_active?: boolean;
 }
+
+export interface BulkDeleteSessionsBodyWire {
+  ids: string[];
+}
+
+export interface BulkDeleteSessionFailureWire {
+  id: string;
+  code: number;
+  message: string;
+}
+
+// Every requested id appears once: in deleted_ids, or in failed with the error it hit.
+export interface BulkDeleteSessionsWire {
+  deleted_ids: string[];
+  failed: BulkDeleteSessionFailureWire[];
+}

@@ -1,4 +1,4 @@
-import { http } from 'msw';
+import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
 import { apiUrl, envelope } from '@/test/handlers';
@@ -63,8 +63,56 @@ describe('LeagueAdminAPI sessions', () => {
       sort: '-starts_on',
     });
 
-    expect(search).toBe('?session_type=SPRING&season_year=2027&sort=-starts_on');
+    expect(search).toBe('?session_type=SPRING&season_year=2027&sort=-starts_on&limit=200');
     expect(sessions[0]).toMatchObject({ sessionType: 'SPRING', seasonYear: 2027, weekCount: 0 });
+  });
+
+  it('follows next_cursor until the last page', async () => {
+    const cursors: (string | null)[] = [];
+    server.use(
+      http.get(apiUrl(ENDPOINTS.SESSIONS), ({ request }) => {
+        const cursor = new URL(request.url).searchParams.get('cursor');
+        cursors.push(cursor);
+
+        if (cursor === null) {
+          return HttpResponse.json({
+            data: [SESSION_WIRE],
+            metadata: { count: 1, total: 2, has_more: true, next_cursor: 'page-2' },
+          });
+        }
+
+        return HttpResponse.json({
+          data: [{ ...SESSION_WIRE, id: 'session-2' }],
+          metadata: { count: 1, has_more: false },
+        });
+      }),
+    );
+
+    const sessions = await LeagueAdminAPI.fetchSessions({});
+
+    expect(cursors).toStrictEqual([null, 'page-2']);
+    expect(sessions.map((session) => session.id)).toStrictEqual(['session-new', 'session-2']);
+  });
+
+  it('fetches one page with its total and next cursor', async () => {
+    let search = '';
+    server.use(
+      http.get(apiUrl(ENDPOINTS.SESSIONS), ({ request }) => {
+        search = new URL(request.url).search;
+
+        return HttpResponse.json({
+          data: [SESSION_WIRE],
+          metadata: { count: 1, total: 11, has_more: true, next_cursor: 'page-2' },
+        });
+      }),
+    );
+
+    const page = await LeagueAdminAPI.fetchSessionPage({ status: 'DRAFT' }, { limit: 10 });
+
+    expect(search).toBe('?status=DRAFT&limit=10');
+    expect(page.total).toBe(11);
+    expect(page.nextCursor).toBe('page-2');
+    expect(page.sessions.map((session) => session.id)).toStrictEqual(['session-new']);
   });
 
   it('creates a session with a snake_case body', async () => {

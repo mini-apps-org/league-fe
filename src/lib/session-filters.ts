@@ -23,8 +23,19 @@ export type SessionSortOption = (typeof SESSION_SORTS)[number];
 
 export const DEFAULT_SESSION_SORT: SessionSortOption = '-starts_on';
 
-// Every session in the default order: the year options are built from this list, and on a
-// fresh visit it is the same query the page itself makes, so it costs no second request.
+// The table's page sizes, in menu order. All are within league-be's 1-200.
+export const SESSION_PAGE_SIZES = [10, 20, 50] as const;
+
+export type SessionPageSize = (typeof SESSION_PAGE_SIZES)[number];
+
+export const DEFAULT_SESSION_PAGE_SIZE: SessionPageSize = 10;
+
+export const isSessionPageSize = (value: number): value is SessionPageSize => {
+  return SESSION_PAGE_SIZES.some((size) => size === value);
+};
+
+// Every session in the default order, for the stats, the nav badge, the year options and the
+// form's checks. The table loads its own pages.
 export const ALL_SESSIONS: SessionFilters = { sort: DEFAULT_SESSION_SORT };
 
 const PARAM = {

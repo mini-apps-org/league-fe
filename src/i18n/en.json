@@ -280,8 +280,11 @@
       "editSession": "Edit {{name}}",
       "deleteSession": "Delete {{name}}",
       "footer": {
-        "showing": "Showing {{shown}} of {{total}} sessions",
-        "rowHint": "Click a row to open its weeks"
+        "showing": "Showing {{from}}–{{to}} of {{total}} sessions",
+        "rowHint": "Click a row to open its weeks",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "rowsPerPage": "Rows per page"
       },
       "states": {
         "errorTitle": "We couldn’t load sessions",
@@ -327,15 +330,14 @@
       },
       "deleteConfirm": {
         "title": "Delete {{name}}?",
-        "subtitle": "This can’t be undone.",
-        "submittedTitle": "This session has submitted results",
-        "submittedBody": "Standings and player stats from {{name}} will be removed too.",
-        "cascadeTitle": "Deleting this session also deletes:",
-        "cascadeTeams": "its divisions and teams",
-        "cascadeWeeks_one": "{{count}} week of team matches",
-        "cascadeWeeks_other": "{{count}} weeks of team matches",
-        "cascadeResults": "every individual match result",
-        "confirmLabel": "Type “{{name}}” to confirm",
+        "subtitle": "The session is hidden everywhere in the app.",
+        "activeTitle": "This is the active session",
+        "activeBody": "No session is active after this until you make another one active.",
+        "keptTitle": "Its data is kept:",
+        "keptTeams": "its divisions and teams",
+        "keptWeeks_one": "{{count}} week of team matches",
+        "keptWeeks_other": "{{count}} weeks of team matches",
+        "keptResults": "every match result",
         "confirm": "Delete session",
         "deleting": "Deleting…",
         "failed": "Couldn’t delete this session"

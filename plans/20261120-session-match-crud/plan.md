@@ -170,7 +170,7 @@ Phase 1 blocks the rest. Phases 2 → 3 → 4 each link into the next, but each 
 - `pnpm lint`, `pnpm typecheck` and `pnpm test` pass.
 - The en and vi files have the same shape.
 
-## As built: league-be sessions API (2026-11-25)
+## As built: league-be sessions API (updated 2026-11-27)
 
 league-be serves the session routes (`feat/league-sessions-api`), and the dev MSW worker is
 gone. The contract above changed in these places:
@@ -181,12 +181,22 @@ gone. The contract above changed in these places:
   camelCase types in `src/types/league.ts`. The wire types are in `src/types/league-wire.ts`.
 - **The envelope is `{data, metadata?}`**, where `metadata` = `{count, has_more, total?, next_cursor?}`
   on lists only (`src/types/api.ts`). There is no `session_id` or top-level `count`.
+- **The list is paged by cursor** (`limit` 1–200, default 10; `metadata.next_cursor` until the
+  last page; `metadata.total` on the first page). The table asks for 10, 20 or 50 per page (10 by default)
+  (`fetchSessionPage`, `useSessionPagination`), and keeps the cursors it has used to go back.
+  The filtered total comes from the cached first page. `fetchSessions` asks for 200 and follows
+  the cursor, because the stats, the nav badge and the duplicate-name check need every session.
+- **`DELETE /sessions/{id}` is a soft delete**: the session is hidden and stops being active,
+  and its divisions, teams and matches are kept. `DELETE /sessions/{id}/permanent` cascades, but
+  only for an already deleted session. Bulk `DELETE /sessions` and `DELETE /sessions/permanent`
+  take `{ids}` and return `{deleted_ids, failed}`. The UI uses only the single soft delete,
+  because no endpoint lists deleted sessions to permanently delete from.
 - **Name is 3–60 characters**, year 2000–2100, `ends_on >= starts_on`; the status defaults to `DRAFT`.
 - **Open questions 1–3 and 5:** the routes are `/sessions`; one league, resolved as the only
   active league; one active session per league, enforced by a partial unique index, and
-  activating one deactivates the others; a delete with submitted results is allowed.
+  activating one deactivates the others; a delete with submitted results is allowed (it is soft).
 - **409001 has three meanings:** a duplicate name, a race to activate two sessions at once, or a
-  delete of a session whose teams play in another session. The form marks the name field for
+  permanent delete of a session whose teams play in another session. The form marks the name field for
   all three until league-be gives the last two their own codes.
 
 Team matches, divisions by session, venues, rosters and individual matches are not served yet.

@@ -62,6 +62,17 @@ export function toApiError(err: unknown): ApiRequestError {
   return new ApiRequestError(0, ERROR_CODE.INTERNAL, maybeAxios?.message ?? 'Unknown error');
 }
 
+// league-be codes carry their HTTP status in the first three digits: 404001 is a 404.
+const CODES_PER_STATUS = 1000;
+
+// A bulk league-be request answers 200 and lists each item it could not process with its
+// own code, so the caller has to raise the error itself.
+export const toBulkItemApiError = (failure: { code: number; message: string }): ApiRequestError => {
+  const code = KNOWN_CODES.has(failure.code) ? (failure.code as ErrorCode) : ERROR_CODE.INTERNAL;
+
+  return new ApiRequestError(Math.trunc(code / CODES_PER_STATUS), code, failure.message);
+};
+
 export const messageFor = (err: unknown): string => {
   const code = isApiError(err) ? err.code : ERROR_CODE.INTERNAL;
 

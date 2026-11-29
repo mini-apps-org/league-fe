@@ -280,8 +280,11 @@
       "editSession": "Sửa {{name}}",
       "deleteSession": "Xoá {{name}}",
       "footer": {
-        "showing": "Hiển thị {{shown}} trên {{total}} mùa giải",
-        "rowHint": "Bấm vào một dòng để mở các tuần"
+        "showing": "Hiển thị {{from}}–{{to}} trên {{total}} mùa giải",
+        "rowHint": "Bấm vào một dòng để mở các tuần",
+        "previousPage": "Trang trước",
+        "nextPage": "Trang sau",
+        "rowsPerPage": "Số dòng mỗi trang"
       },
       "states": {
         "errorTitle": "Không tải được danh sách mùa giải",
@@ -327,15 +330,14 @@
       },
       "deleteConfirm": {
         "title": "Xoá {{name}}?",
-        "subtitle": "Không thể hoàn tác thao tác này.",
-        "submittedTitle": "Mùa giải này đã có kết quả được gửi",
-        "submittedBody": "Bảng xếp hạng và thống kê người chơi của {{name}} cũng sẽ bị xoá.",
-        "cascadeTitle": "Xoá mùa giải này cũng sẽ xoá:",
-        "cascadeTeams": "các bảng đấu và đội",
-        "cascadeWeeks_one": "{{count}} tuần trận đấu đồng đội",
-        "cascadeWeeks_other": "{{count}} tuần trận đấu đồng đội",
-        "cascadeResults": "mọi kết quả trận đấu cá nhân",
-        "confirmLabel": "Nhập “{{name}}” để xác nhận",
+        "subtitle": "Mùa giải sẽ bị ẩn khỏi mọi nơi trong ứng dụng.",
+        "activeTitle": "Đây là mùa giải đang hoạt động",
+        "activeBody": "Sau khi xoá, sẽ không có mùa giải nào hoạt động cho đến khi bạn kích hoạt một mùa giải khác.",
+        "keptTitle": "Dữ liệu vẫn được giữ lại:",
+        "keptTeams": "các bảng đấu và đội",
+        "keptWeeks_one": "{{count}} tuần trận đấu đồng đội",
+        "keptWeeks_other": "{{count}} tuần trận đấu đồng đội",
+        "keptResults": "mọi kết quả trận đấu",
         "confirm": "Xoá mùa giải",
         "deleting": "Đang xoá…",
         "failed": "Không xoá được mùa giải này"

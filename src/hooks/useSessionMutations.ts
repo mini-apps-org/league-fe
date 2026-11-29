@@ -53,7 +53,8 @@ export const useDeleteSession = (): UseMutationResult<void, ApiRequestError, str
     mutationFn: (sessionId) => {
       return LeagueAdminAPI.deleteSession(sessionId);
     },
-    // The delete cascades to divisions and matches, so their cached lists go stale too.
+    // A soft delete hides the session from every read, its matches included, so their cached
+    // lists go stale too.
     onSuccess: async (_, sessionId) => {
       queryClient.removeQueries({ queryKey: leagueQueries.sessionDetail(sessionId) });
       await Promise.all([

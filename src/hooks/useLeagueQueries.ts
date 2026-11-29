@@ -9,6 +9,8 @@ import type {
   LeagueSession,
   RosterEntry,
   SessionFilters,
+  SessionPage,
+  SessionPageRequest,
   SessionWeek,
   TeamMatchFilters,
   TeamRef,
@@ -17,6 +19,13 @@ import type {
 
 export const useSessions = (filters: SessionFilters): UseQueryResult<LeagueSession[]> => {
   return useQuery(leagueQueries.sessions(filters));
+};
+
+export const useSessionPage = (
+  filters: SessionFilters,
+  page: SessionPageRequest,
+): UseQueryResult<SessionPage> => {
+  return useQuery(leagueQueries.sessionPage(filters, page));
 };
 
 export const useSession = (sessionId: string): UseQueryResult<LeagueSession> => {

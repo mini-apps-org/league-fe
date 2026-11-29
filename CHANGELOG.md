@@ -1,3 +1,8 @@
+# 2026-11-27
+
+- feat(sessions): the sessions table is paged, with a rows-per-page select (10, 20 or 50; 10 by default), previous and next buttons and a “Showing 11–20 of 34” range, following league-be's cursor paging of `GET /sessions`. Changing a filter, the sort or the page size, or deleting a session, returns to the first page. The stats, nav badge and duplicate-name check still load every page, at 200 per request
+- fix(sessions): deleting a session is now a soft delete in league-be. The drawer says its divisions, teams and results are kept, warns when it is the active session, and no longer asks you to type the name
+
 # 2026-11-25
 
 - feat(sessions): `/admin/sessions` uses league-be's `/api/v1/sessions`. Sessions are snake_case on the wire, and `src/api/league-session-mappers.ts` converts them

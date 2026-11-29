@@ -1,0 +1,55 @@
+import { useState } from 'react';
+
+import { DEFAULT_SESSION_PAGE_SIZE, type SessionPageSize } from '@/lib/session-filters';
+import type { SessionFilters } from '@/types/league';
+
+export interface SessionPagination {
+  // undefined on the first page.
+  cursor: string | undefined;
+  pageSize: SessionPageSize;
+  // Zero-based.
+  pageIndex: number;
+  hasPreviousPage: boolean;
+  goToNextPage: (nextCursor: string) => void;
+  goToPreviousPage: () => void;
+  goToFirstPage: () => void;
+  changePageSize: (pageSize: SessionPageSize) => void;
+}
+
+interface CursorStack {
+  stackKey: string;
+  cursors: string[];
+}
+
+// league-be pages by cursor, so the way back is the cursors used to get here. They belong to
+// one set of filters, sort and page size: a change to any of them returns to the first page
+// instead of reusing a cursor from another ordering or a page of another length.
+export const useSessionPagination = (filters: SessionFilters): SessionPagination => {
+  const [pageSize, setPageSize] = useState<SessionPageSize>(DEFAULT_SESSION_PAGE_SIZE);
+  const stackKey = JSON.stringify({ filters, pageSize });
+  const [stack, setStack] = useState<CursorStack>({ stackKey, cursors: [] });
+  const cursors = stack.stackKey === stackKey ? stack.cursors : [];
+
+  const goToNextPage = (nextCursor: string): void => {
+    setStack({ stackKey, cursors: [...cursors, nextCursor] });
+  };
+
+  const goToPreviousPage = (): void => {
+    setStack({ stackKey, cursors: cursors.slice(0, -1) });
+  };
+
+  const goToFirstPage = (): void => {
+    setStack({ stackKey, cursors: [] });
+  };
+
+  return {
+    cursor: cursors.at(-1),
+    pageSize,
+    pageIndex: cursors.length,
+    hasPreviousPage: cursors.length > 0,
+    goToNextPage,
+    goToPreviousPage,
+    goToFirstPage,
+    changePageSize: setPageSize,
+  };
+};

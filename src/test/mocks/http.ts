@@ -26,6 +26,30 @@ export const listEnvelope = <T>(items: T[]): HttpResponse<Record<string, unknown
   return HttpResponse.json({ data: items, metadata });
 };
 
+export interface PageRequest {
+  limit: number;
+  cursor?: string;
+}
+
+// A list paged by cursor, as league-be's NewPageMetadata builds it: total on the first page
+// only, next_cursor on every page but the last. The mock's cursor is just the next offset.
+export const pageEnvelope = <T>(
+  items: T[],
+  page: PageRequest,
+): HttpResponse<Record<string, unknown>> => {
+  const offset = page.cursor === undefined ? 0 : Number(page.cursor);
+  const data = items.slice(offset, offset + page.limit);
+  const nextOffset = offset + data.length;
+  const metadata: ApiMetadata = {
+    count: data.length,
+    has_more: nextOffset < items.length,
+    ...(page.cursor === undefined && { total: items.length }),
+    ...(nextOffset < items.length && { next_cursor: String(nextOffset) }),
+  };
+
+  return HttpResponse.json({ data, metadata });
+};
+
 export const noContent = (): HttpResponse<null> => {
   return new HttpResponse(null, { status: 204 });
 };

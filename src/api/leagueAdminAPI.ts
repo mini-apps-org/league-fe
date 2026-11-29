@@ -1,3 +1,4 @@
+import { toBulkItemApiError } from '@/lib/errors';
 import type { ApiEnvelope } from '@/types/api';
 import type {
   AdminTeamMatch,
@@ -9,6 +10,8 @@ import type {
   RosterEntry,
   SessionFilters,
   SessionInput,
+  SessionPage,
+  SessionPageRequest,
   SessionPatch,
   SessionWeek,
   TeamMatchFilters,
@@ -16,27 +19,55 @@ import type {
   TeamMatchPatch,
   VenueRef,
 } from '@/types/league';
-import type { LeagueSessionWeekWire, LeagueSessionWire } from '@/types/league-wire';
+import type {
+  BulkDeleteSessionsBodyWire,
+  BulkDeleteSessionsWire,
+  LeagueSessionWeekWire,
+  LeagueSessionWire,
+} from '@/types/league-wire';
 
 import { BaseAPI } from './baseAPI';
 import { ENDPOINTS } from './endpoints';
 import { toLeagueSession, toLeagueSessionBody, toSessionWeek } from './league-session-mappers';
 
-// Super-admin management of sessions, team matches and individual matches. Bodies are spelled
-// out field by field so a form object with extra keys can't leak into a request: league-be
-// rejects unknown fields with 400001. Sessions are snake_case on the wire, so they go through
-// league-session-mappers.ts.
-class BaseLeagueAdminAPI extends BaseAPI {
-  async fetchSessions(filters: SessionFilters): Promise<LeagueSession[]> {
-    const { data } = await this.get<ApiEnvelope<LeagueSessionWire[]>>(ENDPOINTS.SESSIONS, {
-      q: filters.q,
-      session_type: filters.sessionType,
-      season_year: filters.seasonYear,
-      status: filters.status,
-      sort: filters.sort,
-    });
+// league-be's maximum page size for GET /sessions.
+const SESSION_PAGE_LIMIT_MAX = 200;
 
-    return data.map(toLeagueSession);
+class BaseLeagueAdminAPI extends BaseAPI {
+  async fetchSessionPage(filters: SessionFilters, page: SessionPageRequest): Promise<SessionPage> {
+    const { data, metadata } = await this.get<ApiEnvelope<LeagueSessionWire[]>>(
+      ENDPOINTS.SESSIONS,
+      {
+        q: filters.q,
+        session_type: filters.sessionType,
+        season_year: filters.seasonYear,
+        status: filters.status,
+        sort: filters.sort,
+        limit: page.limit,
+        cursor: page.cursor,
+      },
+    );
+
+    return {
+      sessions: data.map(toLeagueSession),
+      total: metadata?.total,
+      nextCursor: metadata?.next_cursor,
+    };
+  }
+
+  // Every matching session, for the views that count or search across all of them: the stats,
+  // the nav badge and the form's duplicate-name check. The table pages with fetchSessionPage.
+  async fetchSessions(filters: SessionFilters): Promise<LeagueSession[]> {
+    const sessions: LeagueSession[] = [];
+    let cursor: string | undefined;
+
+    do {
+      const page = await this.fetchSessionPage(filters, { cursor, limit: SESSION_PAGE_LIMIT_MAX });
+      sessions.push(...page.sessions);
+      cursor = page.nextCursor;
+    } while (cursor !== undefined);
+
+    return sessions;
   }
 
   async fetchSession(sessionId: string): Promise<LeagueSession> {
@@ -65,8 +96,19 @@ class BaseLeagueAdminAPI extends BaseAPI {
     return toLeagueSession(data);
   }
 
+  // A soft delete: league-be hides the session and keeps its divisions, teams and matches.
+  // league-be only deletes in bulk, and answers 200 even when the one id failed, so the
+  // failure is raised here and callers keep seeing an ApiRequestError.
   async deleteSession(sessionId: string): Promise<void> {
-    await this.delete<void>(`${ENDPOINTS.SESSIONS}/${sessionId}`);
+    const body: BulkDeleteSessionsBodyWire = { ids: [sessionId] };
+    const { data } = await this.delete<ApiEnvelope<BulkDeleteSessionsWire>>(ENDPOINTS.SESSIONS, {
+      data: body,
+    });
+
+    const [failure] = data.failed;
+    if (failure !== undefined) {
+      throw toBulkItemApiError(failure);
+    }
   }
 
   async fetchSessionWeeks(sessionId: string): Promise<SessionWeek[]> {
