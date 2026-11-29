@@ -6,15 +6,8 @@ import type {
   IndividualMatch,
   TeamOption,
 } from '@/types/league';
-import type { Session, SessionWeek } from '@/types/sessions';
 
-import type {
-  IndividualMatchRow,
-  LeagueStore,
-  SessionRow,
-  TeamMatchRow,
-  TeamRow,
-} from './league-store';
+import type { IndividualMatchRow, LeagueStore, TeamMatchRow, TeamRow } from './league-store';
 
 // The store keeps its foreign keys consistent, so a dangling one is a bug in the mock itself.
 const requireRow = <T>(row: T | undefined, description: string): T => {
@@ -98,39 +91,4 @@ export const getSessionTeamMatches = (store: LeagueStore, sessionId: string): Te
   const divisionIds = getSessionDivisionIds(store, sessionId);
 
   return store.teamMatches.filter((teamMatch) => divisionIds.has(teamMatch.divisionId));
-};
-
-export const getSessionWeeks = (store: LeagueStore, sessionId: string): SessionWeek[] => {
-  const weeks = new Map<number, SessionWeek>();
-
-  getSessionTeamMatches(store, sessionId).forEach((teamMatch) => {
-    const week = weeks.get(teamMatch.weekNo) ?? {
-      week_no: teamMatch.weekNo,
-      match_count: 0,
-      submitted_count: 0,
-      first_scheduled_at: teamMatch.scheduledAt,
-    };
-
-    weeks.set(teamMatch.weekNo, {
-      ...week,
-      match_count: week.match_count + 1,
-      submitted_count: week.submitted_count + (teamMatch.status === 'submitted' ? 1 : 0),
-      first_scheduled_at:
-        teamMatch.scheduledAt < week.first_scheduled_at
-          ? teamMatch.scheduledAt
-          : week.first_scheduled_at,
-    });
-  });
-
-  return [...weeks.values()].sort((a, b) => a.week_no - b.week_no);
-};
-
-export const toSessionView = (store: LeagueStore, session: SessionRow): Session => {
-  return {
-    ...session,
-    week_count: getSessionWeeks(store, session.id).length,
-    has_submitted_results: getSessionTeamMatches(store, session.id).some(
-      (teamMatch) => teamMatch.status === 'submitted',
-    ),
-  };
 };

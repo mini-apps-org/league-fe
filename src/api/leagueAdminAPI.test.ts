@@ -2,7 +2,6 @@ import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
 import { apiUrl, envelope } from '@/test/handlers';
-import { getLeagueStore } from '@/test/mocks/league-store';
 import { server } from '@/test/server';
 
 import { ENDPOINTS } from './endpoints';
@@ -154,20 +153,5 @@ describe('LeagueAdminAPI sessions', () => {
 
     expect(getBody()).toStrictEqual({ is_active: true });
     expect(updated.is_active).toBe(true);
-  });
-
-  it('reads the default mock, which answers in league-be’s shape', async () => {
-    const seeded = getLeagueStore().sessions[0];
-    if (!seeded) {
-      throw new Error('the league seed has no sessions');
-    }
-
-    const session = await LeagueAdminAPI.fetchSession(seeded.id);
-
-    expect(session).toMatchObject({
-      id: seeded.id,
-      name: seeded.name,
-      league_id: seeded.league_id,
-    });
   });
 });

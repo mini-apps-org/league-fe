@@ -6,14 +6,11 @@ import type {
   TeamOption,
   VenueOption,
 } from '@/types/league';
-import type { Session } from '@/types/sessions';
 
 import { createLeagueSeed } from './league-seed';
 
 // Rows mirror league-be's tables: foreign keys instead of the nested refs the API returns.
-// league-views.ts turns them into response shapes. A session's week_count and
-// has_submitted_results are derived per response, so the row leaves them out.
-export type SessionRow = Omit<Session, 'week_count' | 'has_submitted_results'>;
+// league-views.ts turns them into response shapes.
 
 export interface TeamRow extends TeamOption {
   divisionId: string;
@@ -45,7 +42,6 @@ export interface IndividualMatchRow extends Omit<
 }
 
 export interface LeagueStore {
-  sessions: SessionRow[];
   divisions: Division[];
   teams: TeamRow[];
   players: PlayerRow[];
