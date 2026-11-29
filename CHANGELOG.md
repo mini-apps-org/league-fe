@@ -1,13 +1,29 @@
-# 2026-11-27
+## Unreleased
 
-- feat(sessions): the sessions table is paged, with a rows-per-page select (10, 20 or 50; 10 by default), previous and next buttons and a “Showing 11–20 of 34” range, following league-be's cursor paging of `GET /sessions`. Changing a filter, the sort or the page size, or deleting a session, returns to the first page. The stats, nav badge and duplicate-name check still load every page, at 200 per request
-- fix(sessions): deleting a session is now a soft delete in league-be. The drawer says its divisions, teams and results are kept, warns when it is the active session, and no longer asks you to type the name
+- [#PR11](https://github.com/mini-apps-org/league-fe/pull/11)
+  - feat(sessions): `/admin/sessions` uses league-be's `/api/v1/sessions`. Sessions are snake_case on the wire, and `src/api/league-session-mappers.ts` converts them
+  - feat(sessions): the sessions table is paged, with a rows-per-page select (10, 20 or 50; 10 by default), previous and next buttons and a “Showing 11–20 of 34” range, following league-be's cursor paging of `GET /sessions`. Changing a filter, the sort or the page size, or deleting a session, returns to the first page. The stats, nav badge and duplicate-name check still load every page, at 200 per request
+  - fix(sessions): deleting a session is now a soft delete in league-be. The drawer says its divisions, teams and results are kept, warns when it is the active session, and no longer asks you to type the name
+  - chore(dev): the MSW dev worker no longer serves sessions; it serves only the Teams pickers' division and venue lists until league-be does. MSW's session handlers for Vitest now answer in league-be's shape
+  - test(sessions): cover the session mappers, the page request and the request bodies and params the admin client sends
 
-# 2026-11-25
+## [0.4.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.4.0) - 2026-11-28
+- [#PR13](https://github.com/mini-apps-org/league-fe/pull/13)
+  - feat(team): pick divisions and venues from a select instead of pasting their IDs
+  - feat(team): fall back to the ID input until league-be lists divisions and venues
+  - refactor: rename the `…Ref` types to `…Option`, `DivisionSummary` and `RosterEntryKey`
+  - test: cover `LookupSelect` and the division and venue grouping
 
-- feat(sessions): `/admin/sessions` uses league-be's `/api/v1/sessions`. Sessions are snake_case on the wire, and `src/api/league-session-mappers.ts` converts them
-- chore(dev): remove the MSW dev worker, `public/mockServiceWorker.js` and `VITE_API_MOCKS`. `pnpm dev` always calls league-be. MSW stays for Vitest, and its session handlers now answer in league-be's shape
-- test(sessions): cover the session mappers and the request bodies and params the admin client sends
+## [0.3.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.3.0) - 2026-11-28
+
+- [#PR12](https://github.com/mini-apps-org/league-fe/pull/12)
+  - feat(team): add the Teams list at `/admin/teams` with search, filters and sort
+  - feat(team): add the team page at `/admin/teams/:id` for divisions, roster and captain
+  - feat(team): create, delete and bulk-delete teams
+  - feat(team): load more teams and players as you scroll, and select all on mobile
+  - fix(nav): show the breadcrumb trail on admin pages, with the team's name on team pages
+  - fix(api): match `ApiEnvelope` to league-be's response
+  - style(ui): show team codes and IDs in the app font
 
 # 2026-11-24
 
