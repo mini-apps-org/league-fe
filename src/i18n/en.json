@@ -572,8 +572,6 @@
       "playerSummary": "{{name}} · SL{{skill}} · {{played}} played · on {{team}}",
       "targetTeam": "Move to team",
       "targetTeamPlaceholder": "Choose a team in this division",
-      "division": "Division ID (optional)",
-      "divisionHint": "Leave empty to keep the player's current division.",
       "impactTitle": "What happens",
       "impactLeaves": "{{name}} leaves {{team}} today",
       "impactStats": "their matches and points stay with {{team}}",

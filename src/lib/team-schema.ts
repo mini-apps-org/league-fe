@@ -73,7 +73,6 @@ export type DivisionIdValues = z.infer<typeof divisionIdSchema>;
 // division_id empty keeps the player in their current division.
 export const transferSchema = z.object({
   team_id: z.string().refine(isUUID, { error: 'targetTeam' }),
-  division_id: optionalId,
 });
 
 export type TransferValues = z.infer<typeof transferSchema>;

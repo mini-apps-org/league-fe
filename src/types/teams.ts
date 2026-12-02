@@ -100,8 +100,7 @@ export interface RosterEntryKey {
   playerId: string;
 }
 
-// division_id absent keeps the player in their current division.
+// The player lands in the target team's division.
 export interface TransferRosterPlayerInput {
   team_id: string;
-  division_id?: string;
 }

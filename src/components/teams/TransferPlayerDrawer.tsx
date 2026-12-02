@@ -5,7 +5,6 @@ import { toast } from 'sonner';
 
 import { ResponsiveDrawer } from '@/components/league/ResponsiveDrawer';
 import { TeamFieldError } from '@/components/teams/TeamFieldError';
-import { TeamTextField } from '@/components/teams/TeamTextField';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
@@ -49,17 +48,14 @@ export const TransferPlayerDrawer = ({
   );
   const form = useForm<TransferValues>({
     resolver: zodResolver(transferSchema),
-    defaultValues: { team_id: '', division_id: '' },
+    defaultValues: { team_id: '' },
   });
 
   const handleSubmit = form.handleSubmit(async (values) => {
     try {
       await transfer.mutateAsync({
         ref: { teamId: team.id, divisionId, playerId: player.player_id },
-        input: {
-          team_id: values.team_id,
-          division_id: values.division_id === '' ? undefined : values.division_id,
-        },
+        input: { team_id: values.team_id },
       });
       toast.success(t('teams.transfer.success', { name: player.full_name }));
       onClose();
@@ -142,12 +138,6 @@ export const TransferPlayerDrawer = ({
                 </Field>
               );
             }}
-          />
-          <TeamTextField
-            control={form.control}
-            name="division_id"
-            label={t('teams.transfer.division')}
-            description={t('teams.transfer.divisionHint')}
           />
         </FieldGroup>
         <div className="flex flex-col gap-1 text-sm">

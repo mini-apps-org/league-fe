@@ -572,8 +572,6 @@
       "playerSummary": "{{name}} · SL{{skill}} · đã đấu {{played}} · thuộc {{team}}",
       "targetTeam": "Chuyển đến đội",
       "targetTeamPlaceholder": "Chọn một đội trong bảng đấu này",
-      "division": "ID bảng đấu (không bắt buộc)",
-      "divisionHint": "Để trống để giữ bảng đấu hiện tại của cơ thủ.",
       "impactTitle": "Điều sẽ xảy ra",
       "impactLeaves": "{{name}} rời {{team}} từ hôm nay",
       "impactStats": "các trận và điểm vẫn tính cho {{team}}",
