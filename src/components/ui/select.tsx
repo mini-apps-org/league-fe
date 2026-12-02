@@ -50,8 +50,10 @@ function SelectTrigger({
 function SelectContent({
   className,
   children,
-  position = 'item-aligned',
-  align = 'center',
+  position = 'popper',
+  sideOffset=0,
+  align = 'start',
+  alignOffset=0,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
@@ -67,6 +69,8 @@ function SelectContent({
         )}
         position={position}
         align={align}
+        alignOffset={alignOffset}
+        sideOffset={sideOffset}
         {...props}
       >
         <SelectScrollUpButton />
