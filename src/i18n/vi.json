@@ -440,6 +440,7 @@
       "captainLater": "Bạn sẽ chọn đội trưởng sau khi thêm cơ thủ. Đội trưởng phải có trong danh sách đang thi đấu."
     },
     "edit": {
+      "action": "Sửa {{name}}",
       "open": "Sửa đội",
       "title": "Sửa đội",
       "description": "Thay đổi được áp dụng ngay.",

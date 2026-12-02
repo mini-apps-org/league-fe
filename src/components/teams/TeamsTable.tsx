@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { PermissionGate } from '@/components/PermissionGate';
 import { CaptainBadge } from '@/components/teams/CaptainBadge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -13,7 +14,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { formatDate } from '@/lib/format';
-import { Trash2 } from '@/lib/icons';
+import { Pencil, Trash2 } from '@/lib/icons';
 import { getTeamPath } from '@/lib/team-paths';
 import type { Team } from '@/types/teams';
 
@@ -24,8 +25,8 @@ export interface TeamRowsProps {
   selectedIds: ReadonlySet<string>;
   onToggle: (teamId: string) => void;
   onToggleAll: (checked: boolean) => void;
-  // Undefined when the user cannot delete teams: no checkboxes, no delete action.
-  onDelete?: (team: Team) => void;
+  onEdit: (team: Team) => void;
+  onDelete: (team: Team) => void;
 }
 
 export const TeamsTable = ({
@@ -34,10 +35,10 @@ export const TeamsTable = ({
   selectedIds,
   onToggle,
   onToggleAll,
+  onEdit,
   onDelete,
 }: TeamRowsProps) => {
   const { t } = useTranslation();
-  const canDelete = onDelete !== undefined;
   const selectedOnPage = teams.filter((team) => selectedIds.has(team.id)).length;
   const allChecked = selectedOnPage > 0 && selectedOnPage === teams.length;
   const headerChecked = selectedOnPage > 0 && !allChecked ? 'indeterminate' : allChecked;
@@ -47,7 +48,8 @@ export const TeamsTable = ({
       <Table>
         <TableHeader>
           <TableRow>
-            {canDelete && (
+            {/* Selection only feeds bulk delete, so it shares delete's permission. */}
+            <PermissionGate required="team.delete">
               <TableHead className="w-10">
                 <Checkbox
                   checked={headerChecked}
@@ -57,15 +59,13 @@ export const TeamsTable = ({
                   }}
                 />
               </TableHead>
-            )}
+            </PermissionGate>
             <TableHead>{t('teams.list.columns.team')}</TableHead>
             <TableHead>{t('teams.list.columns.captain')}</TableHead>
             <TableHead>{t('teams.list.columns.created')}</TableHead>
-            {canDelete && (
-              <TableHead className="w-12">
-                <span className="sr-only">{t('teams.list.columns.actions')}</span>
-              </TableHead>
-            )}
+            <TableHead className="w-24">
+              <span className="sr-only">{t('teams.list.columns.actions')}</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -74,7 +74,7 @@ export const TeamsTable = ({
 
             return (
               <TableRow key={team.id} data-state={isSelected ? 'selected' : undefined}>
-                {canDelete && (
+                <PermissionGate required="team.delete">
                   <TableCell>
                     <Checkbox
                       checked={isSelected}
@@ -84,7 +84,7 @@ export const TeamsTable = ({
                       }}
                     />
                   </TableCell>
-                )}
+                </PermissionGate>
                 <TableCell>
                   <span className="flex items-center gap-3">
                     <span className="tabular rounded-chip bg-sunken px-2 py-0.5 text-xs">
@@ -104,20 +104,34 @@ export const TeamsTable = ({
                 <TableCell className="text-muted-foreground">
                   {formatDate(team.created_at)}
                 </TableCell>
-                {canDelete && (
-                  <TableCell>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={t('teams.delete.action', { name: team.name })}
-                      onClick={() => {
-                        onDelete(team);
-                      }}
-                    >
-                      <Trash2 aria-hidden />
-                    </Button>
-                  </TableCell>
-                )}
+                <TableCell>
+                  <span className="flex items-center justify-end gap-1">
+                    <PermissionGate required="team.update">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={t('teams.edit.action', { name: team.name })}
+                        onClick={() => {
+                          onEdit(team);
+                        }}
+                      >
+                        <Pencil aria-hidden />
+                      </Button>
+                    </PermissionGate>
+                    <PermissionGate required="team.delete">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={t('teams.delete.action', { name: team.name })}
+                        onClick={() => {
+                          onDelete(team);
+                        }}
+                      >
+                        <Trash2 aria-hidden />
+                      </Button>
+                    </PermissionGate>
+                  </span>
+                </TableCell>
               </TableRow>
             );
           })}

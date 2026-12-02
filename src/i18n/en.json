@@ -440,6 +440,7 @@
       "captainLater": "You'll pick a captain after you add players. The captain must be on the team's active roster."
     },
     "edit": {
+      "action": "Edit {{name}}",
       "open": "Edit team",
       "title": "Edit team",
       "description": "Changes apply right away.",

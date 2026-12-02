@@ -11,6 +11,7 @@ import { BulkDeleteDrawer } from '@/components/teams/BulkDeleteDrawer';
 import { type BulkDeleteOutcome, BulkDeleteResult } from '@/components/teams/BulkDeleteResult';
 import { CreateTeamDrawer } from '@/components/teams/CreateTeamDrawer';
 import { DeleteTeamDrawer } from '@/components/teams/DeleteTeamDrawer';
+import { EditTeamDrawer } from '@/components/teams/EditTeamDrawer';
 import { TeamCards } from '@/components/teams/TeamCards';
 import { TeamsTable } from '@/components/teams/TeamsTable';
 import { TeamsTableSkeleton } from '@/components/teams/TeamsTableSkeleton';
@@ -19,23 +20,37 @@ import { Button } from '@/components/ui/button';
 import { useIsMobile } from '@/hooks/useMobile';
 import { useHasPermission } from '@/hooks/usePermissions';
 import { type TeamFilterName, useTeamFilters } from '@/hooks/useTeamFilters';
-import { useTeams } from '@/hooks/useTeams';
+import { useRoster, useTeams } from '@/hooks/useTeams';
 import { Plus, Search, Shield, TriangleAlert } from '@/lib/icons';
+import { DEFAULT_PAGE_SIZE } from '@/lib/paging';
 import type { Team } from '@/types/teams';
 
-type TeamsDrawer = { kind: 'create' } | { kind: 'delete'; team: Team } | { kind: 'bulkDelete' };
+type TeamsDrawer =
+  | { kind: 'create' }
+  | { kind: 'edit'; team: Team }
+  | { kind: 'delete'; team: Team }
+  | { kind: 'bulkDelete' };
 
 export const AdminTeamsPage = () => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const canCreate = useHasPermission('team.create');
-  const canDelete = useHasPermission('team.delete');
   const { params, hasFilters, setFilter, clearFilters } = useTeamFilters();
   const teamsQuery = useTeams(params);
   const [toolbarKey, setToolbarKey] = useState(0);
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(new Set());
   const [drawer, setDrawer] = useState<TeamsDrawer | null>(null);
   const [bulkOutcome, setBulkOutcome] = useState<BulkDeleteOutcome | null>(null);
+
+  const editingTeam = drawer?.kind === 'edit' ? drawer.team : null;
+  // A captain must be on an active roster, so the candidates come from the filtered division.
+  // With no division filter the query stays disabled and the captain cannot be changed here.
+  const captainRosterQuery = useRoster(editingTeam?.id ?? '', {
+    division_id: editingTeam === null ? '' : params.division_id,
+    sort: 'joined_at',
+    limit: DEFAULT_PAGE_SIZE,
+  });
+  const captainCandidates = captainRosterQuery.data?.pages.flatMap((page) => page.data) ?? [];
 
   const teams = teamsQuery.data?.pages.flatMap((page) => page.data) ?? [];
   const total = teamsQuery.data?.pages[0]?.metadata.total ?? teams.length;
@@ -85,11 +100,13 @@ export const AdminTeamsPage = () => {
     setDrawer(null);
   };
 
-  const handleDelete = canDelete
-    ? (team: Team) => {
-        setDrawer({ kind: 'delete', team });
-      }
-    : undefined;
+  const handleEdit = (team: Team) => {
+    setDrawer({ kind: 'edit', team });
+  };
+
+  const handleDelete = (team: Team) => {
+    setDrawer({ kind: 'delete', team });
+  };
 
   const rowsProps = {
     teams,
@@ -97,6 +114,7 @@ export const AdminTeamsPage = () => {
     selectedIds,
     onToggle: handleToggle,
     onToggleAll: handleToggleAll,
+    onEdit: handleEdit,
     onDelete: handleDelete,
   };
 
@@ -233,6 +251,13 @@ export const AdminTeamsPage = () => {
 
       {drawer?.kind === 'create' && (
         <CreateTeamDrawer defaultDivisionId={params.division_id} onClose={closeDrawer} />
+      )}
+      {drawer?.kind === 'edit' && (
+        <EditTeamDrawer
+          team={drawer.team}
+          captainCandidates={captainCandidates}
+          onClose={closeDrawer}
+        />
       )}
       {drawer?.kind === 'delete' && (
         <DeleteTeamDrawer team={drawer.team} onClose={closeDrawer} onDeleted={closeDrawer} />

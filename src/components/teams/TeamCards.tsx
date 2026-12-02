@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 
+import { PermissionGate } from '@/components/PermissionGate';
 import { CaptainBadge } from '@/components/teams/CaptainBadge';
 import type { TeamRowsProps } from '@/components/teams/TeamsTable';
 import { Button } from '@/components/ui/button';
@@ -21,6 +22,7 @@ export const TeamCards = ({
   selectedIds,
   onToggle,
   onToggleAll,
+  onEdit,
   onDelete,
 }: TeamRowsProps) => {
   const { t } = useTranslation();
@@ -31,7 +33,7 @@ export const TeamCards = ({
 
   return (
     <ul className="flex flex-col gap-2">
-      {onDelete !== undefined && (
+      <PermissionGate required="team.delete">
         <li>
           <label className="flex items-center gap-3 px-3 py-1 text-sm text-muted-foreground">
             <Checkbox
@@ -43,7 +45,7 @@ export const TeamCards = ({
             {t('teams.list.selectAll')}
           </label>
         </li>
-      )}
+      </PermissionGate>
       {teams.map((team) => {
         const teamPath = getTeamPath(team.id, divisionId);
 
@@ -52,7 +54,7 @@ export const TeamCards = ({
             key={team.id}
             className="flex items-start gap-3 rounded-card border border-line bg-card p-3"
           >
-            {onDelete !== undefined && (
+            <PermissionGate required="team.delete">
               <Checkbox
                 className="mt-1"
                 checked={selectedIds.has(team.id)}
@@ -61,7 +63,7 @@ export const TeamCards = ({
                   onToggle(team.id);
                 }}
               />
-            )}
+            </PermissionGate>
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <span className="tabular text-xs text-muted-foreground">{team.team_code}</span>
               <Link to={teamPath} className="truncate font-medium text-foreground">
@@ -89,7 +91,16 @@ export const TeamCards = ({
                 >
                   {t('teams.list.open')}
                 </DropdownMenuItem>
-                {onDelete !== undefined && (
+                <PermissionGate required="team.update">
+                  <DropdownMenuItem
+                    onSelect={() => {
+                      onEdit(team);
+                    }}
+                  >
+                    {t('teams.edit.open')}
+                  </DropdownMenuItem>
+                </PermissionGate>
+                <PermissionGate required="team.delete">
                   <DropdownMenuItem
                     variant="destructive"
                     onSelect={() => {
@@ -98,7 +109,7 @@ export const TeamCards = ({
                   >
                     {t('teams.delete.submit')}
                   </DropdownMenuItem>
-                )}
+                </PermissionGate>
               </DropdownMenuContent>
             </DropdownMenu>
           </li>
