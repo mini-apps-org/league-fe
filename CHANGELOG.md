@@ -1,3 +1,9 @@
+# 2026-12-02
+
+- fix(component): select list opens below its trigger
+- refactor(team): transfer no longer takes a division id
+- feat(team): ad edit button for the teams table
+
 ## Unreleased
 
 - [#PR11](https://github.com/mini-apps-org/league-fe/pull/11)
