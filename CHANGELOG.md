@@ -1,3 +1,13 @@
+## [0.5.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.5.0) - 2026-12-05
+
+- [#PR16](https://github.com/mini-apps-org/league-fe/pull/16)
+  - feat(players): rename `season` into `session`
+  - fix(players): handle `players` with no `team`
+  - docs(players): `team` & `players` screens plan
+  - feat(players): add `players` list and profile
+  - feat(team-roster): add team roster history, confirm, search and sort
+  - refactor(teams): team owns one `division`, pages moved to pages/team
+  
 # 2026-12-02
 
 - fix(component): select list opens below its trigger
