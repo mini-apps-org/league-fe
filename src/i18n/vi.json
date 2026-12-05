@@ -502,8 +502,6 @@
       "create": "Bảng đấu này đã có đội dùng mã này.",
       "update": "Một đội khác trong bảng đấu đã dùng mã này.",
       "deletePermanently": "Đội đã có trận được xếp hoặc đã đấu nên không thể xoá vĩnh viễn.",
-      "addDivision": "Đội đã tham gia bảng đấu này.",
-      "removeDivision": "Đội đã có trận trong bảng đấu này nên không thể rời.",
       "addPlayer": "Cơ thủ này đã ở một đội trong bảng đấu này.",
       "transfer": "Không thể chuyển cơ thủ này: họ là đội trưởng, hoặc đã ở một đội trong bảng đấu đó.",
       "removePlayer": "Cơ thủ này là đội trưởng. Hãy chọn đội trưởng mới trước."
@@ -524,10 +522,6 @@
     },
     "roster": {
       "title": "Danh sách theo bảng đấu",
-      "chooseDivisionTitle": "Chọn bảng đấu",
-      "chooseDivisionBody": "Mỗi bảng đấu có danh sách riêng. Chọn bảng đấu ở trên để xem.",
-      "notEnteredTitle": "Đội không tham gia bảng đấu này",
-      "notEnteredBody": "Thêm đội vào bảng đấu để lập danh sách tại đó.",
       "emptyTitle": "Bảng đấu này chưa có cơ thủ",
       "emptyBody": "Mỗi bảng đấu có danh sách riêng. Thêm cơ thủ tại đây rồi chọn đội trưởng.",
       "columns": {
@@ -584,20 +578,6 @@
       "description": "Cơ thủ rời danh sách của {{team}} trong bảng đấu này. Các trận đã đấu vẫn được lưu.",
       "submit": "Xoá cơ thủ",
       "success": "Đã xoá {{name}}."
-    },
-    "addDivision": {
-      "title": "Thêm vào bảng đấu",
-      "description": "Đăng ký {{team}} vào bảng đấu hoặc mùa giải khác.",
-      "note": "Lượt tham gia mới bắt đầu với danh sách trống và chưa có lịch đấu. Mỗi cơ thủ chỉ ở một đội trong một bảng đấu.",
-      "submit": "Thêm bảng đấu",
-      "success": "Đã thêm {{team}} vào bảng đấu."
-    },
-    "removeDivision": {
-      "open": "Rút đội khỏi bảng đấu này",
-      "title": "Rút {{team}} khỏi bảng đấu này?",
-      "description": "Danh sách của đội trong bảng đấu này sẽ đóng. Chỉ được khi đội chưa có trận nào ở đây.",
-      "submit": "Rút khỏi bảng đấu",
-      "success": "{{team}} đã rời bảng đấu."
     },
     "lookup": {
       "division": "Bảng đấu",

@@ -5,8 +5,6 @@ import { RequireAuth } from '@/components/RequireAuth';
 import { RequireRole } from '@/components/RequireRole';
 import { TeamPageName } from '@/components/teams/TeamPageName';
 import type { RouteHandle } from '@/hooks/usePageTitle';
-import { AdminTeamPage } from '@/pages/admin/AdminTeamPage';
-import { AdminTeamsPage } from '@/pages/admin/AdminTeamsPage';
 import { AuditPage } from '@/pages/admin/AuditPage';
 import { DivisionsPage } from '@/pages/admin/DivisionsPage';
 import { FeesPage } from '@/pages/admin/FeesPage';
@@ -31,7 +29,9 @@ import { SchedulePage } from '@/pages/schedule/SchedulePage';
 import { StandingsPage } from '@/pages/standings/StandingsPage';
 import { MemberSessionPage } from '@/pages/team/MemberSessionPage';
 import { RosterPage } from '@/pages/team/RosterPage';
+import { TeamPage } from '@/pages/team/TeamPage';
 import { TeamSettingsPage } from '@/pages/team/TeamSettingsPage';
+import { TeamsPage } from '@/pages/team/TeamsPage';
 import { ROLE, ROUTES } from '@/utils';
 
 const titled = (titleKey: RouteHandle['titleKey']): RouteHandle => {
@@ -152,12 +152,12 @@ export const router = createBrowserRouter([
                   },
                   {
                     path: ROUTES.ADMIN_TEAMS,
-                    element: <AdminTeamsPage />,
+                    element: <TeamsPage />,
                     handle: titled('admin.teamsTitle'),
                   },
                   {
                     path: ROUTES.ADMIN_TEAM,
-                    element: <AdminTeamPage />,
+                    element: <TeamPage />,
                     handle: { ...titled('teams.detail.title'), PageName: TeamPageName },
                   },
                   {

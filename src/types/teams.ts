@@ -16,20 +16,16 @@ export type RosterSortField =
   | 'joined_at';
 export type RosterSort = RosterSortField | `-${RosterSortField}`;
 
+// A team belongs to one division for good; next season is a new team.
 export interface Team {
   id: string;
+  division_id: string;
   team_code: string;
   name: string;
   captain_player_id: string | null;
   venue_id: string | null;
   created_at: string;
   updated_at: string;
-}
-
-export interface DivisionTeam {
-  division_id: string;
-  team_id: string;
-  created_at: string;
 }
 
 // An active roster row with the player's stats in that division, zero before the first match.

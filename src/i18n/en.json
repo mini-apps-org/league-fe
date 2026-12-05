@@ -502,8 +502,6 @@
       "create": "A team with this code already exists in this division.",
       "update": "Another team in this division already uses this code.",
       "deletePermanently": "The team has scheduled or played matches, so it can't be deleted permanently.",
-      "addDivision": "The team has already entered this division.",
-      "removeDivision": "The team has matches in this division, so it can't leave it.",
       "addPlayer": "This player is already on a team in this division.",
       "transfer": "This player can't be moved: they are the captain, or already on a team in that division.",
       "removePlayer": "This player is the captain. Pick a new captain first."
@@ -524,10 +522,6 @@
     },
     "roster": {
       "title": "Roster by division",
-      "chooseDivisionTitle": "Choose a division",
-      "chooseDivisionBody": "Each division has its own roster. Choose a division above to see it.",
-      "notEnteredTitle": "The team isn't in this division",
-      "notEnteredBody": "Add the team to the division to build its roster there.",
       "emptyTitle": "No players in this division yet",
       "emptyBody": "Each division has its own roster. Add players here, then choose a captain from them.",
       "columns": {
@@ -584,20 +578,6 @@
       "description": "They leave {{team}}'s roster in this division. Their matches stay in the history.",
       "submit": "Remove player",
       "success": "{{name}} removed."
-    },
-    "addDivision": {
-      "title": "Add to a division",
-      "description": "Enter {{team}} in another division or session.",
-      "note": "The new entry starts with an empty roster and no fixtures. A player can be on only one active team per division.",
-      "submit": "Add division",
-      "success": "{{team}} added to the division."
-    },
-    "removeDivision": {
-      "open": "Remove team from this division",
-      "title": "Remove {{team}} from this division?",
-      "description": "Its roster in this division closes. Only possible while the team has no matches there.",
-      "submit": "Remove from division",
-      "success": "{{team}} left the division."
     },
     "lookup": {
       "division": "Division",

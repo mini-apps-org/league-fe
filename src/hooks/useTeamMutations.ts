@@ -8,7 +8,6 @@ import { TEAM_KEYS, teamQueries } from '@/queries/teams';
 import type {
   BulkDeleteTeamsResult,
   CreateTeamInput,
-  DivisionTeam,
   RosterEntryKey,
   RosterPlayer,
   Team,
@@ -123,41 +122,7 @@ export const useBulkDeleteTeamsPermanently = (): UseMutationResult<
   });
 };
 
-// Lists filter by division_id, so entering or leaving a division changes which lists hold it.
-export const useAddTeamDivision = (): UseMutationResult<
-  DivisionTeam,
-  ApiRequestError,
-  TeamDivisionVariables
-> => {
-  const queryClient = useQueryClient();
-
-  return useMutation<DivisionTeam, ApiRequestError, TeamDivisionVariables>({
-    mutationFn: ({ teamId, divisionId }) => {
-      return TeamsAPI.addTeamDivision(teamId, divisionId);
-    },
-    onSuccess: async () => {
-      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS]);
-    },
-  });
-};
-
-export const useRemoveTeamDivision = (): UseMutationResult<
-  void,
-  ApiRequestError,
-  TeamDivisionVariables
-> => {
-  const queryClient = useQueryClient();
-
-  return useMutation<void, ApiRequestError, TeamDivisionVariables>({
-    mutationFn: ({ teamId, divisionId }) => {
-      return TeamsAPI.removeTeamDivision(teamId, divisionId);
-    },
-    onSuccess: async (_, { teamId }) => {
-      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS, rosterKeyOf(teamId)]);
-    },
-  });
-};
-
+// A roster place also shows on the player's profile and in the Players list.
 export const useAddRosterPlayer = (): UseMutationResult<
   RosterPlayer,
   ApiRequestError,

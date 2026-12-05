@@ -2,7 +2,6 @@ import type { ApiEnvelope, ApiPage } from '@/types/api';
 import type {
   BulkDeleteTeamsResult,
   CreateTeamInput,
-  DivisionTeam,
   RosterEntryKey,
   RosterListParams,
   RosterPlayer,
@@ -85,20 +84,6 @@ class BaseTeamsAPI extends BaseAPI {
     );
 
     return data;
-  }
-
-  async addTeamDivision(teamId: string, divisionId: string): Promise<DivisionTeam> {
-    const { data } = await this.post<ApiEnvelope<DivisionTeam>>(
-      `${ENDPOINTS.TEAMS}/${teamId}/divisions`,
-      { division_id: divisionId },
-    );
-
-    return data;
-  }
-
-  // 204. A 409 while the team has matches in that division.
-  async removeTeamDivision(teamId: string, divisionId: string): Promise<void> {
-    await this.delete<void>(`${ENDPOINTS.TEAMS}/${teamId}/divisions/${divisionId}`);
   }
 
   async fetchRoster(
