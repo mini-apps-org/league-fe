@@ -22,9 +22,9 @@ const normaliseTeamCode = (teamCode: string): string => {
   return teamCode.trim().toUpperCase();
 };
 
-const rosterPlayerURL = (ref: RosterEntryKey): string => {
-  return withQuery(`${ENDPOINTS.TEAMS_ROSTER}/${ref.teamId}/${ref.playerId}`, {
-    division_id: ref.divisionId,
+const rosterPlayerURL = (rosterEntry: RosterEntryKey): string => {
+  return withQuery(`${ENDPOINTS.TEAMS_ROSTER}/${rosterEntry.teamId}/${rosterEntry.playerId}`, {
+    division_id: rosterEntry.divisionId,
   });
 };
 
@@ -99,11 +99,13 @@ class BaseTeamsAPI extends BaseAPI {
     });
   }
 
-  async addRosterPlayer(ref: RosterEntryKey): Promise<RosterPlayer> {
-    const url = withQuery(`${ENDPOINTS.TEAMS_ROSTER}/${ref.teamId}`, {
-      division_id: ref.divisionId,
+  async addRosterPlayer(rosterEntry: RosterEntryKey): Promise<RosterPlayer> {
+    const url = withQuery(`${ENDPOINTS.TEAMS_ROSTER}/${rosterEntry.teamId}`, {
+      division_id: rosterEntry.divisionId,
     });
-    const { data } = await this.post<ApiEnvelope<RosterPlayer>>(url, { player_id: ref.playerId });
+    const { data } = await this.post<ApiEnvelope<RosterPlayer>>(url, {
+      player_id: rosterEntry.playerId,
+    });
 
     return data;
   }
@@ -111,17 +113,20 @@ class BaseTeamsAPI extends BaseAPI {
   // Closes the player's entry and opens one on the target team in one transaction. The
   // captain cannot be transferred (409).
   async transferRosterPlayer(
-    ref: RosterEntryKey,
+    rosterEntry: RosterEntryKey,
     input: TransferRosterPlayerInput,
   ): Promise<RosterPlayer> {
-    const { data } = await this.patch<ApiEnvelope<RosterPlayer>>(rosterPlayerURL(ref), input);
+    const { data } = await this.patch<ApiEnvelope<RosterPlayer>>(
+      rosterPlayerURL(rosterEntry),
+      input,
+    );
 
     return data;
   }
 
   // 204. The captain cannot be removed (409).
-  async removeRosterPlayer(ref: RosterEntryKey): Promise<void> {
-    await this.delete<void>(rosterPlayerURL(ref));
+  async removeRosterPlayer(rosterEntry: RosterEntryKey): Promise<void> {
+    await this.delete<void>(rosterPlayerURL(rosterEntry));
   }
 
   // Newest first.

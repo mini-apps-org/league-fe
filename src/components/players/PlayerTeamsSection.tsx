@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { Badge } from '@/components/ui/badge';
 import { formatDate } from '@/lib/format';
 import { getTeamPath } from '@/lib/team-paths';
-import type { PlayerActiveTeam, PlayerStint, PlayerTeamRef } from '@/types/players';
+import type { PlayerActiveTeam, PlayerStint, PlayerTeam } from '@/types/players';
 
 interface PlayerTeamsSectionProps {
   activeTeams: PlayerActiveTeam[];
@@ -12,7 +12,7 @@ interface PlayerTeamsSectionProps {
 }
 
 interface TeamHeadingProps {
-  team: PlayerTeamRef;
+  team: PlayerTeam;
 }
 
 const TeamHeading = ({ team }: TeamHeadingProps) => {

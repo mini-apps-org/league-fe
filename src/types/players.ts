@@ -10,7 +10,7 @@ export type PlayerSort = PlayerSortField | `-${PlayerSortField}`;
 export type PlayerTeamStatus = 'on_team' | 'free_agent';
 
 // One team a player is or was on, within one division.
-export interface PlayerTeamRef {
+export interface PlayerTeam {
   team_id: string;
   team_code: string;
   team_name: string;
@@ -25,13 +25,13 @@ export interface PlayerListItem {
   skill_level: number;
   is_paid: boolean;
   // A new player is on no team, and league-be may send null or leave the field out.
-  active_teams?: PlayerTeamRef[] | null;
+  active_teams?: PlayerTeam[] | null;
   created_at: string;
   updated_at: string;
 }
 
 // An active roster place with the player's stats in that division, zero before the first match.
-export interface PlayerActiveTeam extends PlayerTeamRef {
+export interface PlayerActiveTeam extends PlayerTeam {
   is_captain: boolean;
   joined_at: string;
   matches_played: number;
@@ -40,7 +40,7 @@ export interface PlayerActiveTeam extends PlayerTeamRef {
 }
 
 // A closed roster place.
-export interface PlayerStint extends PlayerTeamRef {
+export interface PlayerStint extends PlayerTeam {
   joined_at: string;
   left_at: string;
 }

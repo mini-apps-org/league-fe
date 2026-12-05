@@ -3,11 +3,11 @@ import { Link } from 'react-router';
 
 import { Badge } from '@/components/ui/badge';
 import { getTeamPath } from '@/lib/team-paths';
-import type { PlayerTeamRef } from '@/types/players';
+import type { PlayerTeam } from '@/types/players';
 
 interface PlayerTeamLinksProps {
   // Null or missing for a free agent.
-  teams?: PlayerTeamRef[] | null;
+  teams?: PlayerTeam[] | null;
 }
 
 // Each active team as its code, opening that team on this division's roster.

@@ -54,7 +54,7 @@ export const TransferPlayerDrawer = ({
   const handleSubmit = form.handleSubmit(async (values) => {
     try {
       await transfer.mutateAsync({
-        ref: { teamId: team.id, divisionId, playerId: player.player_id },
+        rosterEntry: { teamId: team.id, divisionId, playerId: player.player_id },
         input: { team_id: values.team_id },
       });
       toast.success(t('teams.transfer.success', { name: player.full_name }));

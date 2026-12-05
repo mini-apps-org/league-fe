@@ -28,7 +28,7 @@ export interface TeamDivisionVariables {
 }
 
 export interface TransferRosterPlayerVariables {
-  ref: RosterEntryKey;
+  rosterEntry: RosterEntryKey;
   input: TransferRosterPlayerInput;
 }
 
@@ -133,8 +133,8 @@ export const useAddRosterPlayer = (): UseMutationResult<
   const queryClient = useQueryClient();
 
   return useMutation<RosterPlayer, ApiRequestError, RosterEntryKey>({
-    mutationFn: (ref) => {
-      return TeamsAPI.addRosterPlayer(ref);
+    mutationFn: (rosterEntry) => {
+      return TeamsAPI.addRosterPlayer(rosterEntry);
     },
     onSuccess: async (_, { teamId }) => {
       await invalidateKeys(queryClient, [rosterKeyOf(teamId), PLAYER_KEYS.ALL]);
@@ -151,12 +151,12 @@ export const useTransferRosterPlayer = (): UseMutationResult<
   const queryClient = useQueryClient();
 
   return useMutation<RosterPlayer, ApiRequestError, TransferRosterPlayerVariables>({
-    mutationFn: ({ ref, input }) => {
-      return TeamsAPI.transferRosterPlayer(ref, input);
+    mutationFn: ({ rosterEntry, input }) => {
+      return TeamsAPI.transferRosterPlayer(rosterEntry, input);
     },
-    onSuccess: async (_, { ref, input }) => {
+    onSuccess: async (_, { rosterEntry, input }) => {
       await invalidateKeys(queryClient, [
-        rosterKeyOf(ref.teamId),
+        rosterKeyOf(rosterEntry.teamId),
         rosterKeyOf(input.team_id),
         PLAYER_KEYS.ALL,
       ]);
@@ -194,8 +194,8 @@ export const useRemoveRosterPlayer = (): UseMutationResult<
   const queryClient = useQueryClient();
 
   return useMutation<void, ApiRequestError, RosterEntryKey>({
-    mutationFn: (ref) => {
-      return TeamsAPI.removeRosterPlayer(ref);
+    mutationFn: (rosterEntry) => {
+      return TeamsAPI.removeRosterPlayer(rosterEntry);
     },
     onSuccess: async (_, { teamId }) => {
       await invalidateKeys(queryClient, [rosterKeyOf(teamId), PLAYER_KEYS.ALL]);

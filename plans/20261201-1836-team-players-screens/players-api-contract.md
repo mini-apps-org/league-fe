@@ -12,7 +12,7 @@ All routes sit under `/api/v1` and need a session.
 ## Shared shapes
 
 ```jsonc
-// PlayerTeamRef: one team a player is (or was) on, within one division.
+// PlayerTeam: one team a player is (or was) on, within one division.
 {
   "team_id": "uuid",
   "team_code": "41501",
@@ -47,7 +47,7 @@ The Players list. Permission: `player.read`.
       "full_name": "Minh Tran",
       "skill_level": 6,
       "is_paid": true,
-      "active_teams": [/* PlayerTeamRef, active rosters only (left_at IS NULL) */],
+      "active_teams": [/* PlayerTeam, active rosters only (left_at IS NULL) */],
       "created_at": "RFC 3339",
       "updated_at": "RFC 3339"
     }
@@ -88,7 +88,7 @@ The player profile. Permission: `player.read`.
     "is_paid": true,
     "active_teams": [
       {
-        /* PlayerTeamRef */
+        /* PlayerTeam */
         "is_captain": true,
         "joined_at": "RFC 3339",
         // from players_stats for (player, division); 0 before the first match
@@ -99,7 +99,7 @@ The player profile. Permission: `player.read`.
     ],
     "past_stints": [
       // closed team_rosters rows, newest left_at first
-      { /* PlayerTeamRef */ "joined_at": "RFC 3339", "left_at": "RFC 3339" }
+      { /* PlayerTeam */ "joined_at": "RFC 3339", "left_at": "RFC 3339" }
     ],
     "created_at": "RFC 3339",
     "updated_at": "RFC 3339"
@@ -139,7 +139,7 @@ member".
 
 - **Play days / "nights".** `divisions` has no play-day column, so the canvas's nights strip, the
   "Free on Tuesday" filter and the same-night clash can't be served. Adding them needs a schema
-  change first (`divisions.play_day`), then a `nights` array on `PlayerTeamRef` and a `free_on`
+  change first (`divisions.play_day`), then a `nights` array on `PlayerTeam` and a `free_on`
   filter on `GET /players`.
 - **An eligibility dry-run.** league-fe checks what the profile already proves (fees paid, not
   already in that division) and leaves the roster rules to the add's own answer.

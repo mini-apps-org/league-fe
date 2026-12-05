@@ -61,8 +61,8 @@ export const useAddPlayerToTeam = (): UseMutationResult<
   const queryClient = useQueryClient();
 
   return useMutation<RosterPlayer, ApiRequestError, RosterEntryKey>({
-    mutationFn: (ref) => {
-      return TeamsAPI.addRosterPlayer(ref);
+    mutationFn: (rosterEntry) => {
+      return TeamsAPI.addRosterPlayer(rosterEntry);
     },
     onSuccess: async (_, { teamId, playerId }) => {
       await invalidateKeys(queryClient, [
