@@ -45,6 +45,32 @@ export interface RosterPlayer {
   joined_at: string;
 }
 
+export type RosterEventType =
+  'ADDED' | 'REMOVED' | 'TRANSFERRED_IN' | 'TRANSFERRED_OUT' | 'CONFIRMED';
+
+// One change to a roster, newest first. The player is null for CONFIRMED, changed_by is null
+// once that account is deleted, and related_team_id is the other team of a transfer.
+export interface RosterEvent {
+  id: string;
+  division_id: string;
+  team_id: string;
+  event_type: RosterEventType;
+  player_id: string | null;
+  player_name: string | null;
+  related_team_id: string | null;
+  changed_by: string | null;
+  changed_by_name: string | null;
+  created_at: string;
+}
+
+// Both null until the roster is confirmed, and again after any change to it.
+export interface RosterConfirmation {
+  division_id: string;
+  team_id: string;
+  roster_confirmed_at: string | null;
+  roster_confirmed_by: string | null;
+}
+
 // Always a 200: every requested id lands in exactly one of the two lists.
 export interface BulkDeleteTeamsResult {
   deleted_ids: string[];

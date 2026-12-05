@@ -2,7 +2,9 @@ import type { ApiEnvelope, ApiPage } from '@/types/api';
 import type {
   BulkDeleteTeamsResult,
   CreateTeamInput,
+  RosterConfirmation,
   RosterEntryKey,
+  RosterEvent,
   RosterListParams,
   RosterPlayer,
   Team,
@@ -120,6 +122,39 @@ class BaseTeamsAPI extends BaseAPI {
   // 204. The captain cannot be removed (409).
   async removeRosterPlayer(ref: RosterEntryKey): Promise<void> {
     await this.delete<void>(rosterPlayerURL(ref));
+  }
+
+  // Newest first.
+  async fetchRosterHistory(
+    teamId: string,
+    divisionId: string,
+    cursor: string,
+  ): Promise<ApiPage<RosterEvent>> {
+    return this.get<ApiPage<RosterEvent>>(`${ENDPOINTS.TEAMS_ROSTER}/${teamId}/history`, {
+      division_id: divisionId,
+      cursor,
+    });
+  }
+
+  // A 404 when the team has not entered the division.
+  async fetchRosterConfirmation(teamId: string, divisionId: string): Promise<RosterConfirmation> {
+    const { data } = await this.get<ApiEnvelope<RosterConfirmation>>(
+      `${ENDPOINTS.TEAMS_ROSTER}/${teamId}/confirm`,
+      { division_id: divisionId },
+    );
+
+    return data;
+  }
+
+  // A 400001 when the roster breaks a division rule (player count, skill-level total, unpaid
+  // players), a 403005 for anyone but the captain or an operator, a 409 once the session ended.
+  async confirmRoster(teamId: string, divisionId: string): Promise<RosterConfirmation> {
+    const url = withQuery(`${ENDPOINTS.TEAMS_ROSTER}/${teamId}/confirm`, {
+      division_id: divisionId,
+    });
+    const { data } = await this.patch<ApiEnvelope<RosterConfirmation>>(url);
+
+    return data;
   }
 }
 

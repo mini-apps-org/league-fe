@@ -89,6 +89,11 @@
       "label": "Language",
       "en": "English",
       "vi": "Tiếng Việt"
+    },
+    "sort": {
+      "by": "Sort by {{column}}",
+      "ascending": "Sorted by {{column}}, ascending. Change order",
+      "descending": "Sorted by {{column}}, descending. Change order"
     }
   },
   "matchStatus": {
@@ -504,7 +509,8 @@
       "deletePermanently": "The team has scheduled or played matches, so it can't be deleted permanently.",
       "addPlayer": "This player is already on a team in this division.",
       "transfer": "This player can't be moved: they are the captain, or already on a team in that division.",
-      "removePlayer": "This player is the captain. Pick a new captain first."
+      "removePlayer": "This player is the captain. Pick a new captain first.",
+      "confirmRoster": "The session has ended, so this roster can't change any more."
     },
     "detail": {
       "title": "Team details",
@@ -547,10 +553,19 @@
       "remove": "Remove from roster",
       "captainNoRemove": "Captain can't be removed",
       "captainChanged": "{{name}} is now captain.",
-      "showing": "Showing {{shown}} of {{total}} players · Sorted by join date",
+      "showing": "Showing {{shown}} of {{total}} players · {{sort}}",
       "allLoaded_one": "All {{count}} player loaded",
       "allLoaded_other": "All {{count}} players loaded",
-      "captainNote": "The captain can't be removed or transferred. Pick a new captain first."
+      "captainNote": "The captain can't be removed or transferred. Pick a new captain first.",
+      "search": "Name or member ID",
+      "sortLabel": "Sort",
+      "noMatchTitle": "No players match “{{query}}”",
+      "noMatchBody": "Try another name or member ID.",
+      "clearSearch": "Clear search",
+      "sortSheetTitle": "Sort players",
+      "showPlayers_one": "Show {{count}} player",
+      "showPlayers_other": "Show {{count}} players",
+      "playersTab": "Players"
     },
     "addPlayer": {
       "title": "Add player",
@@ -589,6 +604,54 @@
       "noVenue": "No venue",
       "allDivisions": "All divisions",
       "allVenues": "All venues"
+    },
+    "rosterSort": {
+      "joined_at": "Join date, oldest first",
+      "-joined_at": "Join date, newest first",
+      "full_name": "Name A–Z",
+      "-full_name": "Name Z–A",
+      "-skill_level": "Skill level, high to low",
+      "skill_level": "Skill level, low to high",
+      "-total_points": "Most points",
+      "total_points": "Fewest points",
+      "-matches_played": "Most played",
+      "matches_played": "Fewest played",
+      "-matches_won": "Most wins",
+      "matches_won": "Fewest wins"
+    },
+    "confirmRoster": {
+      "open": "Confirm roster",
+      "title": "Confirm the roster?",
+      "rulesIntro": "Confirming checks the roster against this division's rules:",
+      "rules": {
+        "count": "The number of players is within the division's minimum and maximum.",
+        "skill": "The players' skill levels add up to no more than the division's cap.",
+        "paid": "Every player has paid their league fees."
+      },
+      "afterNote": "You can still add or remove players after confirming. Any change clears the confirmation and shows in Roster history.",
+      "submit": "Confirm roster",
+      "success": "Roster confirmed.",
+      "rulesBroken": "The roster breaks at least one of the rules above. Fix it, then confirm again.",
+      "notConfirmed": "Roster not confirmed yet.",
+      "emptyNote": "Roster not confirmed. Add players before confirming it.",
+      "confirmed": "Roster confirmed on {{date}}. Changes since then are listed in Roster history."
+    },
+    "history": {
+      "tab": "Roster history",
+      "emptyTitle": "No roster changes yet",
+      "emptyBody": "Adds, removals, transfers and confirmations show here, newest first.",
+      "showing": "Showing {{shown}} of {{total}} changes, newest first",
+      "events": {
+        "ADDED": "{{name}} added",
+        "REMOVED": "{{name}} removed",
+        "TRANSFERRED_IN": "{{name}} transferred in from {{team}}",
+        "TRANSFERRED_OUT": "{{name}} transferred out to {{team}}",
+        "CONFIRMED": "Roster confirmed"
+      },
+      "by": "By {{name}}.",
+      "byDeletedAccount": "By a deleted account.",
+      "unknownPlayer": "A player",
+      "otherTeam": "another team"
     }
   },
   "shell": {

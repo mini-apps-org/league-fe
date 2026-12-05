@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/league/EmptyState';
 import { ErrorBanner } from '@/components/league/ErrorBanner';
 import { PageTitle } from '@/components/PageTitle';
 import { AddPlayerDrawer } from '@/components/teams/AddPlayerDrawer';
+import { ConfirmRosterDrawer } from '@/components/teams/ConfirmRosterDrawer';
 import { DeleteTeamDrawer } from '@/components/teams/DeleteTeamDrawer';
 import { EditTeamDrawer } from '@/components/teams/EditTeamDrawer';
 import type { PlayerActions } from '@/components/teams/PlayerActionsMenu';
@@ -17,6 +18,7 @@ import { TransferPlayerDrawer } from '@/components/teams/TransferPlayerDrawer';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useHasPermission } from '@/hooks/usePermissions';
+import { useRosterFilters } from '@/hooks/useRosterFilters';
 import { useUpdateTeam } from '@/hooks/useTeamMutations';
 import { useRoster, useTeam } from '@/hooks/useTeams';
 import { isNotFoundError, messageFor } from '@/lib/errors';
@@ -29,6 +31,7 @@ type TeamDrawer =
   | { kind: 'edit' }
   | { kind: 'delete' }
   | { kind: 'addPlayer' }
+  | { kind: 'confirmRoster' }
   | { kind: 'transfer'; player: RosterPlayer }
   | { kind: 'removePlayer'; player: RosterPlayer };
 
@@ -44,6 +47,9 @@ export const TeamPage = () => {
   const canAddPlayer = useHasPermission('roster.create');
   const canTransferPlayer = useHasPermission('roster.update');
   const canRemovePlayer = useHasPermission('roster.delete');
+  // league-be maps confirm to roster.update, like a transfer.
+  const canConfirmRoster = useHasPermission('roster.update');
+  const rosterFilters = useRosterFilters();
 
   const teamQuery = useTeam(teamId);
   // A team belongs to one division, so its roster is always that division's. Empty until
@@ -51,7 +57,8 @@ export const TeamPage = () => {
   const divisionId = teamQuery.data?.division_id ?? '';
   const rosterQuery = useRoster(teamId, {
     division_id: divisionId,
-    sort: 'joined_at',
+    q: rosterFilters.query,
+    sort: rosterFilters.sort,
     limit: pageSize,
   });
   const updateTeam = useUpdateTeam();
@@ -114,6 +121,8 @@ export const TeamPage = () => {
 
   const team = teamQuery.data;
   const captain = players.find((player) => player.is_captain);
+  // A search narrows the roster's total, so it no longer counts the team's players.
+  const isSearching = rosterFilters.query !== '';
 
   const handleMakeCaptain = (player: RosterPlayer) => {
     updateTeam.mutate(
@@ -143,7 +152,7 @@ export const TeamPage = () => {
       : undefined,
   };
 
-  const openDrawer = (kind: 'edit' | 'delete' | 'addPlayer') => {
+  const openDrawer = (kind: 'edit' | 'delete' | 'addPlayer' | 'confirmRoster') => {
     return () => {
       setDrawer({ kind });
     };
@@ -155,17 +164,23 @@ export const TeamPage = () => {
       <TeamOverview
         team={team}
         captainName={captain?.full_name ?? null}
-        activePlayers={rosterQuery.data?.pages[0]?.metadata.total ?? null}
+        activePlayers={!isSearching ? (rosterQuery.data?.pages[0]?.metadata.total ?? null) : null}
         onEdit={canUpdateTeam ? openDrawer('edit') : undefined}
         onDelete={canDeleteTeam ? openDrawer('delete') : undefined}
         onAddPlayer={canAddPlayer && rosterQuery.isSuccess ? openDrawer('addPlayer') : undefined}
       />
       <RosterSection
+        teamId={team.id}
+        divisionId={divisionId}
         rosterQuery={rosterQuery}
+        query={rosterFilters.query}
+        sort={rosterFilters.sort}
         pageSize={pageSize}
         playerActions={playerActions}
+        onFilterChange={rosterFilters.setFilter}
         onPageSizeChange={setPageSize}
         onAddPlayer={canAddPlayer ? openDrawer('addPlayer') : undefined}
+        onConfirmRoster={canConfirmRoster ? openDrawer('confirmRoster') : undefined}
       />
 
       {drawer?.kind === 'edit' && (
@@ -182,6 +197,9 @@ export const TeamPage = () => {
       )}
       {drawer?.kind === 'addPlayer' && (
         <AddPlayerDrawer team={team} divisionId={divisionId} onClose={closeDrawer} />
+      )}
+      {drawer?.kind === 'confirmRoster' && (
+        <ConfirmRosterDrawer team={team} divisionId={divisionId} onClose={closeDrawer} />
       )}
       {drawer?.kind === 'transfer' && (
         <TransferPlayerDrawer

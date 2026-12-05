@@ -8,6 +8,7 @@ import { TEAM_KEYS, teamQueries } from '@/queries/teams';
 import type {
   BulkDeleteTeamsResult,
   CreateTeamInput,
+  RosterConfirmation,
   RosterEntryKey,
   RosterPlayer,
   Team,
@@ -154,6 +155,28 @@ export const useTransferRosterPlayer = (): UseMutationResult<
     },
     onSuccess: async (_, { ref, input }) => {
       await invalidateKeys(queryClient, [rosterKeyOf(ref.teamId), rosterKeyOf(input.team_id)]);
+    },
+  });
+};
+
+// Confirming adds a CONFIRMED event to the history, so that refetches too.
+export const useConfirmRoster = (): UseMutationResult<
+  RosterConfirmation,
+  ApiRequestError,
+  TeamDivisionVariables
+> => {
+  const queryClient = useQueryClient();
+
+  return useMutation<RosterConfirmation, ApiRequestError, TeamDivisionVariables>({
+    mutationFn: ({ teamId, divisionId }) => {
+      return TeamsAPI.confirmRoster(teamId, divisionId);
+    },
+    onSuccess: async (confirmation, { teamId, divisionId }) => {
+      queryClient.setQueryData(
+        teamQueries.rosterConfirmation(teamId, divisionId).queryKey,
+        confirmation,
+      );
+      await invalidateKeys(queryClient, [teamQueries.rosterHistory(teamId, divisionId).queryKey]);
     },
   });
 };

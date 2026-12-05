@@ -46,4 +46,28 @@ export const teamQueries = {
       enabled: params.division_id !== '',
     });
   },
+
+  // History and confirmation sit under the roster prefix: every roster write already
+  // invalidates it, and league-be logs each write and clears the confirmation on it.
+  rosterHistory: (teamId: string, divisionId: string) => {
+    return infiniteQueryOptions({
+      queryKey: [...TEAM_KEYS.ROSTERS, teamId, 'history', divisionId],
+      queryFn: ({ pageParam }) => {
+        return TeamsAPI.fetchRosterHistory(teamId, divisionId, pageParam);
+      },
+      initialPageParam: FIRST_PAGE_CURSOR,
+      getNextPageParam: getNextCursor,
+      enabled: divisionId !== '',
+    });
+  },
+
+  rosterConfirmation: (teamId: string, divisionId: string) => {
+    return queryOptions({
+      queryKey: [...TEAM_KEYS.ROSTERS, teamId, 'confirmation', divisionId],
+      queryFn: () => {
+        return TeamsAPI.fetchRosterConfirmation(teamId, divisionId);
+      },
+      enabled: divisionId !== '',
+    });
+  },
 };

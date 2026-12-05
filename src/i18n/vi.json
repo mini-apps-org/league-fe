@@ -89,6 +89,11 @@
       "label": "Ngôn ngữ",
       "en": "English",
       "vi": "Tiếng Việt"
+    },
+    "sort": {
+      "by": "Sắp xếp theo {{column}}",
+      "ascending": "Đang xếp theo {{column}}, tăng dần. Đổi thứ tự",
+      "descending": "Đang xếp theo {{column}}, giảm dần. Đổi thứ tự"
     }
   },
   "matchStatus": {
@@ -504,7 +509,8 @@
       "deletePermanently": "Đội đã có trận được xếp hoặc đã đấu nên không thể xoá vĩnh viễn.",
       "addPlayer": "Cơ thủ này đã ở một đội trong bảng đấu này.",
       "transfer": "Không thể chuyển cơ thủ này: họ là đội trưởng, hoặc đã ở một đội trong bảng đấu đó.",
-      "removePlayer": "Cơ thủ này là đội trưởng. Hãy chọn đội trưởng mới trước."
+      "removePlayer": "Cơ thủ này là đội trưởng. Hãy chọn đội trưởng mới trước.",
+      "confirmRoster": "Mùa giải đã kết thúc nên danh sách này không thể thay đổi nữa."
     },
     "detail": {
       "title": "Chi tiết đội",
@@ -547,10 +553,19 @@
       "remove": "Xoá khỏi danh sách",
       "captainNoRemove": "Không thể xoá đội trưởng",
       "captainChanged": "{{name}} giờ là đội trưởng.",
-      "showing": "Đang hiển thị {{shown}} / {{total}} cơ thủ · Theo ngày vào",
+      "showing": "Đang hiển thị {{shown}} / {{total}} cơ thủ · {{sort}}",
       "allLoaded_one": "Đã tải hết {{count}} cơ thủ",
       "allLoaded_other": "Đã tải hết {{count}} cơ thủ",
-      "captainNote": "Không thể xoá hoặc chuyển đội trưởng. Hãy chọn đội trưởng mới trước."
+      "captainNote": "Không thể xoá hoặc chuyển đội trưởng. Hãy chọn đội trưởng mới trước.",
+      "search": "Tên hoặc mã hội viên",
+      "sortLabel": "Sắp xếp",
+      "noMatchTitle": "Không có cơ thủ khớp “{{query}}”",
+      "noMatchBody": "Thử tên hoặc mã hội viên khác.",
+      "clearSearch": "Xoá tìm kiếm",
+      "sortSheetTitle": "Sắp xếp cơ thủ",
+      "showPlayers_one": "Hiển thị {{count}} cơ thủ",
+      "showPlayers_other": "Hiển thị {{count}} cơ thủ",
+      "playersTab": "Cơ thủ"
     },
     "addPlayer": {
       "title": "Thêm cơ thủ",
@@ -589,6 +604,54 @@
       "noVenue": "Không có địa điểm",
       "allDivisions": "Tất cả bảng đấu",
       "allVenues": "Tất cả địa điểm"
+    },
+    "rosterSort": {
+      "joined_at": "Ngày vào, cũ nhất trước",
+      "-joined_at": "Ngày vào, mới nhất trước",
+      "full_name": "Tên A–Z",
+      "-full_name": "Tên Z–A",
+      "-skill_level": "Trình độ, cao đến thấp",
+      "skill_level": "Trình độ, thấp đến cao",
+      "-total_points": "Nhiều điểm nhất",
+      "total_points": "Ít điểm nhất",
+      "-matches_played": "Đấu nhiều nhất",
+      "matches_played": "Đấu ít nhất",
+      "-matches_won": "Thắng nhiều nhất",
+      "matches_won": "Thắng ít nhất"
+    },
+    "confirmRoster": {
+      "open": "Xác nhận danh sách",
+      "title": "Xác nhận danh sách?",
+      "rulesIntro": "Khi xác nhận, danh sách được kiểm tra theo quy định của bảng đấu:",
+      "rules": {
+        "count": "Số cơ thủ nằm trong mức tối thiểu và tối đa của bảng đấu.",
+        "skill": "Tổng trình độ của các cơ thủ không vượt mức trần của bảng đấu.",
+        "paid": "Mọi cơ thủ đã đóng phí giải."
+      },
+      "afterNote": "Sau khi xác nhận bạn vẫn có thể thêm hoặc xoá cơ thủ. Mọi thay đổi sẽ huỷ xác nhận và được ghi trong Lịch sử danh sách.",
+      "submit": "Xác nhận danh sách",
+      "success": "Đã xác nhận danh sách.",
+      "rulesBroken": "Danh sách vi phạm ít nhất một quy định ở trên. Hãy sửa rồi xác nhận lại.",
+      "notConfirmed": "Danh sách chưa được xác nhận.",
+      "emptyNote": "Danh sách chưa được xác nhận. Hãy thêm cơ thủ trước khi xác nhận.",
+      "confirmed": "Danh sách đã được xác nhận ngày {{date}}. Các thay đổi sau đó nằm trong Lịch sử danh sách."
+    },
+    "history": {
+      "tab": "Lịch sử danh sách",
+      "emptyTitle": "Chưa có thay đổi nào",
+      "emptyBody": "Các lần thêm, xoá, chuyển đội và xác nhận hiện ở đây, mới nhất trước.",
+      "showing": "Đang hiển thị {{shown}} / {{total}} thay đổi, mới nhất trước",
+      "events": {
+        "ADDED": "Đã thêm {{name}}",
+        "REMOVED": "Đã xoá {{name}}",
+        "TRANSFERRED_IN": "{{name}} chuyển đến từ {{team}}",
+        "TRANSFERRED_OUT": "{{name}} chuyển sang {{team}}",
+        "CONFIRMED": "Đã xác nhận danh sách"
+      },
+      "by": "Bởi {{name}}.",
+      "byDeletedAccount": "Bởi một tài khoản đã xoá.",
+      "unknownPlayer": "Một cơ thủ",
+      "otherTeam": "đội khác"
     }
   },
   "shell": {
