@@ -36,6 +36,7 @@ export const ROUTES = {
   TEAM_SETTINGS: '/teams/:id/settings',
   TEAM_MEMBER_SESSION: '/teams/:id/members/:memberId/session',
   ADMIN_PLAYERS: '/admin/players',
+  ADMIN_PLAYER: '/admin/players/:id',
   ADMIN_SESSIONS: '/admin/sessions',
   ADMIN_SESSION: '/admin/sessions/:sessionId',
   ADMIN_SESSION_MATCH: '/admin/sessions/:sessionId/matches/:matchId',

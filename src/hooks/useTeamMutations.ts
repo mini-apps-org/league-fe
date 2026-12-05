@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { TeamsAPI } from '@/api/teamsAPI';
 import type { ApiRequestError } from '@/lib/errors';
 import { invalidateKeys } from '@/lib/query-client';
+import { PLAYER_KEYS } from '@/queries/players';
 import { TEAM_KEYS, teamQueries } from '@/queries/teams';
 import type {
   BulkDeleteTeamsResult,
@@ -136,12 +137,12 @@ export const useAddRosterPlayer = (): UseMutationResult<
       return TeamsAPI.addRosterPlayer(ref);
     },
     onSuccess: async (_, { teamId }) => {
-      await invalidateKeys(queryClient, [rosterKeyOf(teamId)]);
+      await invalidateKeys(queryClient, [rosterKeyOf(teamId), PLAYER_KEYS.ALL]);
     },
   });
 };
 
-// Both rosters change: the player leaves one and joins the other.
+// Both rosters change, and the player's teams on their profile and in the Players list.
 export const useTransferRosterPlayer = (): UseMutationResult<
   RosterPlayer,
   ApiRequestError,
@@ -154,7 +155,11 @@ export const useTransferRosterPlayer = (): UseMutationResult<
       return TeamsAPI.transferRosterPlayer(ref, input);
     },
     onSuccess: async (_, { ref, input }) => {
-      await invalidateKeys(queryClient, [rosterKeyOf(ref.teamId), rosterKeyOf(input.team_id)]);
+      await invalidateKeys(queryClient, [
+        rosterKeyOf(ref.teamId),
+        rosterKeyOf(input.team_id),
+        PLAYER_KEYS.ALL,
+      ]);
     },
   });
 };
@@ -193,7 +198,7 @@ export const useRemoveRosterPlayer = (): UseMutationResult<
       return TeamsAPI.removeRosterPlayer(ref);
     },
     onSuccess: async (_, { teamId }) => {
-      await invalidateKeys(queryClient, [rosterKeyOf(teamId)]);
+      await invalidateKeys(queryClient, [rosterKeyOf(teamId), PLAYER_KEYS.ALL]);
     },
   });
 };

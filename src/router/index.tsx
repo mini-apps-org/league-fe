@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 
 import { AppLayout } from '@/components/AppLayout';
+import { PlayerPageName } from '@/components/players/PlayerPageName';
 import { RequireAuth } from '@/components/RequireAuth';
 import { RequireRole } from '@/components/RequireRole';
 import { TeamPageName } from '@/components/teams/TeamPageName';
@@ -8,7 +9,6 @@ import type { RouteHandle } from '@/hooks/usePageTitle';
 import { AuditPage } from '@/pages/admin/AuditPage';
 import { DivisionsPage } from '@/pages/admin/DivisionsPage';
 import { FeesPage } from '@/pages/admin/FeesPage';
-import { PlayersPage } from '@/pages/admin/PlayersPage';
 import { SessionDetailPage } from '@/pages/admin/sessions/SessionDetailPage';
 import { SessionsPage } from '@/pages/admin/sessions/SessionsPage';
 import { TeamMatchDetailPage } from '@/pages/admin/sessions/TeamMatchDetailPage';
@@ -24,6 +24,8 @@ import { MatchPage } from '@/pages/match/MatchPage';
 import { PutUpPage } from '@/pages/match/PutUpPage';
 import { ResultPage } from '@/pages/match/ResultPage';
 import { VerifyPage } from '@/pages/match/VerifyPage';
+import { PlayerPage } from '@/pages/player/PlayerPage';
+import { PlayersPage } from '@/pages/player/PlayersPage';
 import { ProfilePage } from '@/pages/profile/ProfilePage';
 import { SchedulePage } from '@/pages/schedule/SchedulePage';
 import { StandingsPage } from '@/pages/standings/StandingsPage';
@@ -134,6 +136,11 @@ export const router = createBrowserRouter([
                     path: ROUTES.ADMIN_PLAYERS,
                     element: <PlayersPage />,
                     handle: titled('admin.playersTitle'),
+                  },
+                  {
+                    path: ROUTES.ADMIN_PLAYER,
+                    element: <PlayerPage />,
+                    handle: { ...titled('players.detail.title'), PageName: PlayerPageName },
                   },
                   {
                     path: ROUTES.ADMIN_SESSIONS,
