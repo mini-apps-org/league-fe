@@ -673,7 +673,7 @@
         "player": "Player",
         "skill": "Skill",
         "fees": "Fees",
-        "teams": "Teams this season",
+        "teams": "Teams this session",
         "added": "Added"
       }
     },
@@ -759,7 +759,7 @@
         "points": "Total points",
         "detail": "Across this season's teams"
       },
-      "activeTeams": "Teams this season",
+      "activeTeams": "Teams this session",
       "noActiveTeams": "Not on a team yet.",
       "pastStints": "Past teams",
       "noPastStints": "No past teams.",

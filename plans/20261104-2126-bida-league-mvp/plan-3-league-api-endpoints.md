@@ -16,7 +16,7 @@ browser can actually reach them.
       already removed the check (codes `40002` and `40303` are retired in
       `handler/error.go`), and the frontend no longer sends the header, so the CORS allow-list
       stays `["Accept","Content-Type","Origin","X-CSRF-Token"]`.
-- [x] `GET /api/v1/seasons` and `GET /api/v1/divisions?season_id=` — populate the session select.
+- [x] `GET /api/v1/seasons` and `GET /api/v1/divisions?session_id=` — populate the session select.
 - [x] `GET /api/v1/team-matches?division_id=&week_no=` — fixture cards: both teams' numbers
       and names, venue, `scheduled_at`, `status`, current points.
 - [x] `GET /api/v1/team-matches/{id}` — one night: both rosters with `player_division_stats`

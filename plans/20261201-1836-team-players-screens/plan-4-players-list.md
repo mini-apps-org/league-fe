@@ -13,7 +13,7 @@ cards on mobile, filters, and a New player drawer.
       `limit` in the URL. Every value is parsed through `src/lib/player-filters.ts`, so an
       unknown one means "no filter". `setFilters` applies the mobile sheet in one URL write.
 - [x] `src/components/players/PlayersTable.tsx`: avatar, name (opens the profile), member ID or
-      "No member ID", SL square, `FeeBadge`, teams this season (`PlayerTeamLinks`), date added.
+      "No member ID", SL square, `FeeBadge`, teams this session (`PlayerTeamLinks`), date added.
       Player, Skill and Added sort from their headers.
 - [x] `src/components/players/PlayerCards.tsx`: the mobile card with the same data.
 - [x] `src/components/players/PlayersToolbar.tsx`: search, then the Skill, Fees and Team

@@ -39,7 +39,7 @@ backend-dev's sign-off. If the contract changes, update it, `src/types/players.t
 
 | Component              | Role                                                                                                |
 | ---------------------- | --------------------------------------------------------------------------------------------------- |
-| `PlayerTeamsSection`   | Active teams this season and past stints, each linking to the team                                  |
+| `PlayerTeamsSection`   | Active teams this session and past stints, each linking to the team                                 |
 | `PlayerTeamLinks`      | Compact list of team links                                                                          |
 | `EditPlayerDrawer`     | Edit name, skill level (with reason) and fee status                                                 |
 | `AddToTeamDrawer`      | Pick a division, then a team, check eligibility and add the player to the roster                    |

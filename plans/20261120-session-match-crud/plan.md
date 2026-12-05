@@ -36,7 +36,7 @@ Sources: league-be `db/migrations/00001_init.sql` and league-solution-design
 
 **Hierarchy:**
 ```
-leagues 1─* league_sessions 1─* divisions (season_id) 1─* teams
+leagues 1─* league_sessions 1─* divisions (session_id) 1─* teams
                                  divisions 1─* team_matches (week_no, home/away → teams, venue)
                                                team_matches 1─5 individual_matches (match_order 1..5)
 ```
