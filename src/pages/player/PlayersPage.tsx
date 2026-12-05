@@ -40,8 +40,6 @@ export const PlayersPage = () => {
     setFilter('sort', sort);
   };
 
-  console.log(players, 'players...');
-
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
