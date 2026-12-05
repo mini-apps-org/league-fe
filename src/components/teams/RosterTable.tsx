@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { SkillLevelSquare } from '@/components/league/SkillLevelSquare';
+import { SortableTableHead } from '@/components/league/SortableTableHead';
 import { FeeBadge } from '@/components/teams/FeeBadge';
 import { type PlayerActions, PlayerActionsMenu } from '@/components/teams/PlayerActionsMenu';
 import { PlayerAvatar } from '@/components/teams/PlayerAvatar';
@@ -14,28 +15,68 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { formatDate, formatWinRate } from '@/lib/format';
-import type { RosterPlayer } from '@/types/teams';
+import { getNextRosterSort, type RosterSortOption } from '@/lib/roster-sort';
+import { getSortDirection } from '@/lib/sort';
+import type { RosterPlayer, RosterSort, RosterSortField } from '@/types/teams';
 
 export interface RosterListProps extends PlayerActions {
   players: RosterPlayer[];
 }
 
-export const RosterTable = ({ players, ...actions }: RosterListProps) => {
+interface RosterTableProps extends RosterListProps {
+  sort: RosterSort;
+  onSortChange: (sort: RosterSortOption) => void;
+}
+
+export const RosterTable = ({ players, sort, onSortChange, ...actions }: RosterTableProps) => {
   const { t } = useTranslation();
+
+  const handleSort = (field: RosterSortField) => {
+    return () => {
+      onSortChange(getNextRosterSort(sort, field));
+    };
+  };
 
   return (
     <div className="rounded-card border border-line bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>{t('teams.roster.columns.player')}</TableHead>
-            <TableHead>{t('teams.roster.columns.skill')}</TableHead>
+            <SortableTableHead
+              label={t('teams.roster.columns.player')}
+              direction={getSortDirection(sort, 'full_name')}
+              onSort={handleSort('full_name')}
+            />
+            <SortableTableHead
+              label={t('teams.roster.columns.skill')}
+              direction={getSortDirection(sort, 'skill_level')}
+              onSort={handleSort('skill_level')}
+            />
             <TableHead>{t('teams.roster.columns.fees')}</TableHead>
-            <TableHead className="text-right">{t('teams.roster.columns.played')}</TableHead>
-            <TableHead className="text-right">{t('teams.roster.columns.won')}</TableHead>
+            <SortableTableHead
+              label={t('teams.roster.columns.played')}
+              direction={getSortDirection(sort, 'matches_played')}
+              align="end"
+              onSort={handleSort('matches_played')}
+            />
+            <SortableTableHead
+              label={t('teams.roster.columns.won')}
+              direction={getSortDirection(sort, 'matches_won')}
+              align="end"
+              onSort={handleSort('matches_won')}
+            />
             <TableHead className="text-right">{t('teams.roster.columns.winRate')}</TableHead>
-            <TableHead className="text-right">{t('teams.roster.columns.points')}</TableHead>
-            <TableHead>{t('teams.roster.columns.joined')}</TableHead>
+            <SortableTableHead
+              label={t('teams.roster.columns.points')}
+              direction={getSortDirection(sort, 'total_points')}
+              align="end"
+              onSort={handleSort('total_points')}
+            />
+            <SortableTableHead
+              label={t('teams.roster.columns.joined')}
+              direction={getSortDirection(sort, 'joined_at')}
+              onSort={handleSort('joined_at')}
+            />
             <TableHead className="w-12">
               <span className="sr-only">{t('teams.roster.columns.actions')}</span>
             </TableHead>

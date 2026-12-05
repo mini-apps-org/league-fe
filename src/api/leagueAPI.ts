@@ -26,9 +26,9 @@ class BaseLeagueAPI extends BaseAPI {
     return data;
   }
 
-  async fetchDivisions(seasonId: string): Promise<Division[]> {
+  async fetchDivisions(sessionID: string): Promise<Division[]> {
     const { data } = await this.get<ApiEnvelope<Division[]>>(ENDPOINTS.DIVISIONS, {
-      season_id: seasonId,
+      session_id: sessionID,
     });
 
     return data;

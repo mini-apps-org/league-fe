@@ -48,6 +48,23 @@ export function formatDate(isoDateTime: string): string {
   }).format(parsed);
 }
 
+// "17 Nov 2026, 20:14" — when a roster change happened.
+export const formatDateTime = (isoDateTime: string): string => {
+  const parsed = new Date(isoDateTime);
+
+  if (Number.isNaN(parsed.getTime())) {
+    return '';
+  }
+
+  return new Intl.DateTimeFormat(activeLocale(), {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(parsed);
+};
+
 // "71%", or an em dash before the first match rather than a misleading 0%.
 export const formatWinRate = (won: number, played: number): string => {
   if (played === 0) {

@@ -25,13 +25,13 @@ export function useSeasons(): UseQueryResult<Season[]> {
   });
 }
 
-export function useDivisions(seasonId: string | undefined): UseQueryResult<Division[]> {
+export function useDivisions(sessionID: string | undefined): UseQueryResult<Division[]> {
   return useQuery({
-    queryKey: ['divisions', seasonId],
+    queryKey: ['divisions', sessionID],
     queryFn: () => {
-      return LeagueAPI.fetchDivisions(seasonId as string);
+      return LeagueAPI.fetchDivisions(sessionID as string);
     },
-    enabled: seasonId !== undefined,
+    enabled: sessionID !== undefined,
   });
 }
 

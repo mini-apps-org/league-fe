@@ -27,7 +27,7 @@ export interface Season {
 
 export interface Division {
   id: string;
-  seasonId: string;
+  sessionID: string;
   name: string;
   skillLevelCap: number;
 }

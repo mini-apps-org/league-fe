@@ -2,8 +2,9 @@ import type { ApiEnvelope, ApiPage } from '@/types/api';
 import type {
   BulkDeleteTeamsResult,
   CreateTeamInput,
-  DivisionTeam,
+  RosterConfirmation,
   RosterEntryKey,
+  RosterEvent,
   RosterListParams,
   RosterPlayer,
   Team,
@@ -21,9 +22,9 @@ const normaliseTeamCode = (teamCode: string): string => {
   return teamCode.trim().toUpperCase();
 };
 
-const rosterPlayerURL = (ref: RosterEntryKey): string => {
-  return withQuery(`${ENDPOINTS.TEAMS_ROSTER}/${ref.teamId}/${ref.playerId}`, {
-    division_id: ref.divisionId,
+const rosterPlayerURL = (rosterEntry: RosterEntryKey): string => {
+  return withQuery(`${ENDPOINTS.TEAMS_ROSTER}/${rosterEntry.teamId}/${rosterEntry.playerId}`, {
+    division_id: rosterEntry.divisionId,
   });
 };
 
@@ -87,20 +88,6 @@ class BaseTeamsAPI extends BaseAPI {
     return data;
   }
 
-  async addTeamDivision(teamId: string, divisionId: string): Promise<DivisionTeam> {
-    const { data } = await this.post<ApiEnvelope<DivisionTeam>>(
-      `${ENDPOINTS.TEAMS}/${teamId}/divisions`,
-      { division_id: divisionId },
-    );
-
-    return data;
-  }
-
-  // 204. A 409 while the team has matches in that division.
-  async removeTeamDivision(teamId: string, divisionId: string): Promise<void> {
-    await this.delete<void>(`${ENDPOINTS.TEAMS}/${teamId}/divisions/${divisionId}`);
-  }
-
   async fetchRoster(
     teamId: string,
     params: RosterListParams,
@@ -112,11 +99,13 @@ class BaseTeamsAPI extends BaseAPI {
     });
   }
 
-  async addRosterPlayer(ref: RosterEntryKey): Promise<RosterPlayer> {
-    const url = withQuery(`${ENDPOINTS.TEAMS_ROSTER}/${ref.teamId}`, {
-      division_id: ref.divisionId,
+  async addRosterPlayer(rosterEntry: RosterEntryKey): Promise<RosterPlayer> {
+    const url = withQuery(`${ENDPOINTS.TEAMS_ROSTER}/${rosterEntry.teamId}`, {
+      division_id: rosterEntry.divisionId,
     });
-    const { data } = await this.post<ApiEnvelope<RosterPlayer>>(url, { player_id: ref.playerId });
+    const { data } = await this.post<ApiEnvelope<RosterPlayer>>(url, {
+      player_id: rosterEntry.playerId,
+    });
 
     return data;
   }
@@ -124,17 +113,53 @@ class BaseTeamsAPI extends BaseAPI {
   // Closes the player's entry and opens one on the target team in one transaction. The
   // captain cannot be transferred (409).
   async transferRosterPlayer(
-    ref: RosterEntryKey,
+    rosterEntry: RosterEntryKey,
     input: TransferRosterPlayerInput,
   ): Promise<RosterPlayer> {
-    const { data } = await this.patch<ApiEnvelope<RosterPlayer>>(rosterPlayerURL(ref), input);
+    const { data } = await this.patch<ApiEnvelope<RosterPlayer>>(
+      rosterPlayerURL(rosterEntry),
+      input,
+    );
 
     return data;
   }
 
   // 204. The captain cannot be removed (409).
-  async removeRosterPlayer(ref: RosterEntryKey): Promise<void> {
-    await this.delete<void>(rosterPlayerURL(ref));
+  async removeRosterPlayer(rosterEntry: RosterEntryKey): Promise<void> {
+    await this.delete<void>(rosterPlayerURL(rosterEntry));
+  }
+
+  // Newest first.
+  async fetchRosterHistory(
+    teamId: string,
+    divisionId: string,
+    cursor: string,
+  ): Promise<ApiPage<RosterEvent>> {
+    return this.get<ApiPage<RosterEvent>>(`${ENDPOINTS.TEAMS_ROSTER}/${teamId}/history`, {
+      division_id: divisionId,
+      cursor,
+    });
+  }
+
+  // A 404 when the team has not entered the division.
+  async fetchRosterConfirmation(teamId: string, divisionId: string): Promise<RosterConfirmation> {
+    const { data } = await this.get<ApiEnvelope<RosterConfirmation>>(
+      `${ENDPOINTS.TEAMS_ROSTER}/${teamId}/confirm`,
+      { division_id: divisionId },
+    );
+
+    return data;
+  }
+
+  // A 400001 when the roster breaks a division rule (player count, skill-level total, unpaid
+  // players), a 403005 for anyone but the captain or an operator, a 409 once the session ended.
+  async confirmRoster(teamId: string, divisionId: string): Promise<RosterConfirmation> {
+    const url = withQuery(`${ENDPOINTS.TEAMS_ROSTER}/${teamId}/confirm`, {
+      division_id: divisionId,
+    });
+    const { data } = await this.patch<ApiEnvelope<RosterConfirmation>>(url);
+
+    return data;
   }
 }
 

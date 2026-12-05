@@ -20,8 +20,6 @@ import type { Team } from '@/types/teams';
 
 export interface TeamRowsProps {
   teams: Team[];
-  // Set when the list is filtered by a division, so a team opens on that division's roster.
-  divisionId: string;
   selectedIds: ReadonlySet<string>;
   onToggle: (teamId: string) => void;
   onToggleAll: (checked: boolean) => void;
@@ -31,7 +29,6 @@ export interface TeamRowsProps {
 
 export const TeamsTable = ({
   teams,
-  divisionId,
   selectedIds,
   onToggle,
   onToggleAll,
@@ -91,7 +88,7 @@ export const TeamsTable = ({
                       {team.team_code}
                     </span>
                     <Link
-                      to={getTeamPath(team.id, divisionId)}
+                      to={getTeamPath(team.id)}
                       className="font-medium text-foreground hover:text-primary hover:underline"
                     >
                       {team.name}

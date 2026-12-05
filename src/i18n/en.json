@@ -89,6 +89,11 @@
       "label": "Language",
       "en": "English",
       "vi": "Tiếng Việt"
+    },
+    "sort": {
+      "by": "Sort by {{column}}",
+      "ascending": "Sorted by {{column}}, ascending. Change order",
+      "descending": "Sorted by {{column}}, descending. Change order"
     }
   },
   "matchStatus": {
@@ -502,11 +507,10 @@
       "create": "A team with this code already exists in this division.",
       "update": "Another team in this division already uses this code.",
       "deletePermanently": "The team has scheduled or played matches, so it can't be deleted permanently.",
-      "addDivision": "The team has already entered this division.",
-      "removeDivision": "The team has matches in this division, so it can't leave it.",
       "addPlayer": "This player is already on a team in this division.",
       "transfer": "This player can't be moved: they are the captain, or already on a team in that division.",
-      "removePlayer": "This player is the captain. Pick a new captain first."
+      "removePlayer": "This player is the captain. Pick a new captain first.",
+      "confirmRoster": "The session has ended, so this roster can't change any more."
     },
     "detail": {
       "title": "Team details",
@@ -524,10 +528,6 @@
     },
     "roster": {
       "title": "Roster by division",
-      "chooseDivisionTitle": "Choose a division",
-      "chooseDivisionBody": "Each division has its own roster. Choose a division above to see it.",
-      "notEnteredTitle": "The team isn't in this division",
-      "notEnteredBody": "Add the team to the division to build its roster there.",
       "emptyTitle": "No players in this division yet",
       "emptyBody": "Each division has its own roster. Add players here, then choose a captain from them.",
       "columns": {
@@ -553,10 +553,19 @@
       "remove": "Remove from roster",
       "captainNoRemove": "Captain can't be removed",
       "captainChanged": "{{name}} is now captain.",
-      "showing": "Showing {{shown}} of {{total}} players · Sorted by join date",
+      "showing": "Showing {{shown}} of {{total}} players · {{sort}}",
       "allLoaded_one": "All {{count}} player loaded",
       "allLoaded_other": "All {{count}} players loaded",
-      "captainNote": "The captain can't be removed or transferred. Pick a new captain first."
+      "captainNote": "The captain can't be removed or transferred. Pick a new captain first.",
+      "search": "Name or member ID",
+      "sortLabel": "Sort",
+      "noMatchTitle": "No players match “{{query}}”",
+      "noMatchBody": "Try another name or member ID.",
+      "clearSearch": "Clear search",
+      "sortSheetTitle": "Sort players",
+      "showPlayers_one": "Show {{count}} player",
+      "showPlayers_other": "Show {{count}} players",
+      "playersTab": "Players"
     },
     "addPlayer": {
       "title": "Add player",
@@ -585,20 +594,6 @@
       "submit": "Remove player",
       "success": "{{name}} removed."
     },
-    "addDivision": {
-      "title": "Add to a division",
-      "description": "Enter {{team}} in another division or session.",
-      "note": "The new entry starts with an empty roster and no fixtures. A player can be on only one active team per division.",
-      "submit": "Add division",
-      "success": "{{team}} added to the division."
-    },
-    "removeDivision": {
-      "open": "Remove team from this division",
-      "title": "Remove {{team}} from this division?",
-      "description": "Its roster in this division closes. Only possible while the team has no matches there.",
-      "submit": "Remove from division",
-      "success": "{{team}} left the division."
-    },
     "lookup": {
       "division": "Division",
       "venue": "Venue",
@@ -609,6 +604,196 @@
       "noVenue": "No venue",
       "allDivisions": "All divisions",
       "allVenues": "All venues"
+    },
+    "rosterSort": {
+      "joined_at": "Join date, oldest first",
+      "-joined_at": "Join date, newest first",
+      "full_name": "Name A–Z",
+      "-full_name": "Name Z–A",
+      "-skill_level": "Skill level, high to low",
+      "skill_level": "Skill level, low to high",
+      "-total_points": "Most points",
+      "total_points": "Fewest points",
+      "-matches_played": "Most played",
+      "matches_played": "Fewest played",
+      "-matches_won": "Most wins",
+      "matches_won": "Fewest wins"
+    },
+    "confirmRoster": {
+      "open": "Confirm roster",
+      "title": "Confirm the roster?",
+      "rulesIntro": "Confirming checks the roster against this division's rules:",
+      "rules": {
+        "count": "The number of players is within the division's minimum and maximum.",
+        "skill": "The players' skill levels add up to no more than the division's cap.",
+        "paid": "Every player has paid their league fees."
+      },
+      "afterNote": "You can still add or remove players after confirming. Any change clears the confirmation and shows in Roster history.",
+      "submit": "Confirm roster",
+      "success": "Roster confirmed.",
+      "rulesBroken": "The roster breaks at least one of the rules above. Fix it, then confirm again.",
+      "notConfirmed": "Roster not confirmed yet.",
+      "emptyNote": "Roster not confirmed. Add players before confirming it.",
+      "confirmed": "Roster confirmed on {{date}}. Changes since then are listed in Roster history."
+    },
+    "history": {
+      "tab": "Roster history",
+      "emptyTitle": "No roster changes yet",
+      "emptyBody": "Adds, removals, transfers and confirmations show here, newest first.",
+      "showing": "Showing {{shown}} of {{total}} changes, newest first",
+      "events": {
+        "ADDED": "{{name}} added",
+        "REMOVED": "{{name}} removed",
+        "TRANSFERRED_IN": "{{name}} transferred in from {{team}}",
+        "TRANSFERRED_OUT": "{{name}} transferred out to {{team}}",
+        "CONFIRMED": "Roster confirmed"
+      },
+      "by": "By {{name}}.",
+      "byDeletedAccount": "By a deleted account.",
+      "unknownPlayer": "A player",
+      "otherTeam": "another team"
+    }
+  },
+  "players": {
+    "title": "Players",
+    "subtitle": "Every league member, with their skill level, fees and teams.",
+    "list": {
+      "emptyTitle": "No players yet",
+      "emptyBody": "Add the league's members, then put them on team rosters.",
+      "noMatchesTitle": "No players match these filters",
+      "noMatchesBody": "Try another search, or clear the filters.",
+      "errorTitle": "Players couldn't load",
+      "errorBody": "Check your connection and try again.",
+      "showing": "Showing {{shown}} of {{total}} players",
+      "allLoaded_one": "All {{count}} player loaded",
+      "allLoaded_other": "All {{count}} players loaded",
+      "freeAgent": "Free agent",
+      "noMemberId": "No member ID",
+      "columns": {
+        "player": "Player",
+        "skill": "Skill",
+        "fees": "Fees",
+        "teams": "Teams this session",
+        "added": "Added"
+      }
+    },
+    "filters": {
+      "search": "Name or member ID",
+      "skill_level": "Skill",
+      "is_paid": "Fees",
+      "team_status": "Team",
+      "any": "Any",
+      "skillValue": "SL{{level}}",
+      "fees": {
+        "true": "Paid",
+        "false": "Unpaid"
+      },
+      "teamStatus": {
+        "on_team": "On a team",
+        "free_agent": "Free agent"
+      },
+      "sort": "Sort",
+      "chip": "{{group}}: {{value}}",
+      "removeChip": "Remove filter {{group}}: {{value}}",
+      "clear": "Clear all",
+      "open": "Filters",
+      "openWithCount": "Filters, {{count}} on",
+      "sheetTitle": "Filter and sort",
+      "sortBy": "Sort by",
+      "reset": "Reset",
+      "apply": "Show players"
+    },
+    "sort": {
+      "full_name": "Name A–Z",
+      "-full_name": "Name Z–A",
+      "-skill_level": "Skill level, high to low",
+      "skill_level": "Skill level, low to high",
+      "member_id": "Member ID, ascending",
+      "-member_id": "Member ID, descending",
+      "-created_at": "Newest first",
+      "created_at": "Oldest first"
+    },
+    "form": {
+      "fullName": "Full name",
+      "memberId": "Member ID",
+      "memberIdHint": "Leave empty until the league assigns one.",
+      "skillLevel": "Skill level",
+      "skillLevelNote": "A change applies from the player's next match.",
+      "skillLevelLocked": "You can't change skill levels.",
+      "skillLevelReason": "Reason for the change",
+      "isPaid": "League fees paid",
+      "errors": {
+        "nameRequired": "Enter the player's name.",
+        "nameTooLong": "Keep the name under 100 characters.",
+        "skillLevel": "Choose a skill level from 2 to 7."
+      }
+    },
+    "create": {
+      "open": "New player",
+      "title": "New player",
+      "description": "Add a league member. Put them on a team from their profile.",
+      "submit": "Create player",
+      "success": "{{name}} added."
+    },
+    "edit": {
+      "open": "Edit player",
+      "title": "Edit player",
+      "submit": "Save changes",
+      "success": "{{name}} updated."
+    },
+    "conflict": {
+      "create": "Another player already has this member ID.",
+      "update": "Another player already has this member ID.",
+      "addToTeam": "The player can't join this team: they're already on a team in this division, the roster is full or over its skill-level cap, or the session has ended."
+    },
+    "detail": {
+      "title": "Player profile",
+      "notFoundTitle": "Player not found",
+      "notFoundBody": "The player may have been removed, or the link is wrong.",
+      "backToPlayers": "Back to players",
+      "added": "Added {{date}}",
+      "stats": {
+        "played": "Matches played",
+        "won": "Matches won",
+        "winRate": "Win rate",
+        "points": "Total points",
+        "detail": "Across this season's teams"
+      },
+      "activeTeams": "Teams this session",
+      "noActiveTeams": "Not on a team yet.",
+      "pastStints": "Past teams",
+      "noPastStints": "No past teams.",
+      "captain": "Captain",
+      "teamStats": "{{played}} played · {{won}} won · {{points}} pts",
+      "joined": "Joined {{date}}",
+      "stint": "{{from}} – {{to}}"
+    },
+    "addToTeam": {
+      "open": "Add to team",
+      "title": "Add {{name}} to a team",
+      "description": "Pick a division, then a team in it.",
+      "division": "Division",
+      "team": "Team",
+      "teamPlaceholder": "Choose a team",
+      "chooseDivisionFirst": "Choose a division first",
+      "noTeams": "No teams in this division.",
+      "checksTitle": "Before adding",
+      "checks": {
+        "fees": {
+          "pass": "League fees paid",
+          "fail": "League fees unpaid"
+        },
+        "division": {
+          "pass": "Not on another team in this division",
+          "fail": "Already on {{team}} in this division",
+          "pending": "Choose a division to check"
+        }
+      },
+      "serverNote": "Roster size, the skill-level cap and the session are checked when you add.",
+      "markPaid": "Mark as paid",
+      "markedPaid": "{{name}} marked as paid.",
+      "submit": "Add to roster",
+      "success": "{{name}} added to {{team}}."
     }
   },
   "shell": {

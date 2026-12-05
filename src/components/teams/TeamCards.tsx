@@ -18,7 +18,6 @@ import { getTeamPath } from '@/lib/team-paths';
 // The phone layout of the Teams list: one card per team, ⋮ for its actions.
 export const TeamCards = ({
   teams,
-  divisionId,
   selectedIds,
   onToggle,
   onToggleAll,
@@ -47,7 +46,7 @@ export const TeamCards = ({
         </li>
       </PermissionGate>
       {teams.map((team) => {
-        const teamPath = getTeamPath(team.id, divisionId);
+        const teamPath = getTeamPath(team.id);
 
         return (
           <li

@@ -4,11 +4,12 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { TeamsAPI } from '@/api/teamsAPI';
 import type { ApiRequestError } from '@/lib/errors';
 import { invalidateKeys } from '@/lib/query-client';
+import { PLAYER_KEYS } from '@/queries/players';
 import { TEAM_KEYS, teamQueries } from '@/queries/teams';
 import type {
   BulkDeleteTeamsResult,
   CreateTeamInput,
-  DivisionTeam,
+  RosterConfirmation,
   RosterEntryKey,
   RosterPlayer,
   Team,
@@ -27,7 +28,7 @@ export interface TeamDivisionVariables {
 }
 
 export interface TransferRosterPlayerVariables {
-  ref: RosterEntryKey;
+  rosterEntry: RosterEntryKey;
   input: TransferRosterPlayerInput;
 }
 
@@ -123,41 +124,7 @@ export const useBulkDeleteTeamsPermanently = (): UseMutationResult<
   });
 };
 
-// Lists filter by division_id, so entering or leaving a division changes which lists hold it.
-export const useAddTeamDivision = (): UseMutationResult<
-  DivisionTeam,
-  ApiRequestError,
-  TeamDivisionVariables
-> => {
-  const queryClient = useQueryClient();
-
-  return useMutation<DivisionTeam, ApiRequestError, TeamDivisionVariables>({
-    mutationFn: ({ teamId, divisionId }) => {
-      return TeamsAPI.addTeamDivision(teamId, divisionId);
-    },
-    onSuccess: async () => {
-      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS]);
-    },
-  });
-};
-
-export const useRemoveTeamDivision = (): UseMutationResult<
-  void,
-  ApiRequestError,
-  TeamDivisionVariables
-> => {
-  const queryClient = useQueryClient();
-
-  return useMutation<void, ApiRequestError, TeamDivisionVariables>({
-    mutationFn: ({ teamId, divisionId }) => {
-      return TeamsAPI.removeTeamDivision(teamId, divisionId);
-    },
-    onSuccess: async (_, { teamId }) => {
-      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS, rosterKeyOf(teamId)]);
-    },
-  });
-};
-
+// A roster place also shows on the player's profile and in the Players list.
 export const useAddRosterPlayer = (): UseMutationResult<
   RosterPlayer,
   ApiRequestError,
@@ -166,16 +133,16 @@ export const useAddRosterPlayer = (): UseMutationResult<
   const queryClient = useQueryClient();
 
   return useMutation<RosterPlayer, ApiRequestError, RosterEntryKey>({
-    mutationFn: (ref) => {
-      return TeamsAPI.addRosterPlayer(ref);
+    mutationFn: (rosterEntry) => {
+      return TeamsAPI.addRosterPlayer(rosterEntry);
     },
     onSuccess: async (_, { teamId }) => {
-      await invalidateKeys(queryClient, [rosterKeyOf(teamId)]);
+      await invalidateKeys(queryClient, [rosterKeyOf(teamId), PLAYER_KEYS.ALL]);
     },
   });
 };
 
-// Both rosters change: the player leaves one and joins the other.
+// Both rosters change, and the player's teams on their profile and in the Players list.
 export const useTransferRosterPlayer = (): UseMutationResult<
   RosterPlayer,
   ApiRequestError,
@@ -184,11 +151,37 @@ export const useTransferRosterPlayer = (): UseMutationResult<
   const queryClient = useQueryClient();
 
   return useMutation<RosterPlayer, ApiRequestError, TransferRosterPlayerVariables>({
-    mutationFn: ({ ref, input }) => {
-      return TeamsAPI.transferRosterPlayer(ref, input);
+    mutationFn: ({ rosterEntry, input }) => {
+      return TeamsAPI.transferRosterPlayer(rosterEntry, input);
     },
-    onSuccess: async (_, { ref, input }) => {
-      await invalidateKeys(queryClient, [rosterKeyOf(ref.teamId), rosterKeyOf(input.team_id)]);
+    onSuccess: async (_, { rosterEntry, input }) => {
+      await invalidateKeys(queryClient, [
+        rosterKeyOf(rosterEntry.teamId),
+        rosterKeyOf(input.team_id),
+        PLAYER_KEYS.ALL,
+      ]);
+    },
+  });
+};
+
+// Confirming adds a CONFIRMED event to the history, so that refetches too.
+export const useConfirmRoster = (): UseMutationResult<
+  RosterConfirmation,
+  ApiRequestError,
+  TeamDivisionVariables
+> => {
+  const queryClient = useQueryClient();
+
+  return useMutation<RosterConfirmation, ApiRequestError, TeamDivisionVariables>({
+    mutationFn: ({ teamId, divisionId }) => {
+      return TeamsAPI.confirmRoster(teamId, divisionId);
+    },
+    onSuccess: async (confirmation, { teamId, divisionId }) => {
+      queryClient.setQueryData(
+        teamQueries.rosterConfirmation(teamId, divisionId).queryKey,
+        confirmation,
+      );
+      await invalidateKeys(queryClient, [teamQueries.rosterHistory(teamId, divisionId).queryKey]);
     },
   });
 };
@@ -201,11 +194,11 @@ export const useRemoveRosterPlayer = (): UseMutationResult<
   const queryClient = useQueryClient();
 
   return useMutation<void, ApiRequestError, RosterEntryKey>({
-    mutationFn: (ref) => {
-      return TeamsAPI.removeRosterPlayer(ref);
+    mutationFn: (rosterEntry) => {
+      return TeamsAPI.removeRosterPlayer(rosterEntry);
     },
     onSuccess: async (_, { teamId }) => {
-      await invalidateKeys(queryClient, [rosterKeyOf(teamId)]);
+      await invalidateKeys(queryClient, [rosterKeyOf(teamId), PLAYER_KEYS.ALL]);
     },
   });
 };

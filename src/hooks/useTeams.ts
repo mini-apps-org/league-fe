@@ -5,7 +5,14 @@ import { leagueQueries } from '@/queries/league';
 import { teamQueries } from '@/queries/teams';
 import type { ApiPage } from '@/types/api';
 import type { VenueOption } from '@/types/league';
-import type { RosterListParams, RosterPlayer, Team, TeamListParams } from '@/types/teams';
+import type {
+  RosterConfirmation,
+  RosterEvent,
+  RosterListParams,
+  RosterPlayer,
+  Team,
+  TeamListParams,
+} from '@/types/teams';
 
 export const useTeams = (
   params: TeamListParams,
@@ -22,6 +29,20 @@ export const useRoster = (
   params: RosterListParams,
 ): UseInfiniteQueryResult<InfiniteData<ApiPage<RosterPlayer>>> => {
   return useInfiniteQuery(teamQueries.roster(teamId, params));
+};
+
+export const useRosterHistory = (
+  teamId: string,
+  divisionId: string,
+): UseInfiniteQueryResult<InfiniteData<ApiPage<RosterEvent>>> => {
+  return useInfiniteQuery(teamQueries.rosterHistory(teamId, divisionId));
+};
+
+export const useRosterConfirmation = (
+  teamId: string,
+  divisionId: string,
+): UseQueryResult<RosterConfirmation> => {
+  return useQuery(teamQueries.rosterConfirmation(teamId, divisionId));
 };
 
 export const useVenueOptions = (): UseQueryResult<VenueOption[]> => {

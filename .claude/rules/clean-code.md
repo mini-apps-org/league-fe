@@ -17,6 +17,9 @@ review.
 - Functions are verb + noun, booleans read as questions (`isOpen`, `hasMore`).
 - Module-level constants are `SCREAMING_SNAKE_CASE`.
 - If a name needs a comment to explain it, rename it.
+- No `Ref` suffix (or bare `ref`) on types, interfaces or variables unless the value is a React
+  ref (`useRef`, `createRef`, a `ref` prop). Name what the value holds instead: `PlayerTeam`, not
+  `PlayerTeamRef`; `rosterEntry`, not `ref`.
 - One verb per concept: `fetch*` is an HTTP call in `src/api/`, `get*` is a synchronous read or
   derivation, `use*` is a hook, `handle*` is an event handler inside a component, `on*` is a
   handler prop. Do not mix `load`/`retrieve`/`fetch` for the same thing.
@@ -33,7 +36,7 @@ review.
 ## Functions
 
 - `[lint]` At most three parameters (`max-params`). Group related values into an object typed
-  with an interface: `registerPlayer(player: NewPlayer, team: TeamRef)`.
+  with an interface: `registerPlayer(player: NewPlayer, team: TeamSummary)`.
 - No boolean flag parameters: `submitNight(id, true)` says nothing at the call site. Use a
   string-literal union (`'draft' | 'final'`) or a named field in an options object. Use `as const`
   objects or unions, not TS `enum`.

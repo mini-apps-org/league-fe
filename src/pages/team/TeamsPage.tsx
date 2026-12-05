@@ -31,7 +31,7 @@ type TeamsDrawer =
   | { kind: 'delete'; team: Team }
   | { kind: 'bulkDelete' };
 
-export const AdminTeamsPage = () => {
+export const TeamsPage = () => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const canCreate = useHasPermission('team.create');
@@ -110,7 +110,6 @@ export const AdminTeamsPage = () => {
 
   const rowsProps = {
     teams,
-    divisionId: params.division_id,
     selectedIds,
     onToggle: handleToggle,
     onToggleAll: handleToggleAll,

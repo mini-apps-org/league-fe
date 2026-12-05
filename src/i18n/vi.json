@@ -89,6 +89,11 @@
       "label": "Ngôn ngữ",
       "en": "English",
       "vi": "Tiếng Việt"
+    },
+    "sort": {
+      "by": "Sắp xếp theo {{column}}",
+      "ascending": "Đang xếp theo {{column}}, tăng dần. Đổi thứ tự",
+      "descending": "Đang xếp theo {{column}}, giảm dần. Đổi thứ tự"
     }
   },
   "matchStatus": {
@@ -502,11 +507,10 @@
       "create": "Bảng đấu này đã có đội dùng mã này.",
       "update": "Một đội khác trong bảng đấu đã dùng mã này.",
       "deletePermanently": "Đội đã có trận được xếp hoặc đã đấu nên không thể xoá vĩnh viễn.",
-      "addDivision": "Đội đã tham gia bảng đấu này.",
-      "removeDivision": "Đội đã có trận trong bảng đấu này nên không thể rời.",
       "addPlayer": "Cơ thủ này đã ở một đội trong bảng đấu này.",
       "transfer": "Không thể chuyển cơ thủ này: họ là đội trưởng, hoặc đã ở một đội trong bảng đấu đó.",
-      "removePlayer": "Cơ thủ này là đội trưởng. Hãy chọn đội trưởng mới trước."
+      "removePlayer": "Cơ thủ này là đội trưởng. Hãy chọn đội trưởng mới trước.",
+      "confirmRoster": "Mùa giải đã kết thúc nên danh sách này không thể thay đổi nữa."
     },
     "detail": {
       "title": "Chi tiết đội",
@@ -524,10 +528,6 @@
     },
     "roster": {
       "title": "Danh sách theo bảng đấu",
-      "chooseDivisionTitle": "Chọn bảng đấu",
-      "chooseDivisionBody": "Mỗi bảng đấu có danh sách riêng. Chọn bảng đấu ở trên để xem.",
-      "notEnteredTitle": "Đội không tham gia bảng đấu này",
-      "notEnteredBody": "Thêm đội vào bảng đấu để lập danh sách tại đó.",
       "emptyTitle": "Bảng đấu này chưa có cơ thủ",
       "emptyBody": "Mỗi bảng đấu có danh sách riêng. Thêm cơ thủ tại đây rồi chọn đội trưởng.",
       "columns": {
@@ -553,10 +553,19 @@
       "remove": "Xoá khỏi danh sách",
       "captainNoRemove": "Không thể xoá đội trưởng",
       "captainChanged": "{{name}} giờ là đội trưởng.",
-      "showing": "Đang hiển thị {{shown}} / {{total}} cơ thủ · Theo ngày vào",
+      "showing": "Đang hiển thị {{shown}} / {{total}} cơ thủ · {{sort}}",
       "allLoaded_one": "Đã tải hết {{count}} cơ thủ",
       "allLoaded_other": "Đã tải hết {{count}} cơ thủ",
-      "captainNote": "Không thể xoá hoặc chuyển đội trưởng. Hãy chọn đội trưởng mới trước."
+      "captainNote": "Không thể xoá hoặc chuyển đội trưởng. Hãy chọn đội trưởng mới trước.",
+      "search": "Tên hoặc mã hội viên",
+      "sortLabel": "Sắp xếp",
+      "noMatchTitle": "Không có cơ thủ khớp “{{query}}”",
+      "noMatchBody": "Thử tên hoặc mã hội viên khác.",
+      "clearSearch": "Xoá tìm kiếm",
+      "sortSheetTitle": "Sắp xếp cơ thủ",
+      "showPlayers_one": "Hiển thị {{count}} cơ thủ",
+      "showPlayers_other": "Hiển thị {{count}} cơ thủ",
+      "playersTab": "Cơ thủ"
     },
     "addPlayer": {
       "title": "Thêm cơ thủ",
@@ -585,20 +594,6 @@
       "submit": "Xoá cơ thủ",
       "success": "Đã xoá {{name}}."
     },
-    "addDivision": {
-      "title": "Thêm vào bảng đấu",
-      "description": "Đăng ký {{team}} vào bảng đấu hoặc mùa giải khác.",
-      "note": "Lượt tham gia mới bắt đầu với danh sách trống và chưa có lịch đấu. Mỗi cơ thủ chỉ ở một đội trong một bảng đấu.",
-      "submit": "Thêm bảng đấu",
-      "success": "Đã thêm {{team}} vào bảng đấu."
-    },
-    "removeDivision": {
-      "open": "Rút đội khỏi bảng đấu này",
-      "title": "Rút {{team}} khỏi bảng đấu này?",
-      "description": "Danh sách của đội trong bảng đấu này sẽ đóng. Chỉ được khi đội chưa có trận nào ở đây.",
-      "submit": "Rút khỏi bảng đấu",
-      "success": "{{team}} đã rời bảng đấu."
-    },
     "lookup": {
       "division": "Bảng đấu",
       "venue": "Địa điểm",
@@ -609,6 +604,54 @@
       "noVenue": "Không có địa điểm",
       "allDivisions": "Tất cả bảng đấu",
       "allVenues": "Tất cả địa điểm"
+    },
+    "rosterSort": {
+      "joined_at": "Ngày vào, cũ nhất trước",
+      "-joined_at": "Ngày vào, mới nhất trước",
+      "full_name": "Tên A–Z",
+      "-full_name": "Tên Z–A",
+      "-skill_level": "Trình độ, cao đến thấp",
+      "skill_level": "Trình độ, thấp đến cao",
+      "-total_points": "Nhiều điểm nhất",
+      "total_points": "Ít điểm nhất",
+      "-matches_played": "Đấu nhiều nhất",
+      "matches_played": "Đấu ít nhất",
+      "-matches_won": "Thắng nhiều nhất",
+      "matches_won": "Thắng ít nhất"
+    },
+    "confirmRoster": {
+      "open": "Xác nhận danh sách",
+      "title": "Xác nhận danh sách?",
+      "rulesIntro": "Khi xác nhận, danh sách được kiểm tra theo quy định của bảng đấu:",
+      "rules": {
+        "count": "Số cơ thủ nằm trong mức tối thiểu và tối đa của bảng đấu.",
+        "skill": "Tổng trình độ của các cơ thủ không vượt mức trần của bảng đấu.",
+        "paid": "Mọi cơ thủ đã đóng phí giải."
+      },
+      "afterNote": "Sau khi xác nhận bạn vẫn có thể thêm hoặc xoá cơ thủ. Mọi thay đổi sẽ huỷ xác nhận và được ghi trong Lịch sử danh sách.",
+      "submit": "Xác nhận danh sách",
+      "success": "Đã xác nhận danh sách.",
+      "rulesBroken": "Danh sách vi phạm ít nhất một quy định ở trên. Hãy sửa rồi xác nhận lại.",
+      "notConfirmed": "Danh sách chưa được xác nhận.",
+      "emptyNote": "Danh sách chưa được xác nhận. Hãy thêm cơ thủ trước khi xác nhận.",
+      "confirmed": "Danh sách đã được xác nhận ngày {{date}}. Các thay đổi sau đó nằm trong Lịch sử danh sách."
+    },
+    "history": {
+      "tab": "Lịch sử danh sách",
+      "emptyTitle": "Chưa có thay đổi nào",
+      "emptyBody": "Các lần thêm, xoá, chuyển đội và xác nhận hiện ở đây, mới nhất trước.",
+      "showing": "Đang hiển thị {{shown}} / {{total}} thay đổi, mới nhất trước",
+      "events": {
+        "ADDED": "Đã thêm {{name}}",
+        "REMOVED": "Đã xoá {{name}}",
+        "TRANSFERRED_IN": "{{name}} chuyển đến từ {{team}}",
+        "TRANSFERRED_OUT": "{{name}} chuyển sang {{team}}",
+        "CONFIRMED": "Đã xác nhận danh sách"
+      },
+      "by": "Bởi {{name}}.",
+      "byDeletedAccount": "Bởi một tài khoản đã xoá.",
+      "unknownPlayer": "Một cơ thủ",
+      "otherTeam": "đội khác"
     }
   },
   "shell": {
@@ -621,5 +664,147 @@
   },
   "dashboard": {
     "title": "Tổng quan"
+  },
+  "players": {
+    "title": "Cơ thủ",
+    "subtitle": "Mọi hội viên của giải, kèm trình độ, phí và đội.",
+    "list": {
+      "emptyTitle": "Chưa có cơ thủ",
+      "emptyBody": "Thêm hội viên của giải, rồi xếp họ vào danh sách đội.",
+      "noMatchesTitle": "Không có cơ thủ khớp bộ lọc",
+      "noMatchesBody": "Thử tìm kiếm khác, hoặc xoá bộ lọc.",
+      "errorTitle": "Không tải được danh sách cơ thủ",
+      "errorBody": "Kiểm tra kết nối rồi thử lại.",
+      "showing": "Đang hiển thị {{shown}} / {{total}} cơ thủ",
+      "allLoaded_one": "Đã tải hết {{count}} cơ thủ",
+      "allLoaded_other": "Đã tải hết {{count}} cơ thủ",
+      "freeAgent": "Tự do",
+      "noMemberId": "Chưa có mã hội viên",
+      "columns": {
+        "player": "Cơ thủ",
+        "skill": "Trình độ",
+        "fees": "Phí",
+        "teams": "Đội mùa này",
+        "added": "Ngày thêm"
+      }
+    },
+    "filters": {
+      "search": "Tên hoặc mã hội viên",
+      "skill_level": "Trình độ",
+      "is_paid": "Phí",
+      "team_status": "Đội",
+      "any": "Bất kỳ",
+      "skillValue": "SL{{level}}",
+      "fees": {
+        "true": "Đã đóng",
+        "false": "Chưa đóng"
+      },
+      "teamStatus": {
+        "on_team": "Có đội",
+        "free_agent": "Tự do"
+      },
+      "sort": "Sắp xếp",
+      "chip": "{{group}}: {{value}}",
+      "removeChip": "Bỏ bộ lọc {{group}}: {{value}}",
+      "clear": "Xoá hết",
+      "open": "Bộ lọc",
+      "openWithCount": "Bộ lọc, {{count}} đang bật",
+      "sheetTitle": "Lọc và sắp xếp",
+      "sortBy": "Sắp xếp theo",
+      "reset": "Đặt lại",
+      "apply": "Xem cơ thủ"
+    },
+    "sort": {
+      "full_name": "Tên A–Z",
+      "-full_name": "Tên Z–A",
+      "-skill_level": "Trình độ, cao đến thấp",
+      "skill_level": "Trình độ, thấp đến cao",
+      "member_id": "Mã hội viên, tăng dần",
+      "-member_id": "Mã hội viên, giảm dần",
+      "-created_at": "Mới nhất trước",
+      "created_at": "Cũ nhất trước"
+    },
+    "form": {
+      "fullName": "Họ tên",
+      "memberId": "Mã hội viên",
+      "memberIdHint": "Để trống cho đến khi giải cấp mã.",
+      "skillLevel": "Trình độ",
+      "skillLevelNote": "Thay đổi áp dụng từ trận kế tiếp của cơ thủ.",
+      "skillLevelLocked": "Bạn không có quyền đổi trình độ.",
+      "skillLevelReason": "Lý do thay đổi",
+      "isPaid": "Đã đóng phí giải",
+      "errors": {
+        "nameRequired": "Nhập tên cơ thủ.",
+        "nameTooLong": "Tên không quá 100 ký tự.",
+        "skillLevel": "Chọn trình độ từ 2 đến 7."
+      }
+    },
+    "create": {
+      "open": "Thêm cơ thủ",
+      "title": "Thêm cơ thủ",
+      "description": "Thêm một hội viên của giải. Xếp vào đội từ trang hồ sơ.",
+      "submit": "Tạo cơ thủ",
+      "success": "Đã thêm {{name}}."
+    },
+    "edit": {
+      "open": "Sửa cơ thủ",
+      "title": "Sửa cơ thủ",
+      "submit": "Lưu thay đổi",
+      "success": "Đã cập nhật {{name}}."
+    },
+    "conflict": {
+      "create": "Một cơ thủ khác đã dùng mã hội viên này.",
+      "update": "Một cơ thủ khác đã dùng mã hội viên này.",
+      "addToTeam": "Cơ thủ không thể vào đội này: đã ở một đội trong bảng đấu, danh sách đã đủ hoặc vượt trần trình độ, hoặc mùa giải đã kết thúc."
+    },
+    "detail": {
+      "title": "Hồ sơ cơ thủ",
+      "notFoundTitle": "Không tìm thấy cơ thủ",
+      "notFoundBody": "Cơ thủ có thể đã bị xoá, hoặc đường dẫn sai.",
+      "backToPlayers": "Về danh sách cơ thủ",
+      "added": "Thêm ngày {{date}}",
+      "stats": {
+        "played": "Số trận đã đấu",
+        "won": "Số trận thắng",
+        "winRate": "Tỉ lệ thắng",
+        "points": "Tổng điểm",
+        "detail": "Trên các đội mùa này"
+      },
+      "activeTeams": "Đội mùa này",
+      "noActiveTeams": "Chưa vào đội nào.",
+      "pastStints": "Đội trước đây",
+      "noPastStints": "Chưa có đội trước đây.",
+      "captain": "Đội trưởng",
+      "teamStats": "{{played}} trận · {{won}} thắng · {{points}} điểm",
+      "joined": "Vào ngày {{date}}",
+      "stint": "{{from}} – {{to}}"
+    },
+    "addToTeam": {
+      "open": "Thêm vào đội",
+      "title": "Thêm {{name}} vào đội",
+      "description": "Chọn bảng đấu, rồi chọn đội trong bảng.",
+      "division": "Bảng đấu",
+      "team": "Đội",
+      "teamPlaceholder": "Chọn đội",
+      "chooseDivisionFirst": "Chọn bảng đấu trước",
+      "noTeams": "Bảng đấu này chưa có đội.",
+      "checksTitle": "Trước khi thêm",
+      "checks": {
+        "fees": {
+          "pass": "Đã đóng phí giải",
+          "fail": "Chưa đóng phí giải"
+        },
+        "division": {
+          "pass": "Chưa ở đội nào khác trong bảng đấu này",
+          "fail": "Đang ở {{team}} trong bảng đấu này",
+          "pending": "Chọn bảng đấu để kiểm tra"
+        }
+      },
+      "serverNote": "Số cơ thủ, trần trình độ và mùa giải được kiểm tra khi bạn thêm.",
+      "markPaid": "Đánh dấu đã đóng",
+      "markedPaid": "Đã đánh dấu {{name}} đã đóng phí.",
+      "submit": "Thêm vào danh sách",
+      "success": "Đã thêm {{name}} vào {{team}}."
+    }
   }
 }
