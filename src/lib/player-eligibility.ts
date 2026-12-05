@@ -13,7 +13,7 @@ export interface EligibilityRow {
 // chosen division. Roster room and the division's rules are league-be's to answer on the add.
 export const getEligibility = (player: Player, divisionId: string): EligibilityRow[] => {
   const hasDivision = divisionId !== '';
-  const isInDivision = player.active_teams.some((team) => team.division_id === divisionId);
+  const isInDivision = (player.active_teams ?? []).some((team) => team.division_id === divisionId);
 
   const getDivisionResult = (): EligibilityResult => {
     if (!hasDivision) {

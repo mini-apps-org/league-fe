@@ -166,7 +166,10 @@ export const PlayerPage = () => {
         <p className="text-xs text-muted-foreground">{t('players.detail.stats.detail')}</p>
       </section>
 
-      <PlayerTeamsSection activeTeams={player.active_teams} pastStints={player.past_stints} />
+      <PlayerTeamsSection
+        activeTeams={player.active_teams ?? []}
+        pastStints={player.past_stints ?? []}
+      />
 
       {drawer === 'edit' && <EditPlayerDrawer player={player} onClose={closeDrawer} />}
       {drawer === 'addToTeam' && (

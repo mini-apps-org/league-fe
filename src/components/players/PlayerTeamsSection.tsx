@@ -32,7 +32,10 @@ const TeamHeading = ({ team }: TeamHeadingProps) => {
 };
 
 // This season's teams with the player's stats in each, then closed roster places.
-export const PlayerTeamsSection = ({ activeTeams, pastStints }: PlayerTeamsSectionProps) => {
+export const PlayerTeamsSection = ({
+  activeTeams = [],
+  pastStints = [],
+}: PlayerTeamsSectionProps) => {
   const { t } = useTranslation();
 
   return (

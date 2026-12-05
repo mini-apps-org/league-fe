@@ -6,7 +6,8 @@ import { getTeamPath } from '@/lib/team-paths';
 import type { PlayerTeamRef } from '@/types/players';
 
 interface PlayerTeamLinksProps {
-  teams: PlayerTeamRef[];
+  // Null or missing for a free agent.
+  teams?: PlayerTeamRef[] | null;
 }
 
 // Each active team as its code, opening that team on this division's roster.

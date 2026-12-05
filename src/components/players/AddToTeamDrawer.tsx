@@ -37,7 +37,9 @@ export const AddToTeamDrawer = ({ player, canMarkPaid, onClose }: AddToTeamDrawe
   const updatePlayer = useUpdatePlayer();
 
   const eligibility = getEligibility(player, divisionId);
-  const clashingTeam = player.active_teams.find((active) => active.division_id === divisionId);
+  const clashingTeam = (player.active_teams ?? []).find(
+    (active) => active.division_id === divisionId,
+  );
   const canAdd = team !== null && isEligible(eligibility);
   const isBusy = addToTeam.isPending || updatePlayer.isPending;
   const isFeeFailing = !player.is_paid;

@@ -24,7 +24,8 @@ export interface PlayerListItem {
   full_name: string;
   skill_level: number;
   is_paid: boolean;
-  active_teams: PlayerTeamRef[];
+  // A new player is on no team, and league-be may send null or leave the field out.
+  active_teams?: PlayerTeamRef[] | null;
   created_at: string;
   updated_at: string;
 }
@@ -45,8 +46,9 @@ export interface PlayerStint extends PlayerTeamRef {
 }
 
 export interface Player extends Omit<PlayerListItem, 'active_teams'> {
-  active_teams: PlayerActiveTeam[];
-  past_stints: PlayerStint[];
+  // Null or missing for a player who is, or was, on no team.
+  active_teams?: PlayerActiveTeam[] | null;
+  past_stints?: PlayerStint[] | null;
 }
 
 // Filters are ANDed; an empty one is not sent.

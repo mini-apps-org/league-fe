@@ -8,7 +8,12 @@ export interface PlayerSeasonTotals {
 
 // The profile's stat cards: this season's active teams added up. Each team's numbers are the
 // player's in that team's division (players_stats), so they never double count.
-export const getSeasonTotals = (teams: PlayerActiveTeam[]): PlayerSeasonTotals => {
+export const getSeasonTotals = (
+  teams: PlayerActiveTeam[] | null | undefined,
+): PlayerSeasonTotals => {
+  if (!teams?.length) {
+    return { matchesPlayed: 0, matchesWon: 0, totalPoints: 0 };
+  }
   return teams.reduce<PlayerSeasonTotals>(
     (totals, team) => {
       return {
