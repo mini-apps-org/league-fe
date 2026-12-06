@@ -10,7 +10,7 @@ interface ErrorBannerProps {
   onRetry?: () => void;
 }
 
-export function ErrorBanner({ error, onRetry }: ErrorBannerProps) {
+export const ErrorBanner = ({ error, onRetry }: ErrorBannerProps) => {
   const { t } = useTranslation();
 
   return (
@@ -26,4 +26,4 @@ export function ErrorBanner({ error, onRetry }: ErrorBannerProps) {
       )}
     </Alert>
   );
-}
+};

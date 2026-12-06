@@ -6,7 +6,7 @@ interface ByeBannerProps {
   team: TeamOption;
 }
 
-export function ByeBanner({ team }: ByeBannerProps) {
+export const ByeBanner = ({ team }: ByeBannerProps) => {
   const { t } = useTranslation();
 
   return (
@@ -17,4 +17,4 @@ export function ByeBanner({ team }: ByeBannerProps) {
       <span className="text-muted-foreground">{t('night.bye')}</span>
     </div>
   );
-}
+};

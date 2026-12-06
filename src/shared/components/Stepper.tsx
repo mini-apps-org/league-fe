@@ -13,10 +13,7 @@ interface StepperProps {
 
 const MIN = 0;
 
-// The most-touched control in the app: 48px buttons either side of a real number input, so a
-// captain can type as well as tap. `max` is the player's race for games, and absent for
-// innings and defensive shots, which are uncapped.
-export function Stepper({ label, value, max, onChange }: StepperProps) {
+export const Stepper = ({ label, value, max, onChange }: StepperProps) => {
   const { t } = useTranslation();
   const inputId = useId();
   const ceiling = max ?? Number.MAX_SAFE_INTEGER;
@@ -78,4 +75,4 @@ export function Stepper({ label, value, max, onChange }: StepperProps) {
       </Button>
     </div>
   );
-}
+};

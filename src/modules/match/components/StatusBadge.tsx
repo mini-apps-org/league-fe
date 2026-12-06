@@ -15,8 +15,8 @@ interface StatusBadgeProps {
   status: TeamMatchStatus;
 }
 
-export function StatusBadge({ status }: StatusBadgeProps) {
+export const StatusBadge = ({ status }: StatusBadgeProps) => {
   const { t } = useTranslation();
 
   return <StatusDotBadge tone={STATUS_TONE[status]}>{t(`matchStatus.${status}`)}</StatusDotBadge>;
-}
+};

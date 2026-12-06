@@ -15,7 +15,7 @@ const BRAND_POINTS = [
   'auth.brandPointSubmit',
 ] as const;
 
-export function LoginPage() {
+export const LoginPage = () => {
   const { t } = useTranslation();
   const loginError = useLoginError();
   const me = useMe();
@@ -82,4 +82,4 @@ export function LoginPage() {
       </div>
     </main>
   );
-}
+};

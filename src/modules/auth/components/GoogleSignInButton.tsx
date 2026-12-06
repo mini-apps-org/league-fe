@@ -8,7 +8,7 @@ import { AuthAPI } from '../services/auth.api';
 // An <a>, never a <button>: XHR cannot follow league-be's cross-origin 302 to Google, and
 // the user must see Google's origin in the address bar. The pending state is cosmetic — the
 // page is already leaving — so it must not preventDefault.
-export function GoogleSignInButton() {
+export const GoogleSignInButton = () => {
   const { t } = useTranslation();
   const [isLeaving, setIsLeaving] = useState(false);
 
@@ -29,4 +29,4 @@ export function GoogleSignInButton() {
       {isLeaving ? t('auth.signingIn') : t('auth.continueWithGoogle')}
     </a>
   );
-}
+};

@@ -33,7 +33,7 @@ interface FixtureCardProps {
   fixture: TeamMatchSummary;
 }
 
-export function FixtureCard({ fixture }: FixtureCardProps) {
+export const FixtureCard = ({ fixture }: FixtureCardProps) => {
   const { t } = useTranslation();
   const scored = hasScore(fixture);
 
@@ -61,4 +61,4 @@ export function FixtureCard({ fixture }: FixtureCardProps) {
       )}
     </Link>
   );
-}
+};

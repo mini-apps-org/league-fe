@@ -8,19 +8,14 @@ import type { MemberPreview } from '../services/auth.type';
 function initialsOf(name: string): string {
   const parts = name.trim().split(/\s+/).slice(0, 2);
 
-  return parts
-    .map((part) => {
-      return part.slice(0, 1).toUpperCase();
-    })
-    .join('');
+  return parts.map((part) => part.slice(0, 1).toUpperCase()).join('');
 }
 
 interface MemberPreviewCardProps {
   preview: MemberPreview;
 }
 
-// Shown before anything is written, so a mistyped digit cannot silently claim someone's record.
-export function MemberPreviewCard({ preview }: MemberPreviewCardProps) {
+export const MemberPreviewCard = ({ preview }: MemberPreviewCardProps) => {
   const { t } = useTranslation();
   const isTaken = preview.alreadyLinked && !preview.linkedToMe;
 
@@ -56,4 +51,4 @@ export function MemberPreviewCard({ preview }: MemberPreviewCardProps) {
       </span>
     </div>
   );
-}
+};

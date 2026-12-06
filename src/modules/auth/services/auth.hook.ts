@@ -39,12 +39,12 @@ export const memberQueries = {
   },
 };
 
-export function useMe(): UseQueryResult<MeResponse> {
+export const useMe = (): UseQueryResult<MeResponse> => {
   return useQuery(authQueries.me());
-}
+};
 
 // ApiRequestError, not Error: the axios interceptor normalises every failure before this.
-export function useLogout(): UseMutationResult<void, ApiRequestError, void> {
+export const useLogout = (): UseMutationResult<void, ApiRequestError, void> => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
@@ -59,13 +59,13 @@ export function useLogout(): UseMutationResult<void, ApiRequestError, void> {
       await navigate(ROUTES.LOGIN, { replace: true });
     },
   });
-}
+};
 
-export function useMemberPreview(memberId: string): UseQueryResult<MemberPreview> {
+export const useMemberPreview = (memberId: string): UseQueryResult<MemberPreview> => {
   return useQuery(memberQueries.preview(memberId));
-}
+};
 
-export function useLinkMember(): UseMutationResult<void, ApiRequestError, string> {
+export const useLinkMember = (): UseMutationResult<void, ApiRequestError, string> => {
   const queryClient = useQueryClient();
 
   return useMutation<void, ApiRequestError, string>({
@@ -78,4 +78,4 @@ export function useLinkMember(): UseMutationResult<void, ApiRequestError, string
       await queryClient.invalidateQueries({ queryKey: authQueries.me().queryKey });
     },
   });
-}
+};

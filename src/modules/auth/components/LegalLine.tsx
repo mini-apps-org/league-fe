@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { ROUTES } from '@/shared/constants';
 
 // One key with the links as placeholders: three fragments would fix English word order.
-export function LegalLine() {
+export const LegalLine = () => {
   return (
     <p className="text-center text-xs text-muted-foreground">
       <Trans
@@ -16,4 +16,4 @@ export function LegalLine() {
       />
     </p>
   );
-}
+};

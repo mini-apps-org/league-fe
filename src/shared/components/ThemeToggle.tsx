@@ -20,7 +20,7 @@ function nextTheme(current: string | undefined): ThemeChoice {
   return ORDER[(index + 1) % ORDER.length] ?? 'system';
 }
 
-export function ThemeToggle() {
+export const ThemeToggle = () => {
   const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
 
@@ -40,4 +40,4 @@ export function ThemeToggle() {
       <Icon className="size-5" aria-hidden />
     </Button>
   );
-}
+};

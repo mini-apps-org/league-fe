@@ -6,7 +6,7 @@ import { ROUTES } from '@/shared/constants';
 import { useMe } from '../services/auth.hook';
 import { needsMemberLink } from '../services/auth.type';
 
-export function RequireAuth() {
+export const RequireAuth = () => {
   const location = useLocation();
 
   const me = useMe();
@@ -26,4 +26,4 @@ export function RequireAuth() {
   }
 
   return <Outlet />;
-}
+};

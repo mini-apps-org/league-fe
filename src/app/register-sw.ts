@@ -1,5 +1,5 @@
 // Production only: in dev the worker would cache Vite's module graph and serve stale code.
-export function registerServiceWorker(): void {
+export const registerServiceWorker = (): void => {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) {
     return;
   }
@@ -10,4 +10,4 @@ export function registerServiceWorker(): void {
       console.warn('service worker registration failed', error);
     });
   });
-}
+};

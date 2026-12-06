@@ -8,7 +8,7 @@ interface LoginError {
   message: string;
 }
 
-export function useLoginError(): LoginError | null {
+export const useLoginError = (): LoginError | null => {
   const [params] = useSearchParams();
   const reason = parseLoginErrorReason(params.get('error'));
 
@@ -17,4 +17,4 @@ export function useLoginError(): LoginError | null {
   }
 
   return { reason, message: loginErrorMessage(reason) };
-}
+};

@@ -12,7 +12,6 @@ interface ConfirmDrawerProps {
   description?: string;
   confirmLabel: string;
   isPending: boolean;
-  // Already translated; shown above the actions so the user can retry or cancel.
   errorMessage?: string;
   children?: ReactNode;
   onConfirm: () => void;

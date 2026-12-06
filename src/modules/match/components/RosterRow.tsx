@@ -43,7 +43,7 @@ interface RosterRowProps {
 }
 
 // Rendered inside a <ul>; the card around the list (border, radius) belongs to the caller.
-export function RosterRow({ player, selection = 'none' }: RosterRowProps) {
+export const RosterRow = ({ player, selection = 'none' }: RosterRowProps) => {
   const { t } = useTranslation();
 
   return (
@@ -70,4 +70,4 @@ export function RosterRow({ player, selection = 'none' }: RosterRowProps) {
       <Stat label={t('roster.points')} value={player.totalPoints} className="w-8.5" />
     </li>
   );
-}
+};

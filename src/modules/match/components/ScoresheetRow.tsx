@@ -33,7 +33,7 @@ interface ScoresheetRowProps {
 }
 
 // Rendered inside a <ul> card; one row per match order, played or not.
-export function ScoresheetRow({ order, match }: ScoresheetRowProps) {
+export const ScoresheetRow = ({ order, match }: ScoresheetRowProps) => {
   const { t } = useTranslation();
   const isPlayed = match?.status === 'complete';
 
@@ -75,4 +75,4 @@ export function ScoresheetRow({ order, match }: ScoresheetRowProps) {
       />
     </li>
   );
-}
+};

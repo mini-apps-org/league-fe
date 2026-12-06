@@ -5,7 +5,7 @@ interface AppMarkProps {
   className?: string;
 }
 
-export function AppMark({ className }: AppMarkProps) {
+export const AppMark = ({ className }: AppMarkProps) => {
   const { t } = useTranslation();
 
   return (
@@ -20,4 +20,4 @@ export function AppMark({ className }: AppMarkProps) {
       8
     </span>
   );
-}
+};

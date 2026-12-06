@@ -11,7 +11,7 @@ interface LegalPageLayoutProps {
 }
 
 // Outside the auth gate: both pages are linked from the signed-out login screen.
-export function LegalPageLayout({ title, body }: LegalPageLayoutProps) {
+export const LegalPageLayout = ({ title, body }: LegalPageLayoutProps) => {
   const { t } = useTranslation();
 
   return (
@@ -27,4 +27,4 @@ export function LegalPageLayout({ title, body }: LegalPageLayoutProps) {
       <p className="text-text-2">{body}</p>
     </main>
   );
-}
+};

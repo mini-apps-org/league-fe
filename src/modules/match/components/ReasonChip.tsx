@@ -7,7 +7,7 @@ import type { PutUpBlockReason } from '../services/match.type';
 
 type ReasonChipProps = { reason: PutUpBlockReason } | { reason: 'unpaid' };
 
-export function ReasonChip({ reason }: ReasonChipProps) {
+export const ReasonChip = ({ reason }: ReasonChipProps) => {
   const { t } = useTranslation();
 
   if (reason === 'unpaid') {
@@ -19,4 +19,4 @@ export function ReasonChip({ reason }: ReasonChipProps) {
   }
 
   return <Badge variant="secondary">{t(`putUp.reason.${reason}`)}</Badge>;
-}
+};
