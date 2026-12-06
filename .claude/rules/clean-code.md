@@ -1,7 +1,8 @@
 ---
 paths:
   - '**/*.{ts,tsx}'
-  - 'src/i18n/**'
+  - 'src/app/locales/**'
+  - 'src/shared/configs/i18n/**'
 ---
 
 # Clean Code Rules
@@ -20,11 +21,11 @@ review.
 - No `Ref` suffix (or bare `ref`) on types, interfaces or variables unless the value is a React
   ref (`useRef`, `createRef`, a `ref` prop). Name what the value holds instead: `PlayerTeam`, not
   `PlayerTeamRef`; `rosterEntry`, not `ref`.
-- One verb per concept: `fetch*` is an HTTP call in `src/api/`, `get*` is a synchronous read or
-  derivation, `use*` is a hook, `handle*` is an event handler inside a component, `on*` is a
-  handler prop. Do not mix `load`/`retrieve`/`fetch` for the same thing.
-- Use the league's domain words (put-up, night, race, skill level) as `src/types/league.ts` and
-  the i18n keys do, not generic ones (`item`, `entry`, `record`).
+- One verb per concept: `fetch*` is an HTTP call in a `services/*.api.ts`, `get*` is a
+  synchronous read or derivation, `use*` is a hook, `handle*` is an event handler inside a
+  component, `on*` is a handler prop. Do not mix `load`/`retrieve`/`fetch` for the same thing.
+- Use the league's domain words (put-up, night, race, skill level) as
+  `src/modules/*/services/*.type.ts` and the i18n keys do, not generic ones (`item`, `entry`, `record`).
 
 ## Size
 
@@ -40,14 +41,15 @@ review.
 - No boolean flag parameters: `submitNight(id, true)` says nothing at the call site. Use a
   string-literal union (`'draft' | 'final'`) or a named field in an options object. Use `as const`
   objects or unions, not TS `enum`.
-- Business logic lives in pure functions in `src/lib/`: same input, same output, no I/O, no
-  mutation, no reading globals. Side effects stay at the edges:
-  `src/api/`, hooks and event handlers.
+- Business logic lives in pure functions in the module's `utils/` (or `src/shared/utils/` when
+  no domain owns it): same input, same output, no I/O, no mutation, no reading globals. Side
+  effects stay at the edges: `services/*.api.ts`, hooks and event handlers.
 
 ## Simplicity
 
 - Do not build for a hypothetical: no abstraction with one caller, no option nobody passes.
-- Reuse what exists before adding a helper. Check `src/lib/` and `src/hooks/` first.
+- Reuse what exists before adding a helper. Check the module's `utils/` and `hooks/`, then
+  `src/shared/`, first.
 - Duplication is cheaper than the wrong abstraction. Extract on the third use, or when two copies
   must stay in sync.
 
@@ -59,21 +61,25 @@ review.
   by hand.
 - `[lint]` Type-only imports use `import type`.
 - Routing imports come from `react-router`, never `react-router-dom`.
-- Import through the `@/` alias across folders. A relative path is for a sibling in the same folder.
+- Import through the `@/` alias across folders. A relative path is for a sibling in the same
+  folder, or for any file of the same module.
 
 ## Boundaries
 
-- All requests go through `src/api/`. `[lint]` No `fetch` or direct `axios` elsewhere.
+- All requests go through a module's `services/*.api.ts`, on top of `BaseAPI`. `[lint]` No
+  `fetch` or direct `axios` elsewhere.
+- `[lint]` Outside a module, import it only through `@/modules/<domain>` (its `index.ts`).
+  Inside a module, import its own files by relative path.
 - Format numbers and dates with `Intl`, in one shared helper once a second screen needs the same
   format.
-- Test fixtures and MSW handlers live in `src/test/`.
 
 ## i18n
 
 - `[lint]` No hard-coded copy, in JSX text or in `aria-label`, `placeholder`, `title` and `alt`.
 - `[type]` Every key goes in both `en.json` and `vi.json`. A key missing from vi fails typecheck.
-- `[type]` Keys passed to `t()` are checked against `en.json` through `src/i18n/i18next.d.ts`.
-  A dynamic key must be built from a literal union (`` `common.theme.${choice}` ``), never cast.
+- `[type]` Keys passed to `t()` are checked against `en.json` through
+  `src/shared/configs/i18n/i18next.d.ts`. A dynamic key must be built from a literal union
+  (`` `common.theme.${choice}` ``), never cast.
 - Group keys by screen or domain (`auth.*`, `link.*`), not by component.
 - An extra key in vi is not caught by typecheck. Delete keys from both files together.
 
@@ -91,3 +97,11 @@ The shared `~/.claude/rules/code-comments.md` applies. In this project additiona
 
 - Delete unused code rather than commenting it out. Git keeps it.
 - `[lint]` No unused variables or imports.
+
+## Async event handlers
+
+- `[lint]` Do not use the `void` operator before a function call to discard a promise. Instead, make
+  the containing callback `async` and `await` the call.
+- Module-level fire-and-forget promises (e.g. init calls) chain `.catch(console.error)` instead.
+- `navigate()` from react-router returns `void | Promise<void>`; always `await` it so the ESLint
+  `no-floating-promises` rule is satisfied.

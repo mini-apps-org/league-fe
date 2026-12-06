@@ -66,26 +66,23 @@ league-fe/
 ├── plans/                 Dated feature plans: YYYYMMDD-name/plan-N-*.md
 ├── public/                Manifest, icons and service worker, served as they are
 ├── src/
-│   ├── api/               The only place that does HTTP: axios instance, BaseAPI, ENDPOINTS
+│   ├── app/               App component, providers, locales (en, vi), styles/index.css tokens
 │   ├── components/
-│   │   ├── auth/          Sign-in and legal page components
-│   │   ├── league/        League components used by the sign-in flow
+│   │   ├── icons/         Every icon, from lucide plus custom marks
 │   │   └── ui/            Owned by the shadcn CLI; do not edit by hand
-│   ├── hooks/             React hooks wrapping queries and mutations
-│   ├── i18n/              en.json is the source of truth; vi.json must match its shape
-│   ├── lib/               Pure helpers: errors, CSRF, navigation, icons
-│   ├── pages/             Route screens
-│   ├── queries/           TanStack Query queryOptions factories, one file per domain
-│   ├── router/            Route table
-│   ├── test/              Test setup, MSW handlers, render helpers
-│   ├── types/             API contract types; errors.ts mirrors league-be's error codes
-│   ├── index.css          Colour tokens (:root and .dark)
+│   ├── modules/           One folder per domain: auth, division, match, player, session, team
+│   │   └── <domain>/      services/ (api, endpoint, type, hook), components/, hooks/, utils/,
+│   │                      index.ts (the only import path for other modules and pages)
+│   ├── pages/             Route screens (<name>.page.tsx), layout/ and router.tsx
+│   ├── shared/            Domain-free code: components, hooks, utils, constants, configs,
+│   │                      services (BaseAPI), types (errors.ts mirrors league-be's codes)
 │   └── main.tsx           App entry point
 ├── vercel.json            Vercel build, SPA rewrite, security and cache headers
 └── vite.config.ts         Vite config; rejects a production build without VITE_API_URL
 ```
 
-Requests flow in one direction: page → hook → query → `src/api` → `league-be`.
+Requests flow in one direction: page → module hook → `queryOptions` factory → the module's
+`services/*.api.ts` → `league-be`.
 
 ## How it works
 
@@ -109,7 +106,7 @@ Requests flow in one direction: page → hook → query → `src/api` → `leagu
 
 ### Errors
 
-Every failed request becomes an `ApiRequestError` (`src/lib/errors.ts`). Show it with
+Every failed request becomes an `ApiRequestError` (`src/shared/utils/errors.ts`). Show it with
 `messageFor(err)`, never `err.message`. A new `league-be` error code needs an `ERROR_CODE` entry
 plus English and Vietnamese copy in the same change.
 
@@ -132,7 +129,7 @@ also check your work, and they should not be bypassed with `--no-verify`:
 
 Other conventions:
 
-- Use only the colour tokens in `src/index.css`.
+- Use only the colour tokens in `src/app/styles/index.css`.
 - Add every new string to both `en.json` and `vi.json`. A key missing from `vi.json` fails the
   type-check.
 - Check UI changes in the browser at 360–430px, in both languages.
