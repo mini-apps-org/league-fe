@@ -8,3 +8,5 @@ coverage
 !.env.example
 
 MR_DESCRIPTIONS.md
+
+/plans/
