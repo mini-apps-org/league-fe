@@ -11,8 +11,8 @@ import type { PlayerActions } from '@/modules/team';
 import type { RosterPlayer } from '@/modules/team';
 import { AddPlayerDrawer } from '@/modules/team';
 import { ConfirmRosterDrawer } from '@/modules/team';
-import { DeleteTeamDrawer } from '@/modules/team';
-import { EditTeamDrawer } from '@/modules/team';
+import { TeamDeleteDrawer } from '@/modules/team';
+import { TeamEditDrawer } from '@/modules/team';
 import { RemovePlayerDrawer } from '@/modules/team';
 import { RosterSection } from '@/modules/team';
 import { TeamOverview } from '@/modules/team';
@@ -184,10 +184,10 @@ export const TeamPage = () => {
       />
 
       {drawer?.kind === 'edit' && (
-        <EditTeamDrawer team={team} captainCandidates={players} onClose={closeDrawer} />
+        <TeamEditDrawer team={team} captainCandidates={players} onClose={closeDrawer} />
       )}
       {drawer?.kind === 'delete' && (
-        <DeleteTeamDrawer
+        <TeamDeleteDrawer
           team={team}
           onClose={closeDrawer}
           onDeleted={async () => {

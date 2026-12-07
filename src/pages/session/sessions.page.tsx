@@ -14,7 +14,7 @@ import {
   getSessionYears,
   hasSessionFilters,
 } from '@/modules/session';
-import { DeleteSessionDrawer } from '@/modules/session';
+import { SessionDeleteDrawer } from '@/modules/session';
 import { SessionFilterChips } from '@/modules/session';
 import { SessionFormDrawer } from '@/modules/session';
 import { SessionPagination } from '@/modules/session';
@@ -187,7 +187,7 @@ export const SessionsPage = () => {
           });
         }}
       />
-      <DeleteSessionDrawer
+      <SessionDeleteDrawer
         open={deleteTarget.isOpen}
         session={deleteTarget.session}
         onOpenChange={(isOpen) => {

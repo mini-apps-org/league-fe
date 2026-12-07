@@ -17,7 +17,7 @@ import { PlayerFormFields } from './PlayerFormFields';
 
 const FORM_ID = 'edit-player-form';
 
-interface EditPlayerDrawerProps {
+interface PlayerEditDrawerProps {
   player: Player;
   onClose: () => void;
 }
@@ -43,7 +43,7 @@ const getChangedFields = (player: Player, values: PlayerFormValues): UpdatePlaye
   return changes;
 };
 
-export const EditPlayerDrawer = ({ player, onClose }: EditPlayerDrawerProps) => {
+export const PlayerEditDrawer = ({ player, onClose }: PlayerEditDrawerProps) => {
   const { t } = useTranslation();
   const canChangeSkillLevel = useHasPermission('player.change_skill_level');
   const updatePlayer = useUpdatePlayer();

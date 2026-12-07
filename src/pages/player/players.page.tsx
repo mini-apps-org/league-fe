@@ -5,7 +5,7 @@ import { Plus, Search, TriangleAlert, Users } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { useHasPermission } from '@/modules/auth';
 import type { PlayerSortOption } from '@/modules/player';
-import { CreatePlayerDrawer } from '@/modules/player';
+import { PlayerCreateDrawer } from '@/modules/player';
 import { PlayerCards } from '@/modules/player';
 import { PlayersTable } from '@/modules/player';
 import { PlayersToolbar } from '@/modules/player';
@@ -137,7 +137,7 @@ export const PlayersPage = () => {
       )}
 
       {isCreateOpen && (
-        <CreatePlayerDrawer
+        <PlayerCreateDrawer
           onClose={() => {
             setIsCreateOpen(false);
           }}

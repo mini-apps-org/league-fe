@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useHasPermission } from '@/modules/auth';
 import { AddToTeamDrawer } from '@/modules/player';
-import { EditPlayerDrawer } from '@/modules/player';
+import { PlayerEditDrawer } from '@/modules/player';
 import { PlayerTeamsSection } from '@/modules/player';
 import { usePlayer } from '@/modules/player';
 import { getSeasonTotals } from '@/modules/player';
@@ -171,7 +171,7 @@ export const PlayerPage = () => {
         pastStints={player.past_stints ?? []}
       />
 
-      {drawer === 'edit' && <EditPlayerDrawer player={player} onClose={closeDrawer} />}
+      {drawer === 'edit' && <PlayerEditDrawer player={player} onClose={closeDrawer} />}
       {drawer === 'addToTeam' && (
         <AddToTeamDrawer player={player} canMarkPaid={canUpdate} onClose={closeDrawer} />
       )}

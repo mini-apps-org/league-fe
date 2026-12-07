@@ -19,13 +19,13 @@ import { TeamTextField } from './TeamTextField';
 
 const FORM_ID = 'create-team-form';
 
-interface CreateTeamDrawerProps {
+interface TeamCreateDrawerProps {
   // The list's division filter, so a team created while filtering lands in that division.
   defaultDivisionId: string;
   onClose: () => void;
 }
 
-export const CreateTeamDrawer = ({ defaultDivisionId, onClose }: CreateTeamDrawerProps) => {
+export const TeamCreateDrawer = ({ defaultDivisionId, onClose }: TeamCreateDrawerProps) => {
   const { t } = useTranslation();
   const createTeam = useCreateTeam();
   const form = useForm<CreateTeamValues>({

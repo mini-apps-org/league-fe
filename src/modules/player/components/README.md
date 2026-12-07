@@ -33,7 +33,7 @@ backend-dev's sign-off. If the contract changes, update it, `services/player.typ
 | `PlayerFilterChips`            | One removable chip per active filter, plus "Clear all"                                                   |
 | `PlayersFilterSheet`           | Mobile sheet: edits every filter group and the sort, applied as one URL update (`setFilters`)            |
 | `PlayersTable` / `PlayerCards` | Desktop table with sortable headers / mobile cards. Both share `PlayerListProps` and link to the profile |
-| `CreatePlayerDrawer`           | New player form. On success it opens the new profile                                                     |
+| `PlayerCreateDrawer`           | New player form. On success it opens the new profile                                                     |
 
 ### Player profile (`PlayerPage`)
 
@@ -41,7 +41,7 @@ backend-dev's sign-off. If the contract changes, update it, `services/player.typ
 | ---------------------- | --------------------------------------------------------------------------------------------------- |
 | `PlayerTeamsSection`   | Active teams this session and past stints, each linking to the team                                 |
 | `PlayerTeamLinks`      | Compact list of team links                                                                          |
-| `EditPlayerDrawer`     | Edit name, skill level (with reason) and fee status                                                 |
+| `PlayerEditDrawer`     | Edit name, skill level (with reason) and fee status                                                 |
 | `AddToTeamDrawer`      | Pick a division, then a team, check eligibility and add the player to the roster                    |
 | `DivisionTeamSelect`   | Team picker for one division. Mounted only after a division is chosen, so it never loads every team |
 | `EligibilityChecklist` | Pass / fail / pending rows, naming the clashing team when the player is already in that division    |
