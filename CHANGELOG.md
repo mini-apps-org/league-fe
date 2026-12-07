@@ -1,3 +1,15 @@
+## [0.6.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.6.0) - 2026-12-07
+
+- [#PR18](https://github.com/mini-apps-org/league-fe/pull/168
+  - fix(ui): unique keys in the session table skeleton
+  - feat(division): add division list, form drawers and details page in the module layout
+  - refactor: entity-first names for the crud drawers
+  - chore: remove plans folder, keep it in local machine
+
+- [#PR17](https://github.com/mini-apps-org/league-fe/pull/17)
+  - refactor(src): convert export function declarations to const arrow functions
+  - refactor(src): feature-based module structure, async handlers, drop _parked
+
 ## [0.5.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.5.0) - 2026-12-05
 
 - [#PR16](https://github.com/mini-apps-org/league-fe/pull/16)
