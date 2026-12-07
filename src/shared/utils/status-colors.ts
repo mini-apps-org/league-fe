@@ -1,4 +1,5 @@
-export type StatusTone = 'neutral' | 'progress' | 'done' | 'danger';
+// A division in play is blue, so it reads apart from one still open for teams.
+export type StatusTone = 'neutral' | 'progress' | 'primary' | 'done' | 'danger';
 
 export interface StatusToneStyle {
   variant: 'outline' | 'secondary';
@@ -16,6 +17,11 @@ export const STATUS_TONE_STYLE: Record<StatusTone, StatusToneStyle> = {
     variant: 'secondary',
     className: 'bg-highlight-soft text-highlight-foreground',
     dotClassName: 'bg-highlight ring-3 ring-highlight/25',
+  },
+  primary: {
+    variant: 'secondary',
+    className: 'bg-primary-soft text-primary',
+    dotClassName: 'bg-current',
   },
   done: {
     variant: 'secondary',

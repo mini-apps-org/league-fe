@@ -93,6 +93,24 @@
       "by": "Sort by {{column}}",
       "ascending": "Sorted by {{column}}, ascending. Change order",
       "descending": "Sorted by {{column}}, descending. Change order"
+    },
+    "weekday": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "weekdayShort": {
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat",
+      "7": "Sun"
     }
   },
   "matchStatus": {
@@ -801,6 +819,221 @@
       "SUPER_ADMIN": "Super admin",
       "CAPTAIN": "Captain",
       "PLAYER": "Player"
+    }
+  },
+  "divisions": {
+    "intro": "Each session's divisions: the night they play, how many teams they take and their roster rules.",
+    "session": "Session",
+    "noSessionsTitle": "No sessions yet",
+    "noSessionsBody": "Create a session first, then add its divisions.",
+    "sessionsErrorTitle": "Sessions couldn't load",
+    "status": {
+      "DRAFT": "Draft",
+      "OPEN": "Open for teams",
+      "IN_PLAY": "In play",
+      "COMPLETED": "Completed"
+    },
+    "format": {
+      "8-ball": "8-Ball",
+      "9-ball": "9-Ball",
+      "10-ball": "10-Ball"
+    },
+    "noNight": "No night set",
+    "strip": {
+      "title": "Match nights",
+      "divisions_one": "{{count}} division",
+      "divisions_other": "{{count}} divisions",
+      "slots": "{{filled}} of {{total}} team slots filled",
+      "open_one": "{{count}} open for teams",
+      "open_other": "{{count}} open for teams",
+      "noDivision": "No division",
+      "noTime": "No time",
+      "teams": "{{count}}/{{max}} teams",
+      "teamsNoLimit_one": "{{count}} team",
+      "teamsNoLimit_other": "{{count}} teams",
+      "compactLabel": "Divisions by night: {{nights}}",
+      "compactNight": "{{day}} {{count}}"
+    },
+    "filters": {
+      "search": "Search divisions",
+      "format": "Format",
+      "play_day": "Night",
+      "status": "Status",
+      "any": "Any",
+      "sort": "Sort",
+      "clear": "Clear all",
+      "open": "Filters",
+      "openWithCount": "Filters, {{count}} on",
+      "sheetTitle": "Filter and sort",
+      "sortBy": "Sort by",
+      "reset": "Reset",
+      "apply": "Show divisions"
+    },
+    "sort": {
+      "play_day": "Night, Monday first",
+      "-play_day": "Night, Sunday first",
+      "name": "Name A–Z",
+      "-name": "Name Z–A",
+      "-team_count": "Teams, most first",
+      "team_count": "Teams, fewest first",
+      "status": "Status, Draft first",
+      "-status": "Status, Completed first"
+    },
+    "list": {
+      "columns": {
+        "division": "Division",
+        "format": "Format",
+        "night": "Night",
+        "teams": "Teams",
+        "rosterRules": "Roster rules",
+        "status": "Status"
+      },
+      "full": "Full",
+      "slotsOpen_one": "{{count}} team slot open",
+      "slotsOpen_other": "{{count}} team slots open",
+      "startsAt": "starts {{time}}",
+      "teams": "{{count}} / {{max}}",
+      "teamsNoLimit": "{{count}} · no limit",
+      "rosterRules": "{{min}}–{{max}} players · SL cap {{cap}}",
+      "nightAndTime": "{{night}} {{time}}",
+      "formatAndNight": "{{format}} · {{night}}",
+      "allInSession_one": "All {{count}} division in {{session}}",
+      "allInSession_other": "All {{count}} divisions in {{session}}",
+      "showingInSession": "Showing {{shown}} of {{total}} divisions in {{session}}",
+      "emptyTitle": "No divisions in {{session}} yet",
+      "emptyBody": "A division sets the night, the number of teams and the roster rules. Teams join once it exists.",
+      "noMatchesTitle": "No divisions match these filters",
+      "noMatchesBody": "Try another search, or clear the filters.",
+      "errorTitle": "Divisions couldn't load",
+      "errorBody": "Check your connection and try again.",
+      "actions": "Actions",
+      "editLabel": "Edit {{name}}",
+      "deleteLabel": "Delete {{name}}"
+    },
+    "form": {
+      "session": "Session",
+      "sessionHint": "A division belongs to one session for good.",
+      "sessionWithDates": "{{session}} · {{dates}}",
+      "name": "Division name",
+      "namePlaceholder": "e.g. 415 · Tuesday 8-Ball",
+      "nameHint": "Must be unique in this session.",
+      "format": "Game format",
+      "formatLocked": "Locked once matches are played.",
+      "night": "Match night",
+      "nightHint": "Players can't join two teams on the same night.",
+      "nightCount_one": "{{count}} div",
+      "nightCount_other": "{{count}} div",
+      "nightFree": "free",
+      "nightTaken_one": "{{day}} already has {{count}} division.",
+      "nightTaken_other": "{{day}} already has {{count}} divisions.",
+      "nightOpen": "{{day}} has no division yet.",
+      "startTime": "Start time",
+      "maxTeams": "Number of teams",
+      "maxTeamsHint": "Leave empty for no limit.",
+      "rosterRules": "Roster rules",
+      "rosterMin": "Min players",
+      "rosterMax": "Max players",
+      "skillLevelCap": "SL cap",
+      "skillLevelCapHint": "The skill levels a team puts up on a night can't add up past the cap.",
+      "status": "Status",
+      "summary_one": "Fix {{count}} field to continue",
+      "summary_other": "Fix {{count}} fields to continue",
+      "errors": {
+        "nameRequired": "Enter a name for the division.",
+        "duplicateName": "Another division in this session already has this name.",
+        "format": "Choose a game format.",
+        "playDay": "Choose the match night.",
+        "clash": "Some players already play on this night.",
+        "startTime": "Enter a time such as 19:30.",
+        "maxTeams": "Enter a whole number of at least 1, or leave it empty.",
+        "maxTeamsBelowTeamCount": "Can't be below the {{count}} teams already in it.",
+        "rosterMin": "Min players must be a whole number of at least 1.",
+        "rosterMax": "Max players must be a whole number of at least 1.",
+        "rosterMinAboveMax": "Min players can't be more than max players.",
+        "skillLevelCap": "The SL cap must be a whole number of at least 1."
+      }
+    },
+    "create": {
+      "open": "New division",
+      "title": "New division",
+      "description": "Add a division to {{session}}. You can add teams once it's saved.",
+      "submit": "Create division",
+      "notSaved": "The division wasn't created.",
+      "failed": "Couldn't create the division",
+      "success": "{{name}} created."
+    },
+    "edit": {
+      "title": "Edit settings",
+      "description": "{{name}} · changes apply from the next match night.",
+      "submit": "Save changes",
+      "notSaved": "The changes weren't saved.",
+      "failed": "Couldn't save the changes",
+      "success": "{{name}} saved."
+    },
+    "clash": {
+      "title_one": "{{day}} clashes for {{count}} player",
+      "title_other": "{{day}} clashes for {{count}} players",
+      "names": "{{names}} already play on {{day}}.",
+      "namesAndMore": "{{names}} and {{count}} more already play on {{day}}.",
+      "hint": "Pick another night to save, or move these players first.",
+      "seeAll_one": "See the {{count}} player",
+      "seeAll_other": "See all {{count}} players",
+      "player": "{{name}} · {{division}}"
+    },
+    "delete": {
+      "title": "Delete {{name}}?",
+      "description": "This can't be undone.",
+      "submit": "Delete division",
+      "success": "{{name}} deleted.",
+      "hasTeamsTitle": "{{name}} can't be deleted",
+      "hasTeams_one": "It has {{count}} team. Set its status to Completed instead: it stays in the session with its results.",
+      "hasTeams_other": "It has {{count}} teams. Set its status to Completed instead: it stays in the session with its results.",
+      "close": "Close"
+    },
+    "detail": {
+      "title": "Division",
+      "subtitle": "{{session}} · {{format}} · {{night}}",
+      "weekly": {
+        "1": "Mondays",
+        "2": "Tuesdays",
+        "3": "Wednesdays",
+        "4": "Thursdays",
+        "5": "Fridays",
+        "6": "Saturdays",
+        "7": "Sundays"
+      },
+      "weeklyAt": "{{night}} at {{time}}",
+      "mobileSubtitle": "Divisions · {{session}}",
+      "back": "Divisions",
+      "backLabel": "Back to divisions",
+      "editSettings": "Edit settings",
+      "editLabel": "Edit settings for {{name}}",
+      "settings": {
+        "title": "Settings",
+        "format": "Game format",
+        "night": "Match night and start",
+        "nightAndTime": "{{night}} · {{time}}",
+        "teams": "Teams",
+        "rosterRules": "Roster rules"
+      },
+      "sameNight": {
+        "lead": "Also on {{day}} in {{session}}:",
+        "atTime": "{{name}} at {{time}}",
+        "rule": "A player can't be on a team in both."
+      },
+      "teams": {
+        "title": "Teams",
+        "slotsFilled": "{{count}} of {{max}} team slots filled",
+        "count_one": "{{count}} team in this division",
+        "count_other": "{{count}} teams in this division",
+        "emptyTitle": "No teams yet",
+        "emptyBody": "Teams entered into {{name}} show here. Create the first one to start building rosters.",
+        "errorTitle": "This division's teams couldn't load"
+      },
+      "notFoundTitle": "Division not found",
+      "notFoundBody": "It may have been deleted, or the link is wrong.",
+      "backToDivisions": "Back to divisions",
+      "errorTitle": "This division couldn't load"
     }
   }
 }

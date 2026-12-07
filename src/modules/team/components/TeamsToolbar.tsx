@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -23,12 +24,19 @@ const SEARCH_DEBOUNCE_MS = 300;
 interface TeamsToolbarProps {
   params: Required<TeamListParams>;
   disabled: boolean;
+  // On a division's page the division is the page's, so there is no division filter.
+  isDivisionFixed?: boolean;
   onFilterChange: (name: TeamFilterName, value: string) => void;
 }
 
 // Mount with a new `key` to clear it: the inputs hold what the user is typing, the URL holds
 // what was applied.
-export const TeamsToolbar = ({ params, disabled, onFilterChange }: TeamsToolbarProps) => {
+export const TeamsToolbar = ({
+  params,
+  disabled,
+  isDivisionFixed = false,
+  onFilterChange,
+}: TeamsToolbarProps) => {
   const { t } = useTranslation();
   const [query, setQuery] = useState(params.q);
   const searchTimer = useRef<number | undefined>(undefined);
@@ -48,7 +56,14 @@ export const TeamsToolbar = ({ params, disabled, onFilterChange }: TeamsToolbarP
   };
 
   return (
-    <div className="grid gap-3 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
+    <div
+      className={cn(
+        'grid gap-3',
+        isDivisionFixed
+          ? 'md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))]'
+          : 'md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]',
+      )}
+    >
       <div className="relative">
         <Search
           className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -66,25 +81,27 @@ export const TeamsToolbar = ({ params, disabled, onFilterChange }: TeamsToolbarP
           }}
         />
       </div>
-      <DivisionSelect
-        value={params.division_id}
-        noneLabel={t('teams.lookup.allDivisions')}
-        ariaLabel={t('teams.lookup.division')}
-        isDisabled={disabled}
-        fallback={
-          <IdFilterInput
-            label={t('teams.filters.divisionId')}
-            initialValue={params.division_id}
-            disabled={disabled}
-            onApply={(value) => {
-              onFilterChange('division_id', value);
-            }}
-          />
-        }
-        onValueChange={(value) => {
-          onFilterChange('division_id', value);
-        }}
-      />
+      {!isDivisionFixed && (
+        <DivisionSelect
+          value={params.division_id}
+          noneLabel={t('teams.lookup.allDivisions')}
+          ariaLabel={t('teams.lookup.division')}
+          isDisabled={disabled}
+          fallback={
+            <IdFilterInput
+              label={t('teams.filters.divisionId')}
+              initialValue={params.division_id}
+              disabled={disabled}
+              onApply={(value) => {
+                onFilterChange('division_id', value);
+              }}
+            />
+          }
+          onValueChange={(value) => {
+            onFilterChange('division_id', value);
+          }}
+        />
+      )}
       <VenueSelect
         value={params.venue_id}
         noneLabel={t('teams.lookup.allVenues')}

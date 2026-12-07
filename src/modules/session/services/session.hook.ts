@@ -8,7 +8,6 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import type { Division } from '@/modules/division';
 import { LeagueAPI } from '@/modules/match';
 import type { TeamOption } from '@/modules/team';
 import type { ApiPage } from '@/shared/types/api';
@@ -32,7 +31,7 @@ import type {
 } from './session.type';
 
 // Keys nest so one prefix invalidates a whole family: every filtered list, or a session's
-// detail together with its weeks and divisions.
+// detail together with its weeks.
 export const leagueQueries = {
   allSessions: () => {
     return ['sessions'] as const;
@@ -81,15 +80,6 @@ export const leagueQueries = {
       queryKey: [...leagueQueries.sessionDetail(sessionId), 'weeks'],
       queryFn: () => {
         return LeagueAdminAPI.fetchSessionWeeks(sessionId);
-      },
-    });
-  },
-
-  divisions: (sessionId: string) => {
-    return queryOptions({
-      queryKey: [...leagueQueries.sessionDetail(sessionId), 'divisions'],
-      queryFn: () => {
-        return LeagueAdminAPI.fetchSessionDivisions(sessionId);
       },
     });
   },
@@ -172,10 +162,6 @@ export const useSession = (sessionId: string): UseQueryResult<Session> => {
 
 export const useSessionWeeks = (sessionId: string): UseQueryResult<SessionWeek[]> => {
   return useQuery(leagueQueries.sessionWeeks(sessionId));
-};
-
-export const useSessionDivisions = (sessionId: string): UseQueryResult<Division[]> => {
-  return useQuery(leagueQueries.divisions(sessionId));
 };
 
 export const useDivisionTeams = (divisionId: string | undefined): UseQueryResult<TeamOption[]> => {

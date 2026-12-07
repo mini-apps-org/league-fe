@@ -22,6 +22,7 @@ export const ROUTES = {
   ADMIN_TEAMS: '/admin/teams',
   ADMIN_TEAM: '/admin/teams/:id',
   ADMIN_DIVISIONS: '/admin/divisions',
+  ADMIN_DIVISION: '/admin/divisions/:id',
   ADMIN_FEES: '/admin/fees',
   ADMIN_AUDIT: '/admin/audit',
 };

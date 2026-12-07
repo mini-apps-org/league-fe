@@ -1,5 +1,3 @@
-import type { Division } from '@/modules/division';
-import { DIVISION_ENDPOINTS } from '@/modules/division';
 import type { IndividualMatch } from '@/modules/match';
 import { MATCH_ENDPOINTS } from '@/modules/match';
 import { TEAM_ENDPOINTS } from '@/modules/team';
@@ -100,14 +98,6 @@ class BaseLeagueAdminAPI extends BaseAPI {
     const { data } = await this.get<ApiEnvelope<SessionWeek[]>>(
       `${SESSION_ENDPOINTS.SESSIONS}/${sessionId}/weeks`,
     );
-
-    return data;
-  }
-
-  async fetchSessionDivisions(sessionId: string): Promise<Division[]> {
-    const { data } = await this.get<ApiEnvelope<Division[]>>(DIVISION_ENDPOINTS.DIVISIONS, {
-      session_id: sessionId,
-    });
 
     return data;
   }
