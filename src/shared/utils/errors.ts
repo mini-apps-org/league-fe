@@ -3,6 +3,10 @@ import type { ErrorCode, LoginErrorReason } from '@/shared/types/errors';
 import { ERROR_CODE, LOGIN_ERROR } from '@/shared/types/errors';
 
 export class ApiRequestError extends Error {
+  // The error body's `details`, untrusted and unparsed, when league-be sends one: a division's
+  // same-night clash can name its players there.
+  details: unknown = undefined;
+
   constructor(
     readonly status: number,
     readonly code: ErrorCode,
@@ -21,13 +25,24 @@ export const isApiError = (err: unknown): err is ApiRequestError => {
 // adding a code to league-be without copy here is silent. Add both together.
 const KNOWN_CODES: ReadonlySet<number> = new Set(Object.values(ERROR_CODE));
 
-function readErrorBody(body: unknown): { code: ErrorCode | null; message: string | null } {
+interface ErrorBody {
+  code: ErrorCode | null;
+  message: string | null;
+  details: unknown;
+}
+
+function readErrorBody(body: unknown): ErrorBody {
   const { error } = (body ?? {}) as { error?: unknown };
-  const { code, message } = (error ?? {}) as { code?: unknown; message?: unknown };
+  const { code, message, details } = (error ?? {}) as {
+    code?: unknown;
+    message?: unknown;
+    details?: unknown;
+  };
 
   return {
     code: typeof code === 'number' && KNOWN_CODES.has(code) ? (code as ErrorCode) : null,
     message: typeof message === 'string' ? message : null,
+    details,
   };
 }
 
@@ -47,11 +62,14 @@ export function toApiError(err: unknown): ApiRequestError {
     const body = readErrorBody(maybeAxios.response.data);
     const code = body.code ?? ERROR_CODE.INTERNAL;
 
-    return new ApiRequestError(
+    const apiErr = new ApiRequestError(
       maybeAxios.response.status ?? 500,
       code,
       body.message ?? String(code),
     );
+    apiErr.details = body.details;
+
+    return apiErr;
   }
 
   // Left but got no response: offline, DNS, CORS, timeout.

@@ -3,11 +3,13 @@ import { createBrowserRouter } from 'react-router';
 import { RequireAuth } from '@/modules/auth';
 import { RequireRole } from '@/modules/auth';
 import { ROLE } from '@/modules/auth';
+import { DivisionPageName } from '@/modules/division';
 import { PlayerPageName } from '@/modules/player';
 import { TeamPageName } from '@/modules/team';
 import { AuditPage } from '@/pages/audit/audit.page';
 import { LoginPage } from '@/pages/auth/login.page';
 import { OnboardingPage } from '@/pages/auth/onboarding.page';
+import { DivisionPage } from '@/pages/division/division.page';
 import { DivisionsPage } from '@/pages/division/divisions.page';
 import { NotFoundPage } from '@/pages/errors/not-found.page';
 import { RouteErrorPage } from '@/pages/errors/route-error.page';
@@ -166,6 +168,11 @@ export const router = createBrowserRouter([
                     path: ROUTES.ADMIN_DIVISIONS,
                     element: <DivisionsPage />,
                     handle: titled('admin.divisionsTitle'),
+                  },
+                  {
+                    path: ROUTES.ADMIN_DIVISION,
+                    element: <DivisionPage />,
+                    handle: { ...titled('divisions.detail.title'), PageName: DivisionPageName },
                   },
                   {
                     path: ROUTES.ADMIN_FEES,

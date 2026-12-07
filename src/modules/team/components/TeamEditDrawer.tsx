@@ -28,7 +28,7 @@ import { TeamTextField } from './TeamTextField';
 const FORM_ID = 'edit-team-form';
 const CAPTAIN_FIELD_ID = 'edit-team-captain';
 
-interface EditTeamDrawerProps {
+interface TeamEditDrawerProps {
   team: Team;
   // The loaded roster of the division on screen: a captain must be on an active roster.
   captainCandidates: RosterPlayer[];
@@ -53,7 +53,7 @@ const getChangedFields = (team: Team, values: EditTeamValues): UpdateTeamInput =
   return changes;
 };
 
-export const EditTeamDrawer = ({ team, captainCandidates, onClose }: EditTeamDrawerProps) => {
+export const TeamEditDrawer = ({ team, captainCandidates, onClose }: TeamEditDrawerProps) => {
   const { t } = useTranslation();
   const updateTeam = useUpdateTeam();
   const form = useForm<EditTeamValues>({

@@ -79,19 +79,19 @@ const DeleteSessionBody = ({ session, onDeleted }: DeleteSessionBodyProps) => {
   );
 };
 
-interface DeleteSessionDrawerProps {
+interface SessionDeleteDrawerProps {
   open: boolean;
   session: Session | null;
   onOpenChange: (open: boolean) => void;
   onDeleted: () => void;
 }
 
-export const DeleteSessionDrawer = ({
+export const SessionDeleteDrawer = ({
   open,
   session,
   onOpenChange,
   onDeleted,
-}: DeleteSessionDrawerProps) => {
+}: SessionDeleteDrawerProps) => {
   const { t } = useTranslation();
 
   return (

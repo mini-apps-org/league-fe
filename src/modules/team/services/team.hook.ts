@@ -14,6 +14,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
+import { DIVISION_KEYS } from '@/modules/division';
 import type { VenueOption } from '@/modules/session';
 import { leagueQueries } from '@/modules/session';
 import { invalidateKeys } from '@/shared/configs/query-client';
@@ -122,6 +123,8 @@ export interface UpdateTeamVariables {
   input: UpdateTeamInput;
 }
 
+// Adding or deleting a team changes its division's team_count, so those writes refresh the
+// divisions too.
 export const useCreateTeam = (): UseMutationResult<Team, ApiRequestError, CreateTeamInput> => {
   const queryClient = useQueryClient();
 
@@ -130,7 +133,7 @@ export const useCreateTeam = (): UseMutationResult<Team, ApiRequestError, Create
       return TeamsAPI.createTeam(input);
     },
     onSuccess: async () => {
-      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS]);
+      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS, DIVISION_KEYS.ALL]);
     },
   });
 };
@@ -158,7 +161,7 @@ export const useDeleteTeam = (): UseMutationResult<void, ApiRequestError, string
       return TeamsAPI.deleteTeam(teamId);
     },
     onSuccess: async () => {
-      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS]);
+      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS, DIVISION_KEYS.ALL]);
     },
   });
 };
@@ -171,7 +174,7 @@ export const useDeleteTeamPermanently = (): UseMutationResult<void, ApiRequestEr
       return TeamsAPI.deleteTeamPermanently(teamId);
     },
     onSuccess: async () => {
-      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS]);
+      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS, DIVISION_KEYS.ALL]);
     },
   });
 };
@@ -188,7 +191,7 @@ export const useBulkDeleteTeams = (): UseMutationResult<
       return TeamsAPI.bulkDeleteTeams(teamIds);
     },
     onSuccess: async () => {
-      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS]);
+      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS, DIVISION_KEYS.ALL]);
     },
   });
 };
@@ -205,7 +208,7 @@ export const useBulkDeleteTeamsPermanently = (): UseMutationResult<
       return TeamsAPI.bulkDeleteTeamsPermanently(teamIds);
     },
     onSuccess: async () => {
-      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS]);
+      await invalidateKeys(queryClient, [TEAM_KEYS.LISTS, DIVISION_KEYS.ALL]);
     },
   });
 };

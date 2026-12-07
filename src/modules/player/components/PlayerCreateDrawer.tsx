@@ -20,12 +20,12 @@ const FORM_ID = 'create-player-form';
 // players.skill_level's column default.
 const DEFAULT_SKILL_LEVEL = '3';
 
-interface CreatePlayerDrawerProps {
+interface PlayerCreateDrawerProps {
   onClose: () => void;
 }
 
 // A new player opens on their profile, where Add to team puts them on a roster.
-export const CreatePlayerDrawer = ({ onClose }: CreatePlayerDrawerProps) => {
+export const PlayerCreateDrawer = ({ onClose }: PlayerCreateDrawerProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const createPlayer = useCreatePlayer();

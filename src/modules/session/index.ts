@@ -1,4 +1,4 @@
-export * from './components/DeleteSessionDrawer';
+export * from './components/SessionDeleteDrawer';
 export * from './components/SessionFilterChips';
 export * from './components/SessionFormDrawer';
 export * from './components/SessionPagination';

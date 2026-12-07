@@ -15,7 +15,7 @@ error copy, sort parsing) in `utils/team-*.ts` and `utils/roster-sort.ts`.
 - **Roster confirmation is per division.** league-be clears `roster_confirmed_at` on any add,
   remove or transfer. The roster mutations invalidate the roster key, which also refreshes the
   confirmation banner and the history.
-- **Delete takes two calls.** `DeleteTeamDrawer` soft-deletes first. If "delete permanently"
+- **Delete takes two calls.** `TeamDeleteDrawer` soft-deletes first. If "delete permanently"
   is ticked it then hard-deletes, which league-be refuses when the team has fixtures. A
   soft-deleted team returns 404, so `TeamPage` shows it as not found.
 - **The Teams list is a drawer-per-action page.** Each page keeps one `drawer` state
@@ -32,8 +32,8 @@ error copy, sort parsing) in `utils/team-*.ts` and `utils/roster-sort.ts`.
 | `TeamsTableSkeleton`                    | Loading rows (the Players list uses it too)                                             |
 | `BulkDeleteBar`                         | Sticky bar shown while rows are selected                                                |
 | `BulkDeleteDrawer` / `BulkDeleteResult` | Confirm a bulk delete, then list the teams that failed and why                          |
-| `CreateTeamDrawer` / `EditTeamDrawer`   | Team forms (react-hook-form + Zod from `utils/team-schema.ts`)                          |
-| `DeleteTeamDrawer`                      | Soft delete, with optional permanent delete (see above)                                 |
+| `TeamCreateDrawer` / `TeamEditDrawer`   | Team forms (react-hook-form + Zod from `utils/team-schema.ts`)                          |
+| `TeamDeleteDrawer`                      | Soft delete, with optional permanent delete (see above)                                 |
 
 ### Team details (`TeamPage`)
 

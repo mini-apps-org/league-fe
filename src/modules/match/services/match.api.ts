@@ -1,6 +1,4 @@
 import type { MemberPreview } from '@/modules/auth';
-import type { Division } from '@/modules/division';
-import { DIVISION_ENDPOINTS } from '@/modules/division';
 import { PLAYER_ENDPOINTS } from '@/modules/player';
 import type { TeamOption } from '@/modules/team';
 import { TEAM_ENDPOINTS } from '@/modules/team';
@@ -25,14 +23,6 @@ import type {
 class BaseLeagueAPI extends BaseAPI {
   async fetchSeasons(): Promise<Season[]> {
     const { data } = await this.get<ApiEnvelope<Season[]>>(MATCH_ENDPOINTS.SEASONS);
-
-    return data;
-  }
-
-  async fetchDivisions(sessionID: string): Promise<Division[]> {
-    const { data } = await this.get<ApiEnvelope<Division[]>>(DIVISION_ENDPOINTS.DIVISIONS, {
-      session_id: sessionID,
-    });
 
     return data;
   }

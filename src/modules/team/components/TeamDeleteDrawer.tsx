@@ -11,13 +11,13 @@ import { useDeleteTeam, useDeleteTeamPermanently } from '../services/team.hook';
 import type { Team } from '../services/team.type';
 import { getTeamErrorMessage } from '../utils/team-errors';
 
-interface DeleteTeamDrawerProps {
+interface TeamDeleteDrawerProps {
   team: Team;
   onClose: () => void;
   onDeleted: () => void;
 }
 
-export const DeleteTeamDrawer = ({ team, onClose, onDeleted }: DeleteTeamDrawerProps) => {
+export const TeamDeleteDrawer = ({ team, onClose, onDeleted }: TeamDeleteDrawerProps) => {
   const { t } = useTranslation();
   const permanentId = useId();
   const [isPermanent, setIsPermanent] = useState(false);

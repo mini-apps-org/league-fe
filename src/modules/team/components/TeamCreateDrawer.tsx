@@ -19,13 +19,19 @@ import { TeamTextField } from './TeamTextField';
 
 const FORM_ID = 'create-team-form';
 
-interface CreateTeamDrawerProps {
+interface TeamCreateDrawerProps {
   // The list's division filter, so a team created while filtering lands in that division.
   defaultDivisionId: string;
+  // Opened from a division's page, the team can only go into that division.
+  isDivisionLocked?: boolean;
   onClose: () => void;
 }
 
-export const CreateTeamDrawer = ({ defaultDivisionId, onClose }: CreateTeamDrawerProps) => {
+export const TeamCreateDrawer = ({
+  defaultDivisionId,
+  isDivisionLocked = false,
+  onClose,
+}: TeamCreateDrawerProps) => {
   const { t } = useTranslation();
   const createTeam = useCreateTeam();
   const form = useForm<CreateTeamValues>({
@@ -92,6 +98,7 @@ export const CreateTeamDrawer = ({ defaultDivisionId, onClose }: CreateTeamDrawe
             label={t('teams.form.division')}
             description={t('teams.form.divisionIdHint')}
             isRequired
+            isDisabled={isDivisionLocked}
           />
           <TeamLookupField
             control={form.control}

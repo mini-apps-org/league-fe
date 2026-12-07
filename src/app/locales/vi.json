@@ -93,6 +93,24 @@
       "by": "Sắp xếp theo {{column}}",
       "ascending": "Đang xếp theo {{column}}, tăng dần. Đổi thứ tự",
       "descending": "Đang xếp theo {{column}}, giảm dần. Đổi thứ tự"
+    },
+    "weekday": {
+      "1": "Thứ Hai",
+      "2": "Thứ Ba",
+      "3": "Thứ Tư",
+      "4": "Thứ Năm",
+      "5": "Thứ Sáu",
+      "6": "Thứ Bảy",
+      "7": "Chủ Nhật"
+    },
+    "weekdayShort": {
+      "1": "T2",
+      "2": "T3",
+      "3": "T4",
+      "4": "T5",
+      "5": "T6",
+      "6": "T7",
+      "7": "CN"
     }
   },
   "matchStatus": {
@@ -801,6 +819,221 @@
       "markedPaid": "Đã đánh dấu {{name}} đã đóng phí.",
       "submit": "Thêm vào danh sách",
       "success": "Đã thêm {{name}} vào {{team}}."
+    }
+  },
+  "divisions": {
+    "intro": "Các bảng đấu của từng mùa: đánh vào tối nào, nhận bao nhiêu đội và quy định danh sách đội.",
+    "session": "Mùa giải",
+    "noSessionsTitle": "Chưa có mùa giải",
+    "noSessionsBody": "Hãy tạo một mùa giải trước, rồi thêm các bảng đấu của mùa đó.",
+    "sessionsErrorTitle": "Không tải được danh sách mùa giải",
+    "status": {
+      "DRAFT": "Bản nháp",
+      "OPEN": "Đang nhận đội",
+      "IN_PLAY": "Đang thi đấu",
+      "COMPLETED": "Đã kết thúc"
+    },
+    "format": {
+      "8-ball": "Bi 8",
+      "9-ball": "Bi 9",
+      "10-ball": "Bi 10"
+    },
+    "noNight": "Chưa chọn tối thi đấu",
+    "strip": {
+      "title": "Các tối thi đấu",
+      "divisions_one": "{{count}} bảng đấu",
+      "divisions_other": "{{count}} bảng đấu",
+      "slots": "Đã lấp {{filled}} / {{total}} suất đội",
+      "open_one": "{{count}} bảng đang nhận đội",
+      "open_other": "{{count}} bảng đang nhận đội",
+      "noDivision": "Không có bảng",
+      "noTime": "Chưa có giờ",
+      "teams": "{{count}}/{{max}} đội",
+      "teamsNoLimit_one": "{{count}} đội",
+      "teamsNoLimit_other": "{{count}} đội",
+      "compactLabel": "Số bảng đấu theo tối: {{nights}}",
+      "compactNight": "{{day}} {{count}}"
+    },
+    "filters": {
+      "search": "Tìm bảng đấu",
+      "format": "Thể thức",
+      "play_day": "Tối thi đấu",
+      "status": "Trạng thái",
+      "any": "Tất cả",
+      "sort": "Sắp xếp",
+      "clear": "Xoá tất cả",
+      "open": "Bộ lọc",
+      "openWithCount": "Bộ lọc, đang bật {{count}}",
+      "sheetTitle": "Lọc và sắp xếp",
+      "sortBy": "Sắp xếp theo",
+      "reset": "Đặt lại",
+      "apply": "Xem bảng đấu"
+    },
+    "sort": {
+      "play_day": "Tối thi đấu, Thứ Hai trước",
+      "-play_day": "Tối thi đấu, Chủ Nhật trước",
+      "name": "Tên A–Z",
+      "-name": "Tên Z–A",
+      "-team_count": "Số đội, nhiều trước",
+      "team_count": "Số đội, ít trước",
+      "status": "Trạng thái, Bản nháp trước",
+      "-status": "Trạng thái, Đã kết thúc trước"
+    },
+    "list": {
+      "columns": {
+        "division": "Bảng đấu",
+        "format": "Thể thức",
+        "night": "Tối thi đấu",
+        "teams": "Số đội",
+        "rosterRules": "Quy định danh sách",
+        "status": "Trạng thái"
+      },
+      "full": "Đã đủ đội",
+      "slotsOpen_one": "Còn {{count}} suất đội",
+      "slotsOpen_other": "Còn {{count}} suất đội",
+      "startsAt": "bắt đầu {{time}}",
+      "teams": "{{count}} / {{max}}",
+      "teamsNoLimit": "{{count}} · không giới hạn",
+      "rosterRules": "{{min}}–{{max}} cơ thủ · trần SL {{cap}}",
+      "nightAndTime": "{{night}} {{time}}",
+      "formatAndNight": "{{format}} · {{night}}",
+      "allInSession_one": "Tất cả {{count}} bảng đấu trong {{session}}",
+      "allInSession_other": "Tất cả {{count}} bảng đấu trong {{session}}",
+      "showingInSession": "Đang hiển thị {{shown}} / {{total}} bảng đấu trong {{session}}",
+      "emptyTitle": "{{session}} chưa có bảng đấu",
+      "emptyBody": "Bảng đấu quy định tối thi đấu, số đội và quy định danh sách. Các đội tham gia sau khi bảng được tạo.",
+      "noMatchesTitle": "Không có bảng đấu khớp bộ lọc",
+      "noMatchesBody": "Thử tìm kiếm khác, hoặc xoá bộ lọc.",
+      "errorTitle": "Không tải được danh sách bảng đấu",
+      "errorBody": "Kiểm tra kết nối rồi thử lại.",
+      "actions": "Thao tác",
+      "editLabel": "Sửa {{name}}",
+      "deleteLabel": "Xoá {{name}}"
+    },
+    "form": {
+      "session": "Mùa giải",
+      "sessionHint": "Bảng đấu thuộc về một mùa giải và không đổi được.",
+      "sessionWithDates": "{{session}} · {{dates}}",
+      "name": "Tên bảng đấu",
+      "namePlaceholder": "VD: 415 · 8-Ball tối thứ Ba",
+      "nameHint": "Không được trùng trong mùa giải này.",
+      "format": "Thể thức",
+      "formatLocked": "Bị khoá khi đã có trận đấu.",
+      "night": "Tối thi đấu",
+      "nightHint": "Một cơ thủ không thể ở hai đội thi đấu cùng một tối.",
+      "nightCount_one": "{{count}} bảng",
+      "nightCount_other": "{{count}} bảng",
+      "nightFree": "trống",
+      "nightTaken_one": "{{day}} đã có {{count}} bảng đấu.",
+      "nightTaken_other": "{{day}} đã có {{count}} bảng đấu.",
+      "nightOpen": "{{day}} chưa có bảng đấu nào.",
+      "startTime": "Giờ bắt đầu",
+      "maxTeams": "Số đội",
+      "maxTeamsHint": "Để trống nếu không giới hạn.",
+      "rosterRules": "Quy định danh sách",
+      "rosterMin": "Tối thiểu",
+      "rosterMax": "Tối đa",
+      "skillLevelCap": "Trần SL",
+      "skillLevelCapHint": "Tổng skill level một đội xếp ra trong một tối không được vượt quá mức trần.",
+      "status": "Trạng thái",
+      "summary_one": "Sửa {{count}} trường để tiếp tục",
+      "summary_other": "Sửa {{count}} trường để tiếp tục",
+      "errors": {
+        "nameRequired": "Nhập tên bảng đấu.",
+        "duplicateName": "Đã có bảng đấu khác trong mùa giải này dùng tên này.",
+        "format": "Chọn thể thức.",
+        "playDay": "Chọn tối thi đấu.",
+        "clash": "Một số cơ thủ đã thi đấu vào tối này.",
+        "startTime": "Nhập giờ dạng 19:30.",
+        "maxTeams": "Nhập số nguyên từ 1 trở lên, hoặc để trống.",
+        "maxTeamsBelowTeamCount": "Không được ít hơn {{count}} đội đang có trong bảng.",
+        "rosterMin": "Số cơ thủ tối thiểu phải là số nguyên từ 1 trở lên.",
+        "rosterMax": "Số cơ thủ tối đa phải là số nguyên từ 1 trở lên.",
+        "rosterMinAboveMax": "Số cơ thủ tối thiểu không được lớn hơn tối đa.",
+        "skillLevelCap": "Trần SL phải là số nguyên từ 1 trở lên."
+      }
+    },
+    "create": {
+      "open": "Bảng đấu mới",
+      "title": "Bảng đấu mới",
+      "description": "Thêm bảng đấu vào {{session}}. Bạn có thể thêm đội sau khi lưu.",
+      "submit": "Tạo bảng đấu",
+      "notSaved": "Bảng đấu chưa được tạo.",
+      "failed": "Không tạo được bảng đấu",
+      "success": "Đã tạo {{name}}."
+    },
+    "edit": {
+      "title": "Sửa cài đặt",
+      "description": "{{name}} · thay đổi áp dụng từ tối thi đấu kế tiếp.",
+      "submit": "Lưu thay đổi",
+      "notSaved": "Thay đổi chưa được lưu.",
+      "failed": "Không lưu được thay đổi",
+      "success": "Đã lưu {{name}}."
+    },
+    "clash": {
+      "title_one": "{{day}} bị trùng lịch với {{count}} cơ thủ",
+      "title_other": "{{day}} bị trùng lịch với {{count}} cơ thủ",
+      "names": "{{names}} đã thi đấu vào {{day}}.",
+      "namesAndMore": "{{names}} và {{count}} người khác đã thi đấu vào {{day}}.",
+      "hint": "Chọn tối khác để lưu, hoặc chuyển các cơ thủ này trước.",
+      "seeAll_one": "Xem {{count}} cơ thủ",
+      "seeAll_other": "Xem cả {{count}} cơ thủ",
+      "player": "{{name}} · {{division}}"
+    },
+    "delete": {
+      "title": "Xoá {{name}}?",
+      "description": "Không thể hoàn tác.",
+      "submit": "Xoá bảng đấu",
+      "success": "Đã xoá {{name}}.",
+      "hasTeamsTitle": "Không thể xoá {{name}}",
+      "hasTeams_one": "Bảng đang có {{count}} đội. Hãy chuyển trạng thái sang Đã kết thúc: bảng vẫn ở lại mùa giải cùng kết quả.",
+      "hasTeams_other": "Bảng đang có {{count}} đội. Hãy chuyển trạng thái sang Đã kết thúc: bảng vẫn ở lại mùa giải cùng kết quả.",
+      "close": "Đóng"
+    },
+    "detail": {
+      "title": "Bảng đấu",
+      "subtitle": "{{session}} · {{format}} · {{night}}",
+      "weekly": {
+        "1": "Thứ Hai hằng tuần",
+        "2": "Thứ Ba hằng tuần",
+        "3": "Thứ Tư hằng tuần",
+        "4": "Thứ Năm hằng tuần",
+        "5": "Thứ Sáu hằng tuần",
+        "6": "Thứ Bảy hằng tuần",
+        "7": "Chủ Nhật hằng tuần"
+      },
+      "weeklyAt": "{{night}} lúc {{time}}",
+      "mobileSubtitle": "Bảng đấu · {{session}}",
+      "back": "Bảng đấu",
+      "backLabel": "Quay lại danh sách bảng đấu",
+      "editSettings": "Sửa cài đặt",
+      "editLabel": "Sửa cài đặt của {{name}}",
+      "settings": {
+        "title": "Cài đặt",
+        "format": "Thể thức",
+        "night": "Tối thi đấu và giờ bắt đầu",
+        "nightAndTime": "{{night}} · {{time}}",
+        "teams": "Số đội",
+        "rosterRules": "Quy định danh sách"
+      },
+      "sameNight": {
+        "lead": "Cũng thi đấu vào {{day}} trong {{session}}:",
+        "atTime": "{{name}} lúc {{time}}",
+        "rule": "Một cơ thủ không thể ở đội của cả hai bảng."
+      },
+      "teams": {
+        "title": "Các đội",
+        "slotsFilled": "Đã lấp {{count}} / {{max}} suất đội",
+        "count_one": "{{count}} đội trong bảng đấu này",
+        "count_other": "{{count}} đội trong bảng đấu này",
+        "emptyTitle": "Chưa có đội nào",
+        "emptyBody": "Các đội của {{name}} sẽ hiện ở đây. Tạo đội đầu tiên để bắt đầu lập danh sách.",
+        "errorTitle": "Không tải được các đội của bảng đấu này"
+      },
+      "notFoundTitle": "Không tìm thấy bảng đấu",
+      "notFoundBody": "Có thể bảng đấu đã bị xoá, hoặc đường dẫn bị sai.",
+      "backToDivisions": "Quay lại danh sách bảng đấu",
+      "errorTitle": "Không tải được bảng đấu này"
     }
   }
 }

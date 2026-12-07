@@ -8,9 +8,9 @@ import type { Team } from '@/modules/team';
 import { BulkDeleteBar } from '@/modules/team';
 import { BulkDeleteDrawer } from '@/modules/team';
 import { type BulkDeleteOutcome, BulkDeleteResult } from '@/modules/team';
-import { CreateTeamDrawer } from '@/modules/team';
-import { DeleteTeamDrawer } from '@/modules/team';
-import { EditTeamDrawer } from '@/modules/team';
+import { TeamCreateDrawer } from '@/modules/team';
+import { TeamDeleteDrawer } from '@/modules/team';
+import { TeamEditDrawer } from '@/modules/team';
 import { TeamCards } from '@/modules/team';
 import { TeamsTable } from '@/modules/team';
 import { TeamsTableSkeleton } from '@/modules/team';
@@ -249,17 +249,17 @@ export const TeamsPage = () => {
       )}
 
       {drawer?.kind === 'create' && (
-        <CreateTeamDrawer defaultDivisionId={params.division_id} onClose={closeDrawer} />
+        <TeamCreateDrawer defaultDivisionId={params.division_id} onClose={closeDrawer} />
       )}
       {drawer?.kind === 'edit' && (
-        <EditTeamDrawer
+        <TeamEditDrawer
           team={drawer.team}
           captainCandidates={captainCandidates}
           onClose={closeDrawer}
         />
       )}
       {drawer?.kind === 'delete' && (
-        <DeleteTeamDrawer team={drawer.team} onClose={closeDrawer} onDeleted={closeDrawer} />
+        <TeamDeleteDrawer team={drawer.team} onClose={closeDrawer} onDeleted={closeDrawer} />
       )}
       {drawer?.kind === 'bulkDelete' && (
         <BulkDeleteDrawer
