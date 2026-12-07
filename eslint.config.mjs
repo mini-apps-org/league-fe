@@ -44,6 +44,18 @@ const COPY_SELECTORS = [
   },
 ];
 
+const AXIOS_IMPORT = {
+  name: 'axios',
+  message: "All requests go through a module's services/*.api.ts.",
+};
+
+// Files inside a module import each other by relative path; everything else goes through the
+// module's index.ts.
+const MODULE_BOUNDARY = {
+  group: ['@/modules/*/**'],
+  message: "Import another module through its index.ts: '@/modules/<name>'.",
+};
+
 export default defineConfig([
   globalIgnores(['dist/', 'node_modules/', 'src/components/ui/']),
   {
@@ -64,6 +76,10 @@ export default defineConfig([
       },
     },
     rules: {
+      '@typescript-eslint/no-misused-promises': [
+        'error',
+        { checksVoidReturn: { attributes: false } },
+      ],
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/naming-convention': [
@@ -81,13 +97,17 @@ export default defineConfig([
       'no-restricted-syntax': ['error', ...CODE_SELECTORS, ...COPY_SELECTORS],
       'no-restricted-globals': [
         'error',
-        { name: 'fetch', message: 'All requests go through src/api/.' },
+        { name: 'fetch', message: "All requests go through a module's services/*.api.ts." },
         { name: 'confirm', message: 'Confirmations use a dialog.' },
       ],
       'no-restricted-properties': [
         'error',
         { object: 'window', property: 'confirm', message: 'Confirmations use a dialog.' },
-        { object: 'window', property: 'fetch', message: 'All requests go through src/api/.' },
+        {
+          object: 'window',
+          property: 'fetch',
+          message: "All requests go through a module's services/*.api.ts.",
+        },
       ],
     },
   },
@@ -102,19 +122,23 @@ export default defineConfig([
     files: ['src/**/*.ts'],
     // A hand-written return type on a queryOptions factory drops the inferred DataTag that
     // types getQueryData/setQueryData by key, so these stay inferred.
-    ignores: ['src/queries/**'],
+    ignores: ['src/modules/*/services/*.hook.ts'],
     rules: {
       '@typescript-eslint/explicit-module-boundary-types': 'error',
     },
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/api/**'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        { name: 'axios', message: 'All requests go through src/api/.' },
-      ],
+      'no-restricted-imports': ['error', { patterns: [MODULE_BOUNDARY] }],
+    },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    // Flat config replaces a rule's options per block, so this repeats the module boundary.
+    ignores: ['src/shared/configs/axios.ts', 'src/shared/services/**'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: [AXIOS_IMPORT], patterns: [MODULE_BOUNDARY] }],
     },
   },
 ]);

@@ -1,8 +1,8 @@
 ---
 paths:
   - '**/*.tsx'
-  - 'src/hooks/**'
-  - 'src/queries/**'
+  - 'src/**/hooks/**'
+  - 'src/modules/*/services/*.hook.ts'
 ---
 
 # React 19 Rules
@@ -23,7 +23,8 @@ Do not bring in Next.js patterns from docs or examples.
 - Ref callbacks use a block body. A returned function is treated as the ref's cleanup.
 - When a mutation or form arrives, reach for `useOptimistic`, `useActionState` and `useFormStatus`
   before hand-rolling pending and rollback state. A `useActionState` action receives
-  `(previousState, formData)` and calls `src/api` through a TanStack mutation (`mutateAsync`).
+  `(previousState, formData)` and calls the module's `services/*.api.ts` through a TanStack
+  mutation (`mutateAsync`).
 - `use` needs a promise from a Suspense-compatible source. Never create the promise in render.
   Data fetching stays in TanStack Query.
 - Read context with `use(Context)` when the read is conditional. Unlike `useContext`, it may sit
@@ -43,8 +44,9 @@ Effects only synchronise with something outside React: listeners, timers, the DO
 
 - Server state stays in TanStack Query. Do not copy query data into `useState`.
 - Local UI edits on top of server data are an override: `override ?? data.someField`.
-- Query keys and fetchers live in `src/queries/*` as `queryOptions` factories. Hooks and
-  `invalidateQueries` reuse the factory's `queryKey`; never retype a key array.
+- Query keys and fetchers live in the module's `services/<domain>.hook.ts` as `queryOptions`
+  factories. Hooks and `invalidateQueries` reuse the factory's `queryKey`; never retype a key
+  array.
 
 ## Memoisation
 

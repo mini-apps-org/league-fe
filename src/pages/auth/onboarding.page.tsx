@@ -1,0 +1,130 @@
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
+
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
+import { MemberPreviewCard } from '@/modules/auth';
+import { useLogout, useMe } from '@/modules/auth';
+import { useLinkMember, useMemberPreview } from '@/modules/auth';
+import { isCompleteMemberId, MEMBER_ID_LENGTH, normalizeMemberId } from '@/modules/auth';
+import { PageTitle } from '@/shared/components/PageTitle';
+import { ROUTES } from '@/shared/constants';
+import { messageFor } from '@/shared/utils/errors';
+
+export const OnboardingPage = () => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const me = useMe();
+  const { mutate: signOut, isPending: isSigningOut } = useLogout();
+
+  const [memberId, setMemberId] = useState('');
+  const [lookupId, setLookupId] = useState('');
+
+  const preview = useMemberPreview(lookupId);
+  const linkMember = useLinkMember();
+
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  const error = preview.error ?? linkMember.error;
+  const errorMessage = error === null || error === undefined ? null : messageFor(error);
+
+  // Focus follows the error, so a keyboard user is taken to what went wrong.
+  useEffect(() => {
+    if (errorMessage !== null) {
+      errorRef.current?.focus();
+    }
+  }, [errorMessage]);
+
+  const isTaken =
+    preview.data !== undefined && preview.data.alreadyLinked && !preview.data.linkedToMe;
+  const canConfirm = preview.data !== undefined && !isTaken && !linkMember.isPending;
+
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 p-6">
+      <header className="space-y-1">
+        <PageTitle>{t('link.title')}</PageTitle>
+        <p className="text-sm text-muted-foreground">
+          {t('link.signedInAs', { email: me.data?.user.email ?? '' })}
+        </p>
+      </header>
+
+      <div className="space-y-2">
+        <label htmlFor="member-id" className="block text-sm font-medium">
+          {t('link.memberId')}
+        </label>
+        <Input
+          id="member-id"
+          value={memberId}
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={MEMBER_ID_LENGTH}
+          aria-describedby={errorMessage === null ? 'member-id-help' : 'member-id-error'}
+          aria-invalid={errorMessage !== null}
+          onChange={(event) => {
+            const next = normalizeMemberId(event.target.value);
+            setMemberId(next);
+
+            if (isCompleteMemberId(next)) {
+              setLookupId(next);
+            }
+          }}
+          onBlur={() => {
+            setLookupId(memberId);
+          }}
+        />
+
+        {errorMessage === null ? (
+          <p id="member-id-help" className="text-xs text-muted-foreground">
+            {t('link.memberIdHelp')}
+          </p>
+        ) : (
+          <p
+            id="member-id-error"
+            ref={errorRef}
+            tabIndex={-1}
+            role="alert"
+            className="text-sm text-warn"
+          >
+            {errorMessage}
+          </p>
+        )}
+      </div>
+
+      {preview.isFetching && <Skeleton className="h-20 w-full rounded-card" />}
+
+      {!preview.isFetching && preview.data !== undefined && (
+        <MemberPreviewCard preview={preview.data} />
+      )}
+
+      <div className="mt-auto space-y-3">
+        <Button
+          className="w-full"
+          disabled={!canConfirm}
+          onClick={async () => {
+            if (preview.data === undefined) {
+              return;
+            }
+
+            await linkMember.mutateAsync(lookupId);
+            await navigate(ROUTES.HOME, { replace: true });
+          }}
+        >
+          {t('link.confirm')}
+        </Button>
+
+        {/* The way out of a wrong Google account. */}
+        <Button
+          variant="ghost"
+          className="w-full"
+          disabled={isSigningOut}
+          onClick={() => {
+            signOut();
+          }}
+        >
+          {t('link.wrongAccount')}
+        </Button>
+      </div>
+    </main>
+  );
+};
