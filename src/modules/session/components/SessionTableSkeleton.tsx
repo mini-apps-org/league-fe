@@ -36,8 +36,8 @@ export const SessionTableSkeleton = () => {
         {Array.from({ length: SKELETON_ROWS }, (_, row) => {
           return (
             <TableRow key={row} className="hover:bg-transparent">
-              {CELL_WIDTHS.map((width) => (
-                <TableCell key={width}>
+              {CELL_WIDTHS.map((width, index) => (
+                <TableCell key={`${width}-${index}`}>
                   <Skeleton className={cn('h-3', width)} />
                 </TableCell>
               ))}
