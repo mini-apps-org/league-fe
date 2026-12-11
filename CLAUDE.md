@@ -17,33 +17,10 @@ them with `--no-verify`.
 
 ## Layout
 
-Feature-based. A domain's code lives in one `src/modules/<domain>/` folder; code that is not
-about one domain lives in `src/shared/`.
+Folders, module anatomy and import rules live in `src/docs/README_STRUCTURE.md`. Conventions and
+techniques go in `src/docs/` as `README_<TOPIC>.md`.
 
-| Path                     | Holds                                                                                   |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| `src/main.tsx`           | Vite entry: renders `<App/>`, registers the service worker                              |
-| `src/app/`               | `App.tsx`, `providers/app.provider.tsx`, `locales/` (en, vi), `styles/index.css`        |
-| `src/components/ui/`     | Stock shadcn from the CLI. Only the colours are customised, through `index.css` tokens  |
-| `src/components/icons/`  | Every icon, re-exported from lucide, plus custom marks                                  |
-| `src/modules/<domain>/`  | auth, division, match, player, session, team. See below                                 |
-| `src/shared/components/` | Domain-free UI used by several modules or pages                                         |
-| `src/shared/hooks/`      | Domain-free hooks (`useMobile`, `useDebouncedCallback`, `usePageTitle`, …)              |
-| `src/shared/utils/`      | Pure helpers: errors, csrf, format, paging, sort, navigate, status-colors               |
-| `src/shared/constants/`  | `ROLE`, `ROUTES`, `NAV_SECTIONS`. Import from `@/shared/constants`                      |
-| `src/shared/configs/`    | Library setup: axios instance, query client, i18n (`index.ts`, `i18next.d.ts`)          |
-| `src/shared/services/`   | `BaseAPI` and the shared `/api/v1` prefix and `API_BASE`                                |
-| `src/shared/types/`      | Cross-module API types; `errors.ts` mirrors league-be's error-code registry             |
-| `src/pages/`             | Route components (`<name>.page.tsx`), `layout/` (app shell, legal layout), `router.tsx` |
-| `plans/`                 | Dated feature plans: `YYYYMMDD-name/plan-N-*.md`                                        |
-
-A module holds `services/` (`<domain>.api.ts` class over `BaseAPI`, `<domain>.endpoint.ts`,
-`<domain>.type.ts`, `<domain>.hook.ts` with its `queryOptions` factories and query/mutation
-hooks), plus `components/`, `hooks/`, `utils/` and, in auth, `guards/`. A hook file that would
-pass 300 lines splits by sub-resource (`team.hook.ts` + `roster.hook.ts`).
-
-`index.ts` is the module's public surface. Outside the module, import only `@/modules/<domain>`
-(`[lint]` `no-restricted-imports`); inside it, use relative paths.
+@src/docs/README_STRUCTURE.md
 
 ## Auth model
 
@@ -67,6 +44,9 @@ react-hook-form with Zod (`zodResolver`), rendered with the shadcn `field` primi
 messages are i18n keys, translated where the error is shown.
 
 ## Palette
+
+The full token reference (tiers, typography scale, semantic tokens) is
+`src/docs/README_DESIGN_SYSTEM.md`.
 
 Tokens live in `src/app/styles/index.css` (`:root` and `.dark`), taken from the
 [Sessions Redesign](https://claude.ai/artifact/H5CEqSxUJhtAB8d9Q3Msio): blue `primary`, yellow
