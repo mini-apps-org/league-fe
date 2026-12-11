@@ -2,7 +2,7 @@ import type { MemberPreview } from '@/modules/auth';
 import { PLAYER_ENDPOINTS } from '@/modules/player';
 import type { TeamOption } from '@/modules/team';
 import { TEAM_ENDPOINTS } from '@/modules/team';
-import { BaseAPI } from '@/shared/services/base.api';
+import { BaseAPI } from '@/shared/services/api.base';
 import type { ApiEnvelope } from '@/shared/types/api';
 
 import { MATCH_ENDPOINTS } from './match.endpoint';

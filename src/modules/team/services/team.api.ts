@@ -1,4 +1,4 @@
-import { BaseAPI, withQuery } from '@/shared/services/base.api';
+import { BaseAPI, withQuery } from '@/shared/services/api.base';
 import type { ApiEnvelope, ApiPage } from '@/shared/types/api';
 
 import { TEAM_ENDPOINTS } from './team.endpoint';

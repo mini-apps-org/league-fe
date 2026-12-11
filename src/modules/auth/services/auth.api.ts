@@ -1,5 +1,5 @@
+import { BaseAPI } from '@/shared/services/api.base';
 import { API_BASE } from '@/shared/services/api.constant';
-import { BaseAPI } from '@/shared/services/base.api';
 import type { ApiEnvelope } from '@/shared/types/api';
 
 import { AUTH_ENDPOINTS } from './auth.endpoint';

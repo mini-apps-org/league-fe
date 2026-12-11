@@ -1,4 +1,4 @@
-import { BaseAPI } from '@/shared/services/base.api';
+import { BaseAPI } from '@/shared/services/api.base';
 import type { ApiEnvelope, ApiPage } from '@/shared/types/api';
 
 import { PLAYER_ENDPOINTS } from './player.endpoint';

@@ -1,4 +1,4 @@
-import { BaseAPI } from '@/shared/services/base.api';
+import { BaseAPI } from '@/shared/services/api.base';
 import type { ApiEnvelope } from '@/shared/types/api';
 
 import { DIVISION_ENDPOINTS } from './division.endpoint';

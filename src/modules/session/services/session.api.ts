@@ -1,7 +1,7 @@
 import type { IndividualMatch } from '@/modules/match';
 import { MATCH_ENDPOINTS } from '@/modules/match';
 import { TEAM_ENDPOINTS } from '@/modules/team';
-import { BaseAPI } from '@/shared/services/base.api';
+import { BaseAPI } from '@/shared/services/api.base';
 import type { ApiEnvelope, ApiPage } from '@/shared/types/api';
 import { toBulkItemApiError } from '@/shared/utils/errors';
 
