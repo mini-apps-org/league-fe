@@ -8,8 +8,8 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import { LeagueAPI } from '@/modules/match';
 import type { TeamOption } from '@/modules/team';
+import { TeamsAPI } from '@/modules/team';
 import type { ApiPage } from '@/shared/types/api';
 import type { ApiRequestError } from '@/shared/utils/errors';
 
@@ -92,7 +92,7 @@ export const leagueQueries = {
         divisionId === undefined
           ? skipToken
           : () => {
-              return LeagueAPI.fetchTeams(divisionId);
+              return TeamsAPI.fetchTeamOptions(divisionId);
             },
     });
   },

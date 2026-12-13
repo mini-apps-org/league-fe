@@ -15,12 +15,6 @@ export type IndividualMatchStatus = 'pending' | 'complete';
 export type PutUpBlockReason =
   'would_break_23' | 'already_put_up' | 'not_on_roster' | 'side_complete';
 
-export interface Season {
-  id: string;
-  name: string;
-  isActive: boolean;
-}
-
 export interface TeamMatchSummary {
   id: string;
   weekNo: number;
@@ -66,67 +60,6 @@ export interface IndividualMatch {
   awayDefShots: number;
   homePoints: number;
   awayPoints: number;
-}
-
-export interface TeamMatchDetail extends TeamMatchSummary {
-  divisionId: string;
-  skillLevelCap: number;
-  submittedAt: string | null;
-  homeRoster: RosterPlayer[];
-  awayRoster: RosterPlayer[];
-  matches: IndividualMatch[];
-  // Decided server-side: admin, or the captain of one of these two teams. The UI must not
-  // re-derive "captain owns this night" — the backend already knows, and a hidden button is
-  // not a permission check.
-  viewerCanManage: boolean;
-  viewerSide: Side | null;
-}
-
-export interface AvailablePlayer {
-  playerId: string;
-  memberId: string;
-  fullName: string;
-  skillLevel: number;
-  canPutUp: boolean;
-  blockReason: PutUpBlockReason | null;
-}
-
-export interface PutUpInput {
-  matchOrder: number;
-  side: Side;
-  playerId: string;
-}
-
-export interface ResultInput {
-  homeGames: number;
-  awayGames: number;
-  innings: number;
-  homeDefShots: number;
-  awayDefShots: number;
-}
-
-export interface Player {
-  id: string;
-  memberId: string;
-  fullName: string;
-  skillLevel: number;
-  isPaid: boolean;
-  teamId: string | null;
-  teamNumber: string | null;
-}
-
-export interface SkillLevelChange {
-  id: number;
-  oldSkillLevel: number;
-  newSkillLevel: number;
-  reason: string | null;
-  changedByName: string | null;
-  changedAt: string;
-}
-
-export interface SkillLevelInput {
-  newSkillLevel: number;
-  reason: string;
 }
 
 // league-be's `matches` package, snake_case like its other packages. The camelCase types above

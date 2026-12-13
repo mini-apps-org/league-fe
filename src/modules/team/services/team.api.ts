@@ -12,6 +12,7 @@ import type {
   RosterPlayer,
   Team,
   TeamListParams,
+  TeamOption,
   TransferRosterPlayerInput,
   UpdateTeamInput,
 } from './team.type';
@@ -33,6 +34,15 @@ class BaseTeamsAPI extends BaseAPI {
   // and sort; '' asks for the first page.
   async fetchTeams(params: TeamListParams, cursor: string): Promise<ApiPage<Team>> {
     return this.get<ApiPage<Team>>(TEAM_ENDPOINTS.TEAMS, { ...params, cursor });
+  }
+
+  // Every team of one division, unpaged, for pickers.
+  async fetchTeamOptions(divisionId: string): Promise<TeamOption[]> {
+    const { data } = await this.get<ApiEnvelope<TeamOption[]>>(TEAM_ENDPOINTS.TEAMS, {
+      division_id: divisionId,
+    });
+
+    return data;
   }
 
   async fetchTeam(teamId: string): Promise<Team> {

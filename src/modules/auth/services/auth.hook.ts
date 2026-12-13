@@ -2,7 +2,6 @@ import type { UseMutationResult, UseQueryResult } from '@tanstack/react-query';
 import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 
-import { LeagueAPI } from '@/modules/match';
 import { ROUTES } from '@/shared/constants';
 import type { ApiRequestError } from '@/shared/utils/errors';
 
@@ -31,7 +30,7 @@ export const memberQueries = {
     return queryOptions({
       queryKey: ['members', 'preview', memberId],
       queryFn: () => {
-        return LeagueAPI.fetchMemberPreview(memberId);
+        return AuthAPI.fetchMemberPreview(memberId);
       },
       enabled: isLookupableMemberId(memberId),
       retry: false,
@@ -70,7 +69,7 @@ export const useLinkMember = (): UseMutationResult<void, ApiRequestError, string
 
   return useMutation<void, ApiRequestError, string>({
     mutationFn: (memberId) => {
-      return LeagueAPI.linkMember(memberId);
+      return AuthAPI.linkMember(memberId);
     },
     // Awaited, so it finishes before the caller's onSuccess. The gate reads playerId from
     // the cached `me`; navigating on a stale cache would bounce the user back here.
