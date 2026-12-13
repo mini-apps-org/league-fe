@@ -41,11 +41,15 @@ export const getInfiniteRows = <T>(
   };
 };
 
-export const getPagedRows = <T>(query: UseQueryResult<ApiPage<T>>): TableRows<T> => {
+// league-be sends the total with the first page only, so pass that page's query too.
+export const getPagedRows = <T>(
+  query: UseQueryResult<ApiPage<T>>,
+  firstPageQuery?: UseQueryResult<ApiPage<T>>,
+): TableRows<T> => {
   return {
     ...getRequestState(query),
     rows: query.data?.data ?? [],
-    total: query.data?.metadata.total,
+    total: query.data?.metadata.total ?? firstPageQuery?.data?.metadata.total,
     isLoadingMore: false,
     nextCursor: query.data?.metadata.next_cursor,
     refetch: async () => {

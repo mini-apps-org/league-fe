@@ -143,6 +143,12 @@
         "title": "Không có kết quả",
         "body": "Hãy thử tìm kiếm khác hoặc xoá bộ lọc.",
         "clear": "Xoá bộ lọc"
+      },
+      "chips": {
+        "label": "Bộ lọc đang dùng",
+        "search": "Tìm: “{{q}}”",
+        "remove": "Bỏ bộ lọc {{label}}",
+        "clearAll": "Xoá tất cả"
       }
     }
   },

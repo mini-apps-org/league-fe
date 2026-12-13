@@ -5,6 +5,7 @@ export * from './DataTableProvider';
 export * from './RowActions';
 export * from './table-params';
 export * from './table-rows';
+export * from './toolbar/FilterChips';
 export * from './toolbar/FilterSelect';
 export * from './toolbar/SortSelect';
 export * from './toolbar/TableSearch';

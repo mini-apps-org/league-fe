@@ -15,7 +15,6 @@ interface TeamLookupFieldProps<T extends FieldValues> {
   lookup: 'division' | 'venue';
   label: string;
   description?: string;
-  // Adds an option that clears the field, such as "No venue" on an optional venue.
   noneLabel?: string;
   isRequired?: boolean;
   isDisabled?: boolean;

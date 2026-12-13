@@ -14,7 +14,6 @@ interface TeamTextFieldProps<T extends FieldValues> {
   description?: string;
   placeholder?: string;
   isRequired?: boolean;
-  // Sits beside the label, such as the team code rules' ⓘ.
   labelAddon?: ReactNode;
 }
 
