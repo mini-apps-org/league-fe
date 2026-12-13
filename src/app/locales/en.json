@@ -111,6 +111,39 @@
       "5": "Fri",
       "6": "Sat",
       "7": "Sun"
+    },
+    "table": {
+      "search": "Search",
+      "sort": "Sort",
+      "view": {
+        "label": "View",
+        "table": "Table view",
+        "cards": "Card view"
+      },
+      "actions": "Actions",
+      "moreActions": "More actions for {{name}}",
+      "selectAll": "Select all on this page",
+      "select": "Select {{name}}",
+      "all": "All",
+      "bulk": {
+        "region": "Selected rows",
+        "selected_one": "{{count}} selected",
+        "selected_other": "{{count}} selected",
+        "clear": "Clear selection"
+      },
+      "footer": {
+        "perPage": "Per page",
+        "showing": "Showing {{shown}} of {{total}}",
+        "showingRange": "{{from}}–{{to}} of {{total}}",
+        "end": "You’ve reached the end",
+        "previousPage": "Previous page",
+        "nextPage": "Next page"
+      },
+      "noMatches": {
+        "title": "No matches",
+        "body": "Try another search or clear the filters.",
+        "clear": "Clear filters"
+      }
     }
   },
   "matchStatus": {

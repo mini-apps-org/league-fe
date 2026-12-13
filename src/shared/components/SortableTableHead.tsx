@@ -10,6 +10,7 @@ interface SortableTableHeadProps {
   // Null when the table is sorted by another column.
   direction: SortDirection | null;
   align?: 'start' | 'end';
+  className?: string;
   onSort: () => void;
 }
 
@@ -19,6 +20,7 @@ export const SortableTableHead = ({
   label,
   direction,
   align = 'start',
+  className,
   onSort,
 }: SortableTableHeadProps) => {
   const { t } = useTranslation();
@@ -48,7 +50,10 @@ export const SortableTableHead = ({
   };
 
   return (
-    <TableHead aria-sort={direction ?? 'none'} className={cn(align === 'end' && 'text-right')}>
+    <TableHead
+      aria-sort={direction ?? 'none'}
+      className={cn(align === 'end' && 'text-right', className)}
+    >
       <button
         type="button"
         className={cn(
