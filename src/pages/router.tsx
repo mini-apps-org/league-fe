@@ -68,11 +68,6 @@ export const router = createBrowserRouter([
                 handle: titled('schedule.title'),
               },
               {
-                path: ROUTES.TEAM_MATCH,
-                element: <TeamMatchPage />,
-                handle: titled('match.title'),
-              },
-              {
                 path: ROUTES.STANDINGS,
                 element: <StandingsPage />,
                 handle: titled('standings.title'),
@@ -86,6 +81,11 @@ export const router = createBrowserRouter([
               {
                 element: <RequirePermission required="match.read" />,
                 children: [
+                  {
+                    path: ROUTES.TEAM_MATCH,
+                    element: <TeamMatchPage />,
+                    handle: titled('match.title'),
+                  },
                   {
                     path: ROUTES.TEAM_MATCH_PUT_UP,
                     element: <TeamMatchPutUpPage />,
