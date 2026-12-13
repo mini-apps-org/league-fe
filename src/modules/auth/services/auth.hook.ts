@@ -5,9 +5,7 @@ import { useNavigate } from 'react-router';
 import { ROUTES } from '@/shared/constants';
 import type { ApiRequestError } from '@/shared/utils/errors';
 
-import { isLookupableMemberId } from '../utils/member-id';
 import { AuthAPI } from './auth.api';
-import type { MemberPreview } from './auth.type';
 import type { MeResponse } from './auth.type';
 
 export const authQueries = {
@@ -19,20 +17,6 @@ export const authQueries = {
       queryFn: () => {
         return AuthAPI.fetchMe();
       },
-      retry: false,
-    });
-  },
-};
-
-export const memberQueries = {
-  // retry:false because "no such member" is an answer, not a flake.
-  preview: (memberId: string) => {
-    return queryOptions({
-      queryKey: ['members', 'preview', memberId],
-      queryFn: () => {
-        return AuthAPI.fetchMemberPreview(memberId);
-      },
-      enabled: isLookupableMemberId(memberId),
       retry: false,
     });
   },
@@ -56,25 +40,6 @@ export const useLogout = (): UseMutationResult<void, ApiRequestError, void> => {
     onSettled: async () => {
       queryClient.clear();
       await navigate(ROUTES.LOGIN, { replace: true });
-    },
-  });
-};
-
-export const useMemberPreview = (memberId: string): UseQueryResult<MemberPreview> => {
-  return useQuery(memberQueries.preview(memberId));
-};
-
-export const useLinkMember = (): UseMutationResult<void, ApiRequestError, string> => {
-  const queryClient = useQueryClient();
-
-  return useMutation<void, ApiRequestError, string>({
-    mutationFn: (memberId) => {
-      return AuthAPI.linkMember(memberId);
-    },
-    // Awaited, so it finishes before the caller's onSuccess. The gate reads playerId from
-    // the cached `me`; navigating on a stale cache would bounce the user back here.
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: authQueries.me().queryKey });
     },
   });
 };

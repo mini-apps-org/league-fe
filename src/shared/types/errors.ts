@@ -2,14 +2,11 @@
 // league-be's handler/error.go, where codes are added but never reassigned. A code sent as a
 // string degrades to INTERNAL, keeping the wire format unambiguous.
 export const ERROR_CODE = {
-  // 400 — malformed request. 400003–400007 are league codes league-be has not allocated yet;
+  // 400 — malformed request. 400003–400004 are league codes league-be has not allocated yet;
   // keep them in step when it does.
   VALIDATION_FAILED: 400001,
   UNPAID_MEMBER: 400003,
   PUT_UP_REJECTED: 400004,
-  MEMBER_NOT_FOUND: 400005,
-  MEMBER_TAKEN: 400006,
-  ACCOUNT_ALREADY_LINKED: 400007,
 
   // 401 — unidentified. All terminal: there is no refresh endpoint.
   NO_SESSION: 401001,

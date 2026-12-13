@@ -8,7 +8,6 @@ import { PlayerPageName } from '@/modules/player';
 import { TeamPageName } from '@/modules/team';
 import { AuditPage } from '@/pages/audit/audit.page';
 import { LoginPage } from '@/pages/auth/login.page';
-import { OnboardingPage } from '@/pages/auth/onboarding.page';
 import { DivisionPage } from '@/pages/division/division.page';
 import { DivisionsPage } from '@/pages/division/divisions.page';
 import { NotFoundPage } from '@/pages/errors/not-found.page';
@@ -187,10 +186,6 @@ export const router = createBrowserRouter([
                 ],
               },
             ],
-          },
-          {
-            path: ROUTES.ONBOARDING,
-            element: <OnboardingPage />,
           },
         ],
       },
