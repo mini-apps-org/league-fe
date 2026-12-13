@@ -8,15 +8,7 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
-const ARRAY_METHODS =
-  'map|filter|find|findIndex|findLast|findLastIndex|some|every|flatMap|reduce|reduceRight|sort|toSorted';
-
 const CODE_SELECTORS = [
-  {
-    selector: `ArrowFunctionExpression[body.type!='BlockStatement']:not(CallExpression[callee.property.name=/^(${ARRAY_METHODS})$/] > ArrowFunctionExpression.arguments)`,
-    message:
-      'Use a block body with an explicit return. One-line arrow functions are allowed only as callbacks for array methods (map, filter, find, some, every, reduce, ...).',
-  },
   {
     selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
     message: 'Never use dangerouslySetInnerHTML.',

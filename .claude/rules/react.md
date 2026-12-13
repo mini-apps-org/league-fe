@@ -60,7 +60,7 @@ dependency or a callback ref.
 - `[lint]` Only hooks are named `use*`. A plain function named `useX` trips the rules of hooks.
 - `[lint]` Never define a component inside a component: it remounts on every render.
 - Hooks hold logic, components render, pure helpers live outside React. Hooks never return JSX.
-- Declare a component as an exported `const` arrow function with a block body and typed props.
+- Declare a component as an exported `const` arrow function with typed props.
   Do not use `function` declarations or `React.FC`:
 
   ```tsx
