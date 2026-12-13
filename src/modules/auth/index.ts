@@ -5,6 +5,7 @@ export * from './components/UserAvatar';
 export * from './constants/role.constant';
 export * from './guards/PermissionGate';
 export * from './guards/RequireAuth';
+export * from './guards/RequirePermission';
 export * from './guards/RequireRole';
 export * from './guards/RoleGate';
 export * from './hooks/useHasRole';

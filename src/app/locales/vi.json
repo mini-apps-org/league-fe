@@ -164,20 +164,14 @@
     },
     "staleList": "Không thể chọn người này nữa — danh sách đã thay đổi.",
     "emptyTitle": "Không còn người chơi",
-    "emptyBody": "Mọi người trong đội đều đã đấu hoặc sẽ vượt mức 23."
+    "emptyBody": "Mọi người trong đội đều đã đấu hoặc sẽ vượt mức 23.",
+    "teamFirst": "{{team}} ra người trước",
+    "notFlippedTitle": "Chưa tung đồng xu",
+    "notFlippedBody": "Tung đồng xu ở trang trận đấu để chọn đội ra người trước.",
+    "backToNight": "Về trang trận đấu"
   },
   "result": {
-    "title": "Trận {{n}} / 5",
-    "gamesWon": "Số game thắng",
-    "innings": "Lượt cầm cơ",
-    "defensiveShots": "Cú phòng thủ",
-    "racesTo": "{{name}} (SL {{skillLevel}}) cần {{race}} game",
     "ofRace": "/ {{race}}",
-    "verdictPending": "Nhập số game để xem kết quả.",
-    "verdictInvalid": "Tỉ số này không hợp lệ.",
-    "verdict": "{{winner}} thắng {{winnerGames}}–{{loserGames}}",
-    "verdictPoints": "{{winnerPoints}}–{{loserPoints}} điểm",
-    "save": "Lưu kết quả",
     "decrease": "Giảm {{field}}",
     "increase": "Tăng {{field}}"
   },
@@ -211,7 +205,42 @@
     "title": "Xác minh"
   },
   "match": {
-    "title": "Trận đấu"
+    "title": "Trận đấu",
+    "coin": {
+      "title": "Đội nào ra người trước?",
+      "callHint": "{{team}} (khách) chọn mặt, rồi tung đồng xu.",
+      "callGroup": "Lựa chọn của đội trưởng đội khách",
+      "heads": "Ngửa",
+      "tails": "Sấp",
+      "headsShort": "N",
+      "tailsShort": "S",
+      "coin": "Đồng xu",
+      "flippingAria": "Đang tung đồng xu",
+      "shows": "Đồng xu ra mặt {{coinFace}}",
+      "wonToss": "{{coinFace}}. {{team}} thắng lượt tung.",
+      "called": "{{team}} đã chọn {{call}}.",
+      "chooseLegend": "{{team}} chọn cho Trận 1",
+      "putsUpFirst": "{{team}} ra người trước",
+      "showFirst": "Bạn ra người trước",
+      "answerPick": "Bạn ra người sau khi xem lựa chọn của đối thủ",
+      "alternateNote": "Từ Trận 2, hai đội trưởng lần lượt ra người trước.",
+      "flip": "Tung đồng xu",
+      "flipping": "Đang tung…",
+      "continue": "Tiếp tục ra người"
+    },
+    "night": {
+      "weekAt": "Tuần {{week}} · {{date}}",
+      "home": "Chủ nhà",
+      "away": "Khách",
+      "putUpOrderTitle": "Thứ tự ra người",
+      "matchPutsUpFirst": "Trận {{n}} · {{team}} ra người trước",
+      "goToPutUp": "Tới phần ra người",
+      "notFoundTitle": "Không tìm thấy trận đội",
+      "notFoundBody": "Đường dẫn này trỏ tới một trận đội không tồn tại.",
+      "backToSchedule": "Về lịch thi đấu",
+      "errorTitle": "Không tải được trận đội này",
+      "errorBody": "Kiểm tra kết nối rồi thử lại."
+    }
   },
   "admin": {
     "playersTitle": "Người chơi",

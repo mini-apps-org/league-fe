@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 
 import { RequireAuth } from '@/modules/auth';
-import { RequireRole } from '@/modules/auth';
+import { RequirePermission, RequireRole } from '@/modules/auth';
 import { ROLE } from '@/modules/auth';
 import { DivisionPageName } from '@/modules/division';
 import { PlayerPageName } from '@/modules/player';
@@ -17,11 +17,10 @@ import { FeesPage } from '@/pages/fee/fees.page';
 import { AppLayout } from '@/pages/layout/app.layout';
 import { PrivacyPage } from '@/pages/legal/privacy.page';
 import { RulesPage } from '@/pages/legal/rules.page';
-import { LiveScoringPage } from '@/pages/match/live-scoring.page';
-import { MatchPage } from '@/pages/match/match.page';
-import { PutUpPage } from '@/pages/match/put-up.page';
-import { ResultPage } from '@/pages/match/result.page';
-import { VerifyPage } from '@/pages/match/verify.page';
+import { TeamMatchPage } from '@/pages/match/team-match.page';
+import { TeamMatchLivePage } from '@/pages/match/team-match-live.page';
+import { TeamMatchPutUpPage } from '@/pages/match/team-match-put-up.page';
+import { TeamMatchVerifyPage } from '@/pages/match/team-match-verify.page';
 import { PlayerPage } from '@/pages/player/player.page';
 import { PlayersPage } from '@/pages/player/players.page';
 import { ProfilePage } from '@/pages/profile/profile.page';
@@ -70,8 +69,8 @@ export const router = createBrowserRouter([
                 handle: titled('schedule.title'),
               },
               {
-                path: ROUTES.MATCH,
-                element: <MatchPage />,
+                path: ROUTES.TEAM_MATCH,
+                element: <TeamMatchPage />,
                 handle: titled('match.title'),
               },
               {
@@ -86,18 +85,29 @@ export const router = createBrowserRouter([
               },
 
               {
-                element: <RequireRole allowed={[ROLE.SUPER_ADMIN, ROLE.CAPTAIN]} />,
+                element: <RequirePermission required="match.read" />,
                 children: [
                   {
-                    path: ROUTES.MATCH_PUT_UP,
-                    element: <PutUpPage />,
+                    path: ROUTES.TEAM_MATCH_PUT_UP,
+                    element: <TeamMatchPutUpPage />,
                     handle: titled('match.title'),
                   },
                   {
-                    path: ROUTES.MATCH_RESULT,
-                    element: <ResultPage />,
-                    handle: titled('match.title'),
+                    path: ROUTES.TEAM_MATCH_LIVE,
+                    element: <TeamMatchLivePage />,
+                    handle: titled('liveScoring.title'),
                   },
+                  {
+                    path: ROUTES.TEAM_MATCH_VERIFY,
+                    element: <TeamMatchVerifyPage />,
+                    handle: titled('verify.title'),
+                  },
+                ],
+              },
+
+              {
+                element: <RequireRole allowed={[ROLE.SUPER_ADMIN, ROLE.CAPTAIN]} />,
+                children: [
                   {
                     path: ROUTES.TEAM_ROSTER,
                     element: <RosterPage />,
@@ -112,16 +122,6 @@ export const router = createBrowserRouter([
                     path: ROUTES.TEAM_MEMBER_SESSION,
                     element: <MemberSessionPage />,
                     handle: titled('memberSession.title'),
-                  },
-                  {
-                    path: ROUTES.MATCH_LIVE,
-                    element: <LiveScoringPage />,
-                    handle: titled('liveScoring.title'),
-                  },
-                  {
-                    path: ROUTES.MATCH_VERIFY,
-                    element: <VerifyPage />,
-                    handle: titled('verify.title'),
                   },
                 ],
               },

@@ -40,7 +40,7 @@ export const FixtureCard = ({ fixture }: FixtureCardProps) => {
   return (
     // The whole card is the link, so the touch target is the card, not the team name.
     <Link
-      to={generatePath(ROUTES.MATCH, { id: fixture.id })}
+      to={generatePath(ROUTES.TEAM_MATCH, { id: fixture.id })}
       className="flex min-h-22 flex-col gap-3 rounded-card border border-line bg-card p-4"
     >
       <div className="flex items-center justify-between gap-2">

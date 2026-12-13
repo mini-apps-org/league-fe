@@ -85,6 +85,43 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* The match night's coin toss (TossCoin): the arc and the spin run on two nested elements,
+     so the coin can fall faster while its spin slows down to land flat. */
+  --animate-coin-toss: coin-toss 1.2s both;
+  --animate-coin-spin: coin-spin 1.2s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+  --animate-coin-shadow: coin-shadow 1.2s both;
+
+  @keyframes coin-toss {
+    0% {
+      transform: translateY(0) scale(1);
+      animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+    }
+    50% {
+      transform: translateY(-64px) scale(1.12);
+      animation-timing-function: cubic-bezier(0.65, 0, 0.8, 0.4);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* --coin-turn (on the spinning element) picks the face it lands on. */
+  @keyframes coin-spin {
+    from {
+      transform: rotateX(0deg);
+    }
+    to {
+      transform: rotateX(var(--coin-turn));
+    }
+  }
+
+  @keyframes coin-shadow {
+    50% {
+      opacity: 0.4;
+      scale: 0.6;
+    }
+  }
 }
 
 :root {
