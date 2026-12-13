@@ -12,7 +12,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { PermissionGate } from '@/modules/auth';
-import { SortableTableHead } from '@/shared/components/SortableTableHead';
+import { SortableTableHead } from '@/shared/components/data-table/SortableTableHead';
 import { getSortDirection } from '@/shared/utils/sort';
 
 import { useDivisionLabels } from '../hooks/useDivisionLabels';

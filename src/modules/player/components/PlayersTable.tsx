@@ -11,8 +11,8 @@ import {
 } from '@/components/ui/table';
 import { FeeBadge } from '@/modules/team';
 import { PlayerAvatar } from '@/modules/team';
+import { SortableTableHead } from '@/shared/components/data-table/SortableTableHead';
 import { SkillLevelSquare } from '@/shared/components/SkillLevelSquare';
-import { SortableTableHead } from '@/shared/components/SortableTableHead';
 import { formatDate } from '@/shared/utils/format';
 import { getSortDirection } from '@/shared/utils/sort';
 

@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { SortableTableHead } from '@/shared/components/SortableTableHead';
+import { SortableTableHead } from '@/shared/components/data-table/SortableTableHead';
 import { getNextSort, getSortDirection } from '@/shared/utils/sort';
 
 import { useDataTable } from './data-table.context';

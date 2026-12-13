@@ -9,8 +9,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { SortableTableHead } from '@/shared/components/data-table/SortableTableHead';
 import { SkillLevelSquare } from '@/shared/components/SkillLevelSquare';
-import { SortableTableHead } from '@/shared/components/SortableTableHead';
 import { formatDate, formatWinRate } from '@/shared/utils/format';
 import { getSortDirection } from '@/shared/utils/sort';
 
