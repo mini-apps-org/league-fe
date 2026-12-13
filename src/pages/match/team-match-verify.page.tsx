@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { PageTitle } from '@/shared/components/PageTitle';
 
-export const VerifyPage = () => {
+export const TeamMatchVerifyPage = () => {
   const { t } = useTranslation();
 
   return (

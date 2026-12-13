@@ -1,6 +1,6 @@
 // A mirror of two things the database owns: the Equalizer race chart and the points rule.
 //
-// It exists ONLY to preview a race or a result before the individual_matches row is saved.
+// It exists ONLY to preview a race or a result before the player_matches row is saved.
 // Once the row exists, render the server's home_race / home_points and never these numbers.
 // If the two ever disagree, the server is right and rules.test.ts is the bug report.
 

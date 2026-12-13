@@ -15,12 +15,6 @@ export type IndividualMatchStatus = 'pending' | 'complete';
 export type PutUpBlockReason =
   'would_break_23' | 'already_put_up' | 'not_on_roster' | 'side_complete';
 
-export interface Season {
-  id: string;
-  name: string;
-  isActive: boolean;
-}
-
 export interface TeamMatchSummary {
   id: string;
   weekNo: number;
@@ -68,63 +62,36 @@ export interface IndividualMatch {
   awayPoints: number;
 }
 
-export interface TeamMatchDetail extends TeamMatchSummary {
-  divisionId: string;
-  skillLevelCap: number;
-  submittedAt: string | null;
-  homeRoster: RosterPlayer[];
-  awayRoster: RosterPlayer[];
-  matches: IndividualMatch[];
-  // Decided server-side: admin, or the captain of one of these two teams. The UI must not
-  // re-derive "captain owns this night" — the backend already knows, and a hidden button is
-  // not a permission check.
-  viewerCanManage: boolean;
-  viewerSide: Side | null;
-}
+// league-be's `matches` package, snake_case like its other packages. The camelCase types above
+// are the old draft; phase 1 of the scorekeeping plan replaces them.
 
-export interface AvailablePlayer {
-  playerId: string;
-  memberId: string;
-  fullName: string;
-  skillLevel: number;
-  canPutUp: boolean;
-  blockReason: PutUpBlockReason | null;
-}
+export type MatchSide = 'HOME' | 'AWAY';
 
-export interface PutUpInput {
-  matchOrder: number;
-  side: Side;
-  playerId: string;
-}
+// league-be's TeamMatchStatus. Named apart from the draft's lowercase TeamMatchStatus above,
+// which the schedule and admin screens still read.
+export type TeamMatchState = 'SCHEDULED' | 'IN_PROGRESS' | 'PENDING_VERIFICATION' | 'PUBLISHED';
 
-export interface ResultInput {
-  homeGames: number;
-  awayGames: number;
-  innings: number;
-  homeDefShots: number;
-  awayDefShots: number;
-}
-
-export interface Player {
+export interface TeamMatch {
   id: string;
-  memberId: string;
-  fullName: string;
-  skillLevel: number;
-  isPaid: boolean;
-  teamId: string | null;
-  teamNumber: string | null;
+  division_id: string;
+  week_no: number;
+  home_team_id: string;
+  home_team_name: string;
+  away_team_id: string;
+  away_team_name: string;
+  venue_id: string | null;
+  scheduled_at: string;
+  status: TeamMatchState;
+  // null until the coin flip is saved.
+  first_put_up_side: MatchSide | null;
+  first_put_up_set_by: string | null;
+  first_put_up_set_at: string | null;
+  // The side that puts up first in Match 1 to 5; null until the coin flip is saved.
+  put_up_order: MatchSide[] | null;
+  created_at: string;
+  updated_at: string;
 }
 
-export interface SkillLevelChange {
-  id: number;
-  oldSkillLevel: number;
-  newSkillLevel: number;
-  reason: string | null;
-  changedByName: string | null;
-  changedAt: string;
-}
-
-export interface SkillLevelInput {
-  newSkillLevel: number;
-  reason: string;
+export interface UpdateFirstPutUpInput {
+  first_put_up_side: MatchSide;
 }

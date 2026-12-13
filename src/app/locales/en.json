@@ -38,9 +38,6 @@
     "400001": "Some of the submitted data is invalid.",
     "400003": "That member has not paid dues for this division yet.",
     "400004": "That player can no longer be put up. The list has changed.",
-    "400005": "We can't find that member ID. Check your league card.",
-    "400006": "This member ID is linked to another account. Ask your league admin.",
-    "400007": "This account is already linked to a different member.",
     "401001": "Your session has expired. Please sign in again.",
     "401002": "Your session has expired. Please sign in again.",
     "401003": "Your session has expired. Please sign in again.",
@@ -164,20 +161,14 @@
     },
     "staleList": "That player can't be put up any more — the list has changed.",
     "emptyTitle": "No players available",
-    "emptyBody": "Every player on this roster is already playing or would break 23."
+    "emptyBody": "Every player on this roster is already playing or would break 23.",
+    "teamFirst": "{{team}} puts up first",
+    "notFlippedTitle": "The coin hasn't been flipped",
+    "notFlippedBody": "Flip the coin on the night page to decide who puts up first.",
+    "backToNight": "Back to the night"
   },
   "result": {
-    "title": "Match {{n}} of 5",
-    "gamesWon": "Games won",
-    "innings": "Innings",
-    "defensiveShots": "Defensive shots",
-    "racesTo": "{{name}} (SL {{skillLevel}}) races to {{race}}",
     "ofRace": "/ {{race}}",
-    "verdictPending": "Enter games to see the result.",
-    "verdictInvalid": "That score is not possible.",
-    "verdict": "{{winner}} wins {{winnerGames}}–{{loserGames}}",
-    "verdictPoints": "{{winnerPoints}}–{{loserPoints}} points",
-    "save": "Save result",
     "decrease": "Decrease {{field}}",
     "increase": "Increase {{field}}"
   },
@@ -211,7 +202,42 @@
     "title": "Verification"
   },
   "match": {
-    "title": "Match"
+    "title": "Match",
+    "coin": {
+      "title": "Who puts up first?",
+      "callHint": "{{team}} (away) calls it, then flip.",
+      "callGroup": "Away captain’s call",
+      "heads": "Heads",
+      "tails": "Tails",
+      "headsShort": "H",
+      "tailsShort": "T",
+      "coin": "Coin",
+      "flippingAria": "Coin flipping",
+      "shows": "Coin shows {{coinFace}}",
+      "wonToss": "{{coinFace}}. {{team}} won the toss.",
+      "called": "{{team}} called {{call}}.",
+      "chooseLegend": "{{team}} chooses for Match 1",
+      "putsUpFirst": "{{team}} puts up first",
+      "showFirst": "You show your player first",
+      "answerPick": "You answer their pick",
+      "alternateNote": "From Match 2, the captains take turns putting up first.",
+      "flip": "Flip coin",
+      "flipping": "Flipping…",
+      "continue": "Continue to put-up"
+    },
+    "night": {
+      "weekAt": "Week {{week}} · {{date}}",
+      "home": "Home",
+      "away": "Away",
+      "putUpOrderTitle": "Put-up order",
+      "matchPutsUpFirst": "Match {{n}} · {{team}} puts up first",
+      "goToPutUp": "Go to put-up",
+      "notFoundTitle": "Team match not found",
+      "notFoundBody": "This link points to a team match that doesn't exist.",
+      "backToSchedule": "Back to schedule",
+      "errorTitle": "This team match couldn't load",
+      "errorBody": "Check your connection and try again."
+    }
   },
   "admin": {
     "playersTitle": "Players",
@@ -378,16 +404,6 @@
   "privacy": {
     "title": "Privacy notice",
     "body": "We store your Google name, email address and profile picture so your team can recognise you, plus the matches you play. Nothing else. This page is a placeholder."
-  },
-  "link": {
-    "title": "Find your member ID",
-    "signedInAs": "Signed in as {{email}}",
-    "memberId": "Member ID",
-    "memberIdHelp": "The number on your league card.",
-    "confirm": "This is me · continue",
-    "wrongAccount": "Not you? Sign out",
-    "captain": "Captain",
-    "noTeam": "No team yet"
   },
   "teams": {
     "list": {

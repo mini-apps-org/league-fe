@@ -47,7 +47,7 @@ league-fe/
     │       ├── hooks/                  Domain UI hooks (useTeamFilters, …)
     │       ├── utils/                  Pure domain helpers
     │       ├── constants/              (auth) role constants
-    │       └── guards/                 (auth only) RequireAuth, RequireRole, PermissionGate
+    │       └── guards/                 (auth only) RequireAuth, RequireRole, RequirePermission, PermissionGate
     │
     ├── pages/                          Route components
     │   ├── router.tsx

@@ -1,10 +1,10 @@
 export * from './components/GoogleSignInButton';
 export * from './components/LegalLine';
-export * from './components/MemberPreviewCard';
 export * from './components/UserAvatar';
 export * from './constants/role.constant';
 export * from './guards/PermissionGate';
 export * from './guards/RequireAuth';
+export * from './guards/RequirePermission';
 export * from './guards/RequireRole';
 export * from './guards/RoleGate';
 export * from './hooks/useHasRole';
@@ -13,5 +13,4 @@ export * from './hooks/usePermissions';
 export * from './hooks/useRole';
 export * from './services/auth.hook';
 export * from './services/auth.type';
-export * from './utils/member-id';
 export * from './utils/roles';
