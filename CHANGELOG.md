@@ -1,3 +1,11 @@
+## [0.7.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.7.0) - 2026-12-13
+
+- [#TBD](https://github.com/mini-apps-org/league-fe/pull/TBD)
+  - refactor: remove the unbacked member link flow
+  - refactor(match): rename `individual-matches` endpoint to `player-matches`
+  - refactor: dissolve `LeagueAPI` into `AuthAPI` and `TeamsAPI`
+  - feat(match): coin flip and `team-match` pages
+
 ## [0.6.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.6.0) - 2026-12-07
 
 - [#PR18](https://github.com/mini-apps-org/league-fe/pull/168
