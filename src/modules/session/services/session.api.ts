@@ -180,7 +180,7 @@ class BaseLeagueAdminAPI extends BaseAPI {
     patch: IndividualMatchPatch,
   ): Promise<IndividualMatch> {
     const { data } = await this.patch<ApiEnvelope<IndividualMatch>>(
-      `${MATCH_ENDPOINTS.INDIVIDUAL_MATCHES}/${individualMatchId}`,
+      `${MATCH_ENDPOINTS.PLAYER_MATCHES}/${individualMatchId}`,
       {
         homePlayerId: patch.homePlayerId,
         awayPlayerId: patch.awayPlayerId,
@@ -198,7 +198,7 @@ class BaseLeagueAdminAPI extends BaseAPI {
 
   // DELETE resets the row to pending rather than removing it: a night always has five.
   async resetIndividualMatch(individualMatchId: string): Promise<void> {
-    await this.delete<void>(`${MATCH_ENDPOINTS.INDIVIDUAL_MATCHES}/${individualMatchId}`);
+    await this.delete<void>(`${MATCH_ENDPOINTS.PLAYER_MATCHES}/${individualMatchId}`);
   }
 }
 
