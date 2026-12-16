@@ -7,7 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import {
   getFirstPutUpSide,
   getMatchOrder,
-  getTeamName,
+  getTeamNameBySide,
   isMissingTeamMatch,
   useTeamMatch,
 } from '@/modules/match';
@@ -109,7 +109,7 @@ export const TeamMatchPutUpPage = () => {
       <div className="flex flex-col gap-1">
         <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
         <p className="text-sm font-semibold text-primary">
-          {t('putUp.teamFirst', { team: getTeamName(teamMatch, firstPutUpSide) })}
+          {t('putUp.teamFirst', { team: getTeamNameBySide(teamMatch, firstPutUpSide) })}
         </p>
       </div>
       <p className="text-sm text-muted-foreground">{t('common.comingSoon')}</p>

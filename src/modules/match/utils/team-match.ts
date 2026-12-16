@@ -35,6 +35,6 @@ export const getFirstPutUpSide = (teamMatch: TeamMatch, order: number): MatchSid
   return putUpOrder[order - 1] ?? null;
 };
 
-export const getTeamName = (teamMatch: TeamMatch, side: MatchSide): string => {
+export const getTeamNameBySide = (teamMatch: TeamMatch, side: MatchSide): string => {
   return side === 'HOME' ? teamMatch.home_team_name : teamMatch.away_team_name;
 };
