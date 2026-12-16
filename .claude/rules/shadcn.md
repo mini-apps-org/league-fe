@@ -17,13 +17,16 @@ Style is `radix-nova` on Tailwind 4, with no `tailwind.config.ts`. Tokens live i
 
 - `src/components/ui/` is stock shadcn (radix-nova), exactly as the CLI generates it. Only the
   colours are ours, through the tokens in `src/app/styles/index.css` (`:root` and `.dark`).
-- No custom variants, sizes or class changes inside the primitives, with two exceptions. After
+- No custom variants, sizes or class changes inside the primitives, with three exceptions. After
   `pnpm exec shadcn add <component> --overwrite` on one of these files, re-apply them:
   - The design's controls are 36px, so the default height is `h-9` instead of radix-nova's `h-8`
     in `input.tsx`, `select.tsx` (`data-[size=default]`) and `button.tsx` (`default` and `icon`).
   - `SelectContent` in `select.tsx` defaults to `position = 'popper'` and `align = 'start'`
     instead of `'item-aligned'` and `'center'`, so the list opens below the trigger rather than
     over it.
+  - `Toaster` in `sonner.tsx` sets `position="top-center"`, and `richColors` with the
+    `--success-*`, `--warning-*`, `--error-*` and `--info-*` variables pointed at the palette tokens and an
+    icon colour per type in `toastOptions.classNames`.
 - Check before adding: `pnpm dlx shadcn info`, `pnpm dlx shadcn docs <component>`.
 - Add through the CLI (`pnpm exec shadcn add <component>`), never by pasting source.
 

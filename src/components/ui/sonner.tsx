@@ -14,6 +14,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={theme as ToasterProps['theme']}
+      position="top-center"
+      richColors
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,
@@ -28,11 +30,30 @@ const Toaster = ({ ...props }: ToasterProps) => {
           '--normal-text': 'var(--popover-foreground)',
           '--normal-border': 'var(--border)',
           '--border-radius': 'var(--radius)',
+          // richColors reads these. Tinted ground and border from the palette; the text stays
+          // the foreground, since green on its soft tint is under 4.5:1.
+          '--success-bg': 'var(--success-soft)',
+          '--success-border': 'var(--success)',
+          '--success-text': 'var(--foreground)',
+          '--warning-bg': 'var(--highlight-soft)',
+          '--warning-border': 'var(--highlight)',
+          '--warning-text': 'var(--foreground)',
+          '--error-bg': 'var(--destructive-soft)',
+          '--error-border': 'var(--destructive)',
+          '--error-text': 'var(--foreground)',
+          '--info-bg': 'var(--primary-soft)',
+          '--info-border': 'var(--primary)',
+          '--info-text': 'var(--foreground)',
         } as React.CSSProperties
       }
       toastOptions={{
         classNames: {
           toast: 'cn-toast',
+          // The icon carries the type's colour.
+          success: '[&_[data-icon]]:text-success',
+          warning: '[&_[data-icon]]:text-highlight-foreground',
+          error: '[&_[data-icon]]:text-destructive',
+          info: '[&_[data-icon]]:text-primary',
         },
       }}
       {...props}
