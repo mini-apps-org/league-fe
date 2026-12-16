@@ -28,6 +28,7 @@ export interface TablePaging {
   listKey: string;
   goToNextPage: (nextCursor: string) => void;
   goToPreviousPage: () => void;
+  goToFirstPage: () => void;
 }
 
 export interface TableState<F extends TableFilters = TableFilters, S extends string = string> {
@@ -85,6 +86,9 @@ export const useTableState = <F extends TableFilters, S extends string>(
       },
       goToPreviousPage: () => {
         setStack({ listKey, cursors: cursors.slice(0, -1) });
+      },
+      goToFirstPage: () => {
+        setStack({ listKey, cursors: [] });
       },
     },
     setSearch: (q) => {

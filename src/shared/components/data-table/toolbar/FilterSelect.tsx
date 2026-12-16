@@ -18,13 +18,15 @@ export interface FilterOption {
 interface FilterSelectProps {
   name: string;
   label: string;
+  // The "no filter" option, such as "All types". Defaults to "All".
+  allLabel?: string;
   options: FilterOption[];
 }
 
 // Radix Select cannot hold an empty value, so "All" gets a sentinel of its own.
 const ALL_VALUE = '__all__';
 
-export const FilterSelect = ({ name, label, options }: FilterSelectProps) => {
+export const FilterSelect = ({ name, label, allLabel, options }: FilterSelectProps) => {
   const { t } = useTranslation();
   const { state } = useDataTable();
   const value = state.params.filters[name] ?? ALL_VALUE;
@@ -40,7 +42,7 @@ export const FilterSelect = ({ name, label, options }: FilterSelectProps) => {
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value={ALL_VALUE}>{t('common.table.all')}</SelectItem>
+        <SelectItem value={ALL_VALUE}>{allLabel ?? t('common.table.all')}</SelectItem>
         {options.map((option) => (
           <SelectItem key={option.value} value={option.value}>
             {option.label}

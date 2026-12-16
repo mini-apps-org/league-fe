@@ -140,6 +140,12 @@
         "title": "No matches",
         "body": "Try another search or clear the filters.",
         "clear": "Clear filters"
+      },
+      "chips": {
+        "label": "Active filters",
+        "search": "Search: “{{q}}”",
+        "remove": "Remove filter {{label}}",
+        "clearAll": "Clear all"
       }
     }
   },
