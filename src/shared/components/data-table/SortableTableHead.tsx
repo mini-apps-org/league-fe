@@ -7,7 +7,6 @@ import type { SortDirection } from '@/shared/utils/sort';
 
 interface SortableTableHeadProps {
   label: string;
-  // Null when the table is sorted by another column.
   direction: SortDirection | null;
   align?: 'start' | 'end';
   className?: string;
