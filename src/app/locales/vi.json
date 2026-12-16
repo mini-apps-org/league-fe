@@ -108,6 +108,39 @@
       "5": "T6",
       "6": "T7",
       "7": "CN"
+    },
+    "table": {
+      "search": "Tìm kiếm",
+      "sort": "Sắp xếp",
+      "view": {
+        "label": "Chế độ xem",
+        "table": "Dạng bảng",
+        "cards": "Dạng thẻ"
+      },
+      "actions": "Thao tác",
+      "moreActions": "Thêm thao tác cho {{name}}",
+      "selectAll": "Chọn tất cả trên trang này",
+      "select": "Chọn {{name}}",
+      "all": "Tất cả",
+      "bulk": {
+        "region": "Các dòng đã chọn",
+        "selected_one": "Đã chọn {{count}}",
+        "selected_other": "Đã chọn {{count}}",
+        "clear": "Bỏ chọn"
+      },
+      "footer": {
+        "perPage": "Mỗi trang",
+        "showing": "Hiển thị {{shown}} / {{total}}",
+        "showingRange": "{{from}}–{{to}} / {{total}}",
+        "end": "Đã đến cuối danh sách",
+        "previousPage": "Trang trước",
+        "nextPage": "Trang sau"
+      },
+      "noMatches": {
+        "title": "Không có kết quả",
+        "body": "Hãy thử tìm kiếm khác hoặc xoá bộ lọc.",
+        "clear": "Xoá bộ lọc"
+      }
     }
   },
   "matchStatus": {
