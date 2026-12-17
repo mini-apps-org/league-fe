@@ -1,7 +1,7 @@
 import { ERROR_CODE } from '@/shared/types/errors';
 import { isApiError, isNotFoundError } from '@/shared/utils/errors';
 
-import type { MatchSide, TeamMatch } from '../services/match.type';
+import type { MatchSide, PlayerMatch, PutUpCandidate, TeamMatch } from '../services/match.type';
 
 const FIRST_MATCH_ORDER = 1;
 const LAST_MATCH_ORDER = 5;
@@ -37,4 +37,92 @@ export const getFirstPutUpSide = (teamMatch: TeamMatch, order: number): MatchSid
 
 export const getTeamNameBySide = (teamMatch: TeamMatch, side: MatchSide): string => {
   return side === 'HOME' ? teamMatch.home_team_name : teamMatch.away_team_name;
+};
+
+export const getTeamIdBySide = (teamMatch: TeamMatch, side: MatchSide): string => {
+  return side === 'HOME' ? teamMatch.home_team_id : teamMatch.away_team_id;
+};
+
+export const getPlayerNameBySide = (playerMatch: PlayerMatch, side: MatchSide): string | null => {
+  return side === 'HOME' ? playerMatch?.home_player_name : playerMatch?.away_player_name;
+};
+
+export const getSkillLevelBySide = (playerMatch: PlayerMatch, side: MatchSide): number | null => {
+  return side === 'HOME' ? playerMatch.home_skill_level : playerMatch.away_skill_level;
+};
+
+export const getRaceBySide = (playerMatch: PlayerMatch, side: MatchSide): number | null => {
+  return side === 'HOME' ? playerMatch.home_race : playerMatch.away_race;
+};
+
+// The player match put up for Match `order`, or null while it is not put up.
+export const getPlayerMatch = (teamMatch: TeamMatch, order: number): PlayerMatch | null => {
+  return teamMatch.player_matches.find((playerMatch) => playerMatch.match_order === order) ?? null;
+};
+
+// The first match not put up yet; matches are put up in order. null once all five are.
+export const getNextPutUpOrder = (teamMatch: TeamMatch): number | null => {
+  for (let order = FIRST_MATCH_ORDER; order <= LAST_MATCH_ORDER; order++) {
+    if (getPlayerMatch(teamMatch, order) === null) {
+      return order;
+    }
+  }
+
+  return null;
+};
+
+// A player who already played tonight waits while the team has a fresh player; once the team
+// is short of players, they may play twice. league-be checks the same rule, and the skill
+// level cap, on Confirm.
+export const isPutUpPlayable = (candidate: PutUpCandidate, isShortOfPlayers: boolean): boolean => {
+  return candidate.played_match_orders.length === 0 || isShortOfPlayers;
+};
+
+export const isSubmittedBySide = (playerMatch: PlayerMatch, side: MatchSide): boolean => {
+  return side === 'HOME' ? playerMatch.home_team_submitted : playerMatch.away_team_submitted;
+};
+
+export const isSubmittedByBothTeams = (playerMatch: PlayerMatch): boolean => {
+  return playerMatch.home_team_submitted && playerMatch.away_team_submitted;
+};
+
+// Why Match `order` cannot be put up yet: an earlier match is not put up, or still waits for a
+// team's result. A night is put up one match at a time; league-be holds the same rule.
+export type PutUpWait =
+  | { reason: 'EARLIER_NOT_PUT_UP'; order: number }
+  | { reason: 'RESULTS_MISSING'; playerMatch: PlayerMatch };
+
+export const getPutUpWait = (teamMatch: TeamMatch, order: number): PutUpWait | null => {
+  for (let earlierOrder = FIRST_MATCH_ORDER; earlierOrder < order; earlierOrder++) {
+    const playerMatch = getPlayerMatch(teamMatch, earlierOrder);
+
+    if (playerMatch === null) {
+      return { reason: 'EARLIER_NOT_PUT_UP', order: earlierOrder };
+    }
+
+    if (!isSubmittedByBothTeams(playerMatch)) {
+      return { reason: 'RESULTS_MISSING', playerMatch };
+    }
+  }
+
+  return null;
+};
+
+export interface MatchNames {
+  // The player put up on each side, or the team's name on a row without one.
+  players: Record<MatchSide, string>;
+  teams: Record<MatchSide, string>;
+}
+
+export const getMatchNames = (teamMatch: TeamMatch, playerMatch: PlayerMatch): MatchNames => {
+  return {
+    players: {
+      HOME: getPlayerNameBySide(playerMatch, 'HOME') ?? getTeamNameBySide(teamMatch, 'HOME'),
+      AWAY: getPlayerNameBySide(playerMatch, 'AWAY') ?? getTeamNameBySide(teamMatch, 'AWAY'),
+    },
+    teams: {
+      HOME: getTeamNameBySide(teamMatch, 'HOME'),
+      AWAY: getTeamNameBySide(teamMatch, 'AWAY'),
+    },
+  };
 };

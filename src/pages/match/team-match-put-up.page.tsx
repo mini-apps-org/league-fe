@@ -9,11 +9,16 @@ import {
   getMatchOrder,
   getTeamNameBySide,
   isMissingTeamMatch,
+  PutUpStage,
   useTeamMatch,
 } from '@/modules/match';
 import { PageTitle } from '@/shared/components/PageTitle';
 import { StateCard } from '@/shared/components/StateCard';
 import { ROUTES } from '@/shared/constants';
+
+// Every phone on this page waits on another one: the put-up lock, and the player match the
+// lock holder's Confirm creates.
+const PUT_UP_POLL_MS = 2_000;
 
 // Who puts up first comes from the team match's put_up_order, which the coin flip's save put
 // in the query cache: nothing is kept on the phone, so a re-flip on another phone shows here
@@ -23,7 +28,7 @@ export const TeamMatchPutUpPage = () => {
   const { id: teamMatchId = '' } = useParams();
   const [searchParams] = useSearchParams();
   const matchOrder = getMatchOrder(searchParams.get('order'));
-  const teamMatchQuery = useTeamMatch(teamMatchId);
+  const teamMatchQuery = useTeamMatch(teamMatchId, { refetchInterval: PUT_UP_POLL_MS });
   const nightPath = generatePath(ROUTES.TEAM_MATCH, { id: teamMatchId });
 
   if (teamMatchQuery.isPending) {
@@ -112,7 +117,7 @@ export const TeamMatchPutUpPage = () => {
           {t('putUp.teamFirst', { team: getTeamNameBySide(teamMatch, firstPutUpSide) })}
         </p>
       </div>
-      <p className="text-sm text-muted-foreground">{t('common.comingSoon')}</p>
+      <PutUpStage teamMatch={teamMatch} matchOrder={matchOrder} firstSide={firstPutUpSide} />
       <Button asChild variant="outline" className="self-start">
         <Link to={nightPath}>
           <ArrowLeft aria-hidden />

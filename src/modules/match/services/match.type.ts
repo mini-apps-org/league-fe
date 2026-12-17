@@ -88,10 +88,74 @@ export interface TeamMatch {
   first_put_up_set_at: string | null;
   // The side that puts up first in Match 1 to 5; null until the coin flip is saved.
   put_up_order: MatchSide[] | null;
+  // The put-up lock: who is putting up on their phone, until when. All null when nobody is,
+  // including once the lock has run out.
+  put_up_locked_by: string | null;
+  put_up_locked_by_name: string | null;
+  put_up_locked_until: string | null;
+  // The player matches put up so far, in match order.
+  player_matches: PlayerMatch[];
+  // The caller's team in this night; null when they are on neither roster.
+  viewer_side: MatchSide | null;
   created_at: string;
   updated_at: string;
 }
 
+export type PlayerMatchState = 'IN_PROGRESS' | 'PUBLISHED';
+
+// One player against one player, created by the put-up Confirm with both players. Skill
+// levels and races are the snapshot taken then. Rows from before the put-up flow may lack a
+// player, hence the nulls.
+export interface PlayerMatch {
+  id: string;
+  match_order: number;
+  first_put_up: MatchSide;
+  status: PlayerMatchState;
+  home_player_id: string | null;
+  home_player_name: string | null;
+  home_skill_level: number | null;
+  home_race: number | null;
+  away_player_id: string | null;
+  away_player_name: string | null;
+  away_skill_level: number | null;
+  away_race: number | null;
+  // Whether each team has sent its result for this match.
+  home_team_submitted: boolean;
+  away_team_submitted: boolean;
+  updated_at: string;
+}
+
+// One team's finished result of one player match. league-be computes the points.
+export interface SubmitPlayerMatchResultInput {
+  home_games: number;
+  away_games: number;
+  innings: number;
+  home_def_shots: number;
+  away_def_shots: number;
+}
+
+export interface PutUpPlayerMatchInput {
+  home_player_id: string;
+  away_player_id: string;
+}
+
 export interface UpdateFirstPutUpInput {
   first_put_up_side: MatchSide;
+}
+
+// One active roster player for one put-up step, as league-be judges it at that moment.
+export interface PutUpCandidate {
+  player_id: string;
+  member_id: string;
+  full_name: string;
+  skill_level: number;
+  // The matches tonight this player is already in, ascending; empty when they have not played.
+  played_match_orders: number[];
+}
+
+export interface PutUpCandidates {
+  // No player who has not played tonight can be put up. Players who already played then
+  // unlock (one plays twice), or the team forfeits the match.
+  is_short_of_players: boolean;
+  candidates: PutUpCandidate[];
 }

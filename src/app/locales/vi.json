@@ -204,7 +204,32 @@
     "teamFirst": "{{team}} ra người trước",
     "notFlippedTitle": "Chưa tung đồng xu",
     "notFlippedBody": "Tung đồng xu ở trang trận đấu để chọn đội ra người trước.",
-    "backToNight": "Về trang trận đấu"
+    "backToNight": "Về trang trận đấu",
+    "playedMatch": "Đã đấu trận {{orders}}",
+    "shortTitle": "Hết người chưa đấu",
+    "shortBody": "Những người chưa đấu tối nay đã ra hết hoặc sẽ vượt mức 23. Một người đã đấu có thể đấu thêm trận nữa, hoặc đội chịu xử thua trận này.",
+    "step": "Bước {{n}} / 2",
+    "firstPicks": "{{team}} ra người",
+    "secondPicks": "{{team}} ra người đáp",
+    "teamPutUp": "{{team}} đã ra",
+    "changePick": "Đổi",
+    "race": "Chạm {{home}}–{{away}}",
+    "raceTo": "Chạm {{race}}",
+    "next": "Tiếp: {{team}}",
+    "cancel": "Huỷ ra người",
+    "doneTitle": "Trận {{n}} đã ra người",
+    "nextMatch": "Ra người trận {{n}}",
+    "earlierFirstTitle": "Ra người trận {{n}} trước",
+    "earlierFirstBody": "Các trận ra người theo thứ tự.",
+    "lockedTitle": "{{name}} đang ra người",
+    "lockedBody": "Việc ra người trận {{n}} đang khoá trên máy của họ. Trang này tự cập nhật.",
+    "startTitle": "Sẵn sàng ra người trận {{n}}",
+    "startBody": "Một máy ra người cho cả hai đội. Các máy khác chờ đến khi bạn xác nhận hoặc huỷ.",
+    "start": "Bắt đầu ra người",
+    "scoreMatch": "Ghi điểm trận {{n}}",
+    "waitingResults": "Đang chờ {{teams}} gửi kết quả trận {{n}}.",
+    "waitingResultsTitle": "Đang chờ kết quả trận {{n}}",
+    "waitingResultsBody": "Trận {{n}} được ra người khi cả hai đội đã gửi kết quả."
   },
   "result": {
     "ofRace": "/ {{race}}",
@@ -235,7 +260,109 @@
     "title": "Giải đấu phiên"
   },
   "liveScoring": {
-    "title": "Chấm điểm trực tiếp"
+    "title": "Chấm điểm trực tiếp",
+    "teams": "{{home}} gặp {{away}}",
+    "scoringFor": "Ghi điểm cho {{team}}",
+    "resubmitNote": "Đội bạn đã gửi kết quả này. Gửi lại sẽ thay thế.",
+    "sent": "Đã gửi kết quả trận {{n}}",
+    "backToPutUp": "Về trang ra người",
+    "notPutUpTitle": "Trận {{n}} chưa ra người",
+    "notPutUpBody": "Hãy ra người cho cả hai đội trước, rồi ghi điểm.",
+    "notPlayerTitle": "Chỉ hai đội được ghi điểm",
+    "notPlayerBody": "Bạn không thuộc đội nào trong trận này.",
+    "raceLine": "8-Ball · chạm {{home}} – {{away}}",
+    "saveFailed": "Không lưu được thao tác này trên máy. Hãy thử lại.",
+    "playerCard": "{{name}}",
+    "skillLevel": "SL{{sl}}",
+    "ofRaceGames": "/{{race}} ván",
+    "defShotsInMatch_one": "{{count}} cú phòng thủ trong trận",
+    "defShotsInMatch_other": "{{count}} cú phòng thủ trong trận",
+    "timeoutsLeft_one": "Còn {{count}} lần hội ý",
+    "timeoutsLeft_other": "Còn {{count}} lần hội ý",
+    "badge": {
+      "LAG": "LAG",
+      "BREAK": "PHÁ",
+      "HILL": "CHỜ",
+      "WINNER": "THẮNG"
+    },
+    "rackInnings_one": "{{count}} lượt cơ ván này",
+    "rackInnings_other": "{{count}} lượt cơ ván này",
+    "matchInnings_one": "· {{count}} cả trận",
+    "matchInnings_other": "· {{count}} cả trận",
+    "rackLine": "Ván {{n}} · {{breaker}} phá",
+    "turnOver": "Hết lượt {{name}}",
+    "nextUp": "Tiếp theo: {{name}}",
+    "defShotsThisRack_one": "{{count}} cú phòng thủ",
+    "defShotsThisRack_other": "{{count}} cú phòng thủ",
+    "gameOver": "Kết thúc ván",
+    "undo": {
+      "turnOver": "Quay lại lượt của {{name}}",
+      "defensiveShot": "Bỏ cú phòng thủ vừa ghi",
+      "timeout": "Bỏ lần hội ý vừa ghi",
+      "lag": "Bỏ kết quả lag",
+      "rack": "Bỏ ván {{n}}",
+      "rackStart": "Bỏ bắt đầu ván",
+      "none": "Không có gì để hoàn tác"
+    },
+    "prelag": {
+      "title": "Chưa có ván nào",
+      "body": "Các ván hiện ở đây khi đã có kết quả lag và cú phá đầu tiên.",
+      "selectLag": "Chọn người thắng lag"
+    },
+    "lag": {
+      "title": "Ai thắng lag?",
+      "description": "Người thắng lag phá ván 1.",
+      "legend": "Người thắng lag",
+      "option": "{{team}} · SL{{sl}}",
+      "start": "Bắt đầu trận"
+    },
+    "outcome": {
+      "MAKE_8": "Đưa bi 8 vào lỗ",
+      "BREAK_AND_RUN": "Phá và dọn bàn",
+      "EIGHT_ON_BREAK": "Bi 8 vào khi phá",
+      "EARLY_8": "Bi 8 vào sớm",
+      "SCRATCH_ON_8": "Bi cái vào lỗ khi đánh bi 8",
+      "WRONG_POCKET_8": "Bi 8 vào sai lỗ"
+    },
+    "gameOverSheet": {
+      "description": "Ván {{n}} · {{name}} đang đánh",
+      "winsRack": "{{name}} thắng ván",
+      "foul": "{{name}}: {{outcome}}",
+      "firstTurnOnly": "Chỉ trong lượt đầu của người phá",
+      "movesTo": "{{name}} lên {{games}}/{{race}}.",
+      "onHill": "{{name}} lên {{games}}/{{race}}, chỉ còn một ván.",
+      "winsMatch": "{{name}} thắng trận {{games}}–{{other}}.",
+      "save": "Lưu ván"
+    },
+    "racks": {
+      "count_one": "{{count}} ván · {{innings}} lượt cơ",
+      "count_other": "{{count}} ván · {{innings}} lượt cơ",
+      "hillHill": "Cùng chờ",
+      "rack": "Ván",
+      "won": "{{name}} thắng",
+      "line": "{{innings}} lượt · PT {{home}}–{{away}}",
+      "startRack": "Bắt đầu ván {{n}} · {{name}} phá"
+    },
+    "done": {
+      "badge": "Kết thúc trận",
+      "title": "{{name}} thắng {{games}}–{{other}}",
+      "points_one": "{{count}} điểm",
+      "points_other": "{{count}} điểm",
+      "whyShutout": "Trắng: {{loser}} không thắng ván nào, nên {{winner}} được 3 điểm.",
+      "whyHill": "{{loser}} đạt {{games}}/{{race}}, nên cả hai đều có điểm.",
+      "whyPlain": "{{loser}} thắng {{games}} ván nhưng chưa tới ván chờ, nên 2–0.",
+      "innings": "Lượt cơ",
+      "defShots": "Cú phòng thủ",
+      "accolades": "Thành tích",
+      "noAccolades": "Không có",
+      "confirm": "Xác nhận kết quả"
+    },
+    "reset": {
+      "action": "Đặt lại trận",
+      "title": "Đặt lại trận này?",
+      "description": "Mọi ván sẽ bị xoá và trận bắt đầu lại từ lag, với cùng người chơi.",
+      "confirm": "Đặt lại trận"
+    }
   },
   "verify": {
     "title": "Xác minh"

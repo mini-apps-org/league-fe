@@ -204,7 +204,32 @@
     "teamFirst": "{{team}} puts up first",
     "notFlippedTitle": "The coin hasn't been flipped",
     "notFlippedBody": "Flip the coin on the night page to decide who puts up first.",
-    "backToNight": "Back to the night"
+    "backToNight": "Back to the night",
+    "playedMatch": "Played Match {{orders}}",
+    "shortTitle": "No fresh players left",
+    "shortBody": "Everyone who hasn't played tonight is used up or would break 23. A player who already played can play twice, or the team forfeits this match.",
+    "step": "Step {{n}} of 2",
+    "firstPicks": "{{team}} puts up",
+    "secondPicks": "{{team}} answers",
+    "teamPutUp": "{{team}} put up",
+    "changePick": "Change",
+    "race": "Race {{home}}–{{away}}",
+    "raceTo": "Race to {{race}}",
+    "next": "Next: {{team}}",
+    "cancel": "Cancel put-up",
+    "doneTitle": "Match {{n}} is put up",
+    "nextMatch": "Put up Match {{n}}",
+    "earlierFirstTitle": "Put up Match {{n}} first",
+    "earlierFirstBody": "Matches are put up in order.",
+    "lockedTitle": "{{name}} is putting up",
+    "lockedBody": "Put-up for Match {{n}} is locked on their phone. This page updates by itself.",
+    "startTitle": "Ready to put up Match {{n}}",
+    "startBody": "One phone puts up both players. Other phones wait until you confirm or cancel.",
+    "start": "Start put-up",
+    "scoreMatch": "Score Match {{n}}",
+    "waitingResults": "Waiting for {{teams}} to send Match {{n}}'s result.",
+    "waitingResultsTitle": "Waiting for Match {{n}}'s results",
+    "waitingResultsBody": "Match {{n}} is put up once both teams have sent their result."
   },
   "result": {
     "ofRace": "/ {{race}}",
@@ -235,7 +260,109 @@
     "title": "Session League"
   },
   "liveScoring": {
-    "title": "Live Scoring"
+    "title": "Live Scoring",
+    "teams": "{{home}} vs {{away}}",
+    "scoringFor": "Scoring for {{team}}",
+    "resubmitNote": "Your team already sent this result. Sending again replaces it.",
+    "sent": "Match {{n}} result sent",
+    "backToPutUp": "Back to put-up",
+    "notPutUpTitle": "Match {{n}} isn't put up yet",
+    "notPutUpBody": "Put up both players first, then score the match.",
+    "notPlayerTitle": "Only the two teams score",
+    "notPlayerBody": "You're not on either roster of this team match.",
+    "raceLine": "8-Ball · race {{home}} to {{away}}",
+    "saveFailed": "That tap couldn't be saved on this phone. Try again.",
+    "playerCard": "{{name}}",
+    "skillLevel": "SL{{sl}}",
+    "ofRaceGames": "/{{race}} games",
+    "defShotsInMatch_one": "{{count}} defensive shot in the match",
+    "defShotsInMatch_other": "{{count}} defensive shots in the match",
+    "timeoutsLeft_one": "{{count}} time-out left",
+    "timeoutsLeft_other": "{{count}} time-outs left",
+    "badge": {
+      "LAG": "LAG",
+      "BREAK": "BREAK",
+      "HILL": "HILL",
+      "WINNER": "WINNER"
+    },
+    "rackInnings_one": "{{count}} inning this rack",
+    "rackInnings_other": "{{count}} innings this rack",
+    "matchInnings_one": "· {{count}} in match",
+    "matchInnings_other": "· {{count}} in match",
+    "rackLine": "Rack {{n}} · {{breaker}} broke",
+    "turnOver": "{{name}}’s turn over",
+    "nextUp": "Next up: {{name}}",
+    "defShotsThisRack_one": "{{count}} defensive shot",
+    "defShotsThisRack_other": "{{count}} defensive shots",
+    "gameOver": "Game over",
+    "undo": {
+      "turnOver": "Go back to {{name}}’s turn",
+      "defensiveShot": "Undo the defensive shot",
+      "timeout": "Undo the time-out",
+      "lag": "Undo the lag",
+      "rack": "Undo rack {{n}}",
+      "rackStart": "Undo starting the rack",
+      "none": "Nothing to undo"
+    },
+    "prelag": {
+      "title": "No racks yet",
+      "body": "Racks show here once the lag is in and the first break is made.",
+      "selectLag": "Select lag winner"
+    },
+    "lag": {
+      "title": "Who won the lag?",
+      "description": "The lag winner breaks rack 1.",
+      "legend": "Lag winner",
+      "option": "{{team}} · SL{{sl}}",
+      "start": "Start match"
+    },
+    "outcome": {
+      "MAKE_8": "Make 8 ball",
+      "BREAK_AND_RUN": "Break and run",
+      "EIGHT_ON_BREAK": "8 on the break",
+      "EARLY_8": "8 ball early",
+      "SCRATCH_ON_8": "Scratch on the 8",
+      "WRONG_POCKET_8": "8 ball in the wrong pocket"
+    },
+    "gameOverSheet": {
+      "description": "Rack {{n}} · {{name}} was shooting",
+      "winsRack": "{{name}} wins the rack",
+      "foul": "{{name}}: {{outcome}}",
+      "firstTurnOnly": "Only while the breaker’s first turn is going",
+      "movesTo": "{{name}} moves to {{games}} of {{race}}.",
+      "onHill": "{{name}} moves to {{games}} of {{race}} and is on the hill.",
+      "winsMatch": "{{name}} wins the match {{games}}–{{other}}.",
+      "save": "Save rack"
+    },
+    "racks": {
+      "count_one": "{{count}} rack · {{innings}} innings",
+      "count_other": "{{count}} racks · {{innings}} innings",
+      "hillHill": "Hill–hill",
+      "rack": "Rack",
+      "won": "{{name}} won",
+      "line": "{{innings}} inn · DS {{home}}–{{away}}",
+      "startRack": "Start rack {{n}} · {{name}} breaks"
+    },
+    "done": {
+      "badge": "Match complete",
+      "title": "{{name}} wins {{games}}–{{other}}",
+      "points_one": "{{count}} pt",
+      "points_other": "{{count}} pts",
+      "whyShutout": "Shutout: {{loser}} won no racks, so {{winner}} takes 3.",
+      "whyHill": "Hill: {{loser}} reached {{games}} of {{race}}, so both players score.",
+      "whyPlain": "{{loser}} won {{games}} but didn’t reach the hill, so it’s 2–0.",
+      "innings": "Innings",
+      "defShots": "Defensive shots",
+      "accolades": "Accolades",
+      "noAccolades": "None",
+      "confirm": "Confirm result"
+    },
+    "reset": {
+      "action": "Reset match",
+      "title": "Reset this match?",
+      "description": "Every rack is cleared and the match starts again from the lag, with the same players.",
+      "confirm": "Reset match"
+    }
   },
   "verify": {
     "title": "Verification"

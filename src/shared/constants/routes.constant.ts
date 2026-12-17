@@ -7,7 +7,7 @@ export const ROUTES = {
   PROFILE: '/profile',
   TEAM_MATCH: '/matches/:id',
   TEAM_MATCH_PUT_UP: '/matches/:id/put-up',
-  TEAM_MATCH_LIVE: '/matches/:id/live',
+  TEAM_MATCH_LIVE: '/matches/:id/live/:order',
   TEAM_MATCH_VERIFY: '/matches/:id/verify',
   TEAM_ROSTER: '/teams/:id/roster',
   TEAM_SETTINGS: '/teams/:id/settings',

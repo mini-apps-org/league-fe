@@ -1,14 +1,166 @@
 import { useTranslation } from 'react-i18next';
+import { generatePath, Link, useNavigate, useParams } from 'react-router';
 
+import { ArrowLeft, Search, TriangleAlert, Users } from '@/components/icons';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useIsSuperAdmin } from '@/modules/auth';
+import type { MatchSide } from '@/modules/match';
+import {
+  getMatchOrder,
+  getMatchSetup,
+  getPlayerMatch,
+  getPutUpPath,
+  getTeamNameBySide,
+  isMissingTeamMatch,
+  LiveScorekeeper,
+  useTeamMatch,
+} from '@/modules/match';
 import { PageTitle } from '@/shared/components/PageTitle';
+import { StateCard } from '@/shared/components/StateCard';
+import { ROUTES } from '@/shared/constants';
 
+const LAST_MATCH_ORDER = 5;
+
+// One team scores Match `order` rack by rack on its own phone and sends its result, then goes
+// back to put-up for the next match, which opens once both teams' results are in.
 export const TeamMatchLivePage = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { id: teamMatchId = '', order } = useParams();
+  const isSuperAdmin = useIsSuperAdmin();
+  const matchOrder = getMatchOrder(order ?? null);
+  const teamMatchQuery = useTeamMatch(teamMatchId);
+  const putUpPath = getPutUpPath(teamMatchId, matchOrder);
+  const nightPath = generatePath(ROUTES.TEAM_MATCH, { id: teamMatchId });
+
+  const backToPutUp = (
+    <Button asChild variant="outline" className="self-start">
+      <Link to={putUpPath}>
+        <ArrowLeft aria-hidden />
+        {t('liveScoring.backToPutUp')}
+      </Link>
+    </Button>
+  );
+
+  if (teamMatchQuery.isPending) {
+    return (
+      <div className="mx-auto flex w-full max-w-md flex-col gap-4" aria-busy>
+        <Skeleton className="h-12 w-48" />
+        <Skeleton className="h-40 w-full" />
+        <Skeleton className="h-60 w-full" />
+      </div>
+    );
+  }
+
+  if (teamMatchQuery.isError && isMissingTeamMatch(teamMatchQuery.error)) {
+    return (
+      <div className="flex flex-col gap-5">
+        <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
+        <StateCard
+          icon={Search}
+          title={t('match.night.notFoundTitle')}
+          body={t('match.night.notFoundBody')}
+          action={
+            <Button asChild variant="outline">
+              <Link to={ROUTES.HOME}>
+                <ArrowLeft aria-hidden />
+                {t('match.night.backToSchedule')}
+              </Link>
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
+
+  if (teamMatchQuery.isError) {
+    return (
+      <div className="flex flex-col gap-5">
+        <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
+        <StateCard
+          icon={TriangleAlert}
+          tone="destructive"
+          title={t('match.night.errorTitle')}
+          body={t('match.night.errorBody')}
+          action={
+            <Button
+              variant="outline"
+              onClick={async () => {
+                await teamMatchQuery.refetch();
+              }}
+            >
+              {t('common.retry')}
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
+
+  const teamMatch = teamMatchQuery.data;
+  const playerMatch = getPlayerMatch(teamMatch, matchOrder);
+  const setup = playerMatch === null ? null : getMatchSetup(playerMatch);
+  // A SUPER_ADMIN on neither roster scores as home; league-be still takes the team from the
+  // caller's roster, so their Confirm is refused.
+  const viewerSide: MatchSide | null = teamMatch.viewer_side ?? (isSuperAdmin ? 'HOME' : null);
+
+  const handleSubmitted = async () => {
+    await navigate(
+      matchOrder < LAST_MATCH_ORDER ? getPutUpPath(teamMatchId, matchOrder + 1) : nightPath,
+    );
+  };
+
+  let content = null;
+
+  if (playerMatch === null || setup === null) {
+    content = (
+      <StateCard
+        icon={Users}
+        title={t('liveScoring.notPutUpTitle', { n: matchOrder })}
+        body={t('liveScoring.notPutUpBody')}
+      />
+    );
+  } else if (viewerSide === null) {
+    content = (
+      <StateCard
+        icon={Users}
+        title={t('liveScoring.notPlayerTitle')}
+        body={t('liveScoring.notPlayerBody')}
+      />
+    );
+  } else {
+    content = (
+      <LiveScorekeeper
+        teamMatch={teamMatch}
+        playerMatch={playerMatch}
+        setup={setup}
+        viewerSide={viewerSide}
+        onSubmitted={handleSubmitted}
+      />
+    );
+  }
 
   return (
-    <div className="flex flex-col gap-5">
-      <PageTitle>{t('liveScoring.title')}</PageTitle>
-      <p className="text-sm text-muted-foreground">{t('common.comingSoon')}</p>
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
+      <div className="flex flex-col gap-1">
+        <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
+        <p className="text-sm text-muted-foreground">
+          {setup === null
+            ? t('liveScoring.teams', {
+                home: teamMatch.home_team_name,
+                away: teamMatch.away_team_name,
+              })
+            : t('liveScoring.raceLine', { home: setup.races.HOME, away: setup.races.AWAY })}
+        </p>
+        {viewerSide !== null && (
+          <p className="text-sm font-semibold text-primary">
+            {t('liveScoring.scoringFor', { team: getTeamNameBySide(teamMatch, viewerSide) })}
+          </p>
+        )}
+      </div>
+      {content}
+      {backToPutUp}
     </div>
   );
 };

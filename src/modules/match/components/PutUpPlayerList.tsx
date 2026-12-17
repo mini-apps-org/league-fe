@@ -1,0 +1,116 @@
+import { cn } from 'cn';
+import { useTranslation } from 'react-i18next';
+
+import { Check, Info } from '@/components/icons';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { ErrorBanner } from '@/shared/components/ErrorBanner';
+import { SkillLevelSquare } from '@/shared/components/SkillLevelSquare';
+import { STATUS_TONE_STYLE } from '@/shared/utils/status-colors';
+
+import { usePutUpCandidates } from '../services/match.hook';
+import type { PutUpCandidate } from '../services/match.type';
+import { isPutUpPlayable } from '../utils/team-match';
+
+interface PutUpPlayerListProps {
+  teamMatchId: string;
+  teamId: string;
+  selectedPlayerId: string | null;
+  onSelect: (candidate: PutUpCandidate) => void;
+}
+
+// One team's roster for its next put-up. A player who already played tonight is disabled
+// while the team has a fresh player; league-be checks that again, and the skill level cap,
+// on Confirm.
+export const PutUpPlayerList = ({
+  teamMatchId,
+  teamId,
+  selectedPlayerId,
+  onSelect,
+}: PutUpPlayerListProps) => {
+  const { t } = useTranslation();
+  const candidatesQuery = usePutUpCandidates(teamMatchId, teamId);
+
+  if (candidatesQuery.isPending) {
+    return (
+      <div className="flex flex-col gap-2" aria-busy>
+        <Skeleton className="h-15 w-full" />
+        <Skeleton className="h-15 w-full" />
+        <Skeleton className="h-15 w-full" />
+      </div>
+    );
+  }
+
+  if (candidatesQuery.isError) {
+    return (
+      <ErrorBanner
+        error={candidatesQuery.error}
+        onRetry={async () => {
+          await candidatesQuery.refetch();
+        }}
+      />
+    );
+  }
+
+  const { candidates, is_short_of_players: isShortOfPlayers } = candidatesQuery.data;
+
+  if (candidates.length === 0) {
+    return (
+      <div className="flex flex-col gap-1 rounded-card border border-line p-4">
+        <p className="font-medium">{t('roster.emptyTitle')}</p>
+        <p className="text-sm text-muted-foreground">{t('roster.emptyBody')}</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-3">
+      {isShortOfPlayers && (
+        <Alert>
+          <Info aria-hidden />
+          <AlertTitle>{t('putUp.shortTitle')}</AlertTitle>
+          <AlertDescription>{t('putUp.shortBody')}</AlertDescription>
+        </Alert>
+      )}
+      <ul className="overflow-hidden rounded-card border border-line">
+        {candidates.map((candidate) => {
+          const isSelected = candidate.player_id === selectedPlayerId;
+
+          return (
+            <li key={candidate.player_id} className="border-b border-line last:border-b-0">
+              <button
+                type="button"
+                aria-pressed={isSelected}
+                disabled={!isPutUpPlayable(candidate, isShortOfPlayers)}
+                className={cn(
+                  'flex min-h-15 w-full items-center gap-3 py-2 pr-4 pl-3 text-left disabled:cursor-not-allowed disabled:text-muted-foreground',
+                  isSelected && 'bg-primary-soft',
+                )}
+                onClick={() => {
+                  onSelect(candidate);
+                }}
+              >
+                <SkillLevelSquare skillLevel={candidate.skill_level} />
+                <span className="flex min-w-0 flex-1 flex-col gap-px">
+                  <span className="truncate font-medium">{candidate.full_name}</span>
+                  <span className="tabular text-[13px] text-muted-foreground">
+                    {candidate.member_id}
+                  </span>
+                </span>
+                {candidate.played_match_orders.length > 0 && (
+                  <Badge variant="secondary" className={STATUS_TONE_STYLE.progress.className}>
+                    {t('putUp.playedMatch', {
+                      orders: candidate.played_match_orders.join(', '),
+                    })}
+                  </Badge>
+                )}
+                {isSelected && <Check className="size-5 shrink-0 text-primary" aria-hidden />}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+};

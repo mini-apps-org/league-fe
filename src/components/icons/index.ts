@@ -40,6 +40,7 @@ export {
   TriangleAlert,
   Trophy,
   Underline,
+  Undo2,
   UserMinus,
   UserPlus,
   Users,

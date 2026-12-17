@@ -1,0 +1,42 @@
+import { IndexedDBStorage } from '@/shared/services/storage.indexed-db';
+import { LocalStorage } from '@/shared/services/storage.local';
+import type { KeyValueStorage } from '@/shared/services/storage.type';
+
+import type { ScoreEvent } from './compute-match';
+
+const DRAFT_DB_NAME = 'league-scorekeeper';
+// The store the drafts were written to before the store name became a parameter.
+const DRAFT_STORE_NAME = 'keyval';
+
+// IndexedDB holds the drafts. A browser without it keeps them in localStorage instead.
+const draftStorage: KeyValueStorage = IndexedDBStorage.isSupported()
+  ? new IndexedDBStorage(DRAFT_DB_NAME, DRAFT_STORE_NAME)
+  : new LocalStorage(DRAFT_DB_NAME);
+
+// TODO vincent: Will refactor later...
+// One draft per player match per team: each team scores the same match on its own phone.
+export const getDraftKey = (teamMatchId: string, teamId: string, matchOrder: number): string => {
+  return `scorekeeper:v1:${teamMatchId}:${teamId}:${matchOrder}`;
+};
+
+export const readDraft = async (key: string): Promise<ScoreEvent[]> => {
+  const events = await draftStorage.get<ScoreEvent[]>(key);
+
+  return events ?? [];
+};
+
+export const writeDraft = async (key: string, events: ScoreEvent[]): Promise<void> => {
+  await draftStorage.set(key, events);
+};
+
+export const deleteDraft = async (key: string): Promise<void> => {
+  await draftStorage.remove(key);
+};
+
+// Asks the browser not to evict the drafts under storage pressure. It may say no; the drafts
+// are still kept, only less firmly.
+export const persistDraftStorage = async (): Promise<void> => {
+  if (typeof navigator.storage?.persist === 'function') {
+    await navigator.storage.persist();
+  }
+};
