@@ -4,24 +4,24 @@ The installable web app (PWA) for running an 8-ball league night: put up players
 and submit the night. It is a phone-first, static single-page app with English and Vietnamese
 copy. All data and sign-in come from a separate backend, `league-be`.
 
-> **Current state:** only the sign-in flow is live. The app has Google sign-in, the session gate,
-> member linking and the public rules and privacy pages. The league screens (schedule, match,
-> put-up, results, admin) are parked in [`_parked/`](_parked/RESTORE.md) until login is stable.
-> `/onboarding` cannot complete yet, because its backend endpoints are parked too.
+The app covers Google sign-in, the schedule and standings, team matches (put-up, live scoring and
+verification), captain screens for rosters and team settings, and super-admin screens for
+players, sessions, teams, divisions, fees and the audit log.
 
 ## Tech stack
 
-| Area         | Tools                                                                |
-| ------------ | -------------------------------------------------------------------- |
-| App          | React 19, TypeScript 6 (strict), React Router 7                      |
-| Build        | Vite 8                                                               |
-| Styling      | Tailwind CSS 4, shadcn (radix-nova) on Radix UI, lucide-react, Inter |
-| Server state | TanStack Query 5, axios                                              |
-| Translations | i18next, react-i18next (`en`, `vi`)                                  |
-| UI extras    | next-themes (light and dark), sonner (toasts), vaul (drawers)        |
-| Tests        | Vitest, Testing Library, MSW, jsdom                                  |
-| Code quality | ESLint, Prettier, husky, lint-staged, commitlint                     |
-| Hosting      | Vercel (static build), deployed by GitHub Actions                    |
+| Area         | Tools                                                                         |
+| ------------ | ----------------------------------------------------------------------------- |
+| App          | React 19, TypeScript 6 (strict), React Router 7                               |
+| Build        | Vite 8                                                                        |
+| Styling      | Tailwind CSS 4, shadcn (radix-nova) on Radix UI, lucide-react, Be Vietnam Pro |
+| Server state | TanStack Query 5, axios                                                       |
+| Forms        | react-hook-form, Zod                                                          |
+| Translations | i18next, react-i18next (`en`, `vi`)                                           |
+| UI extras    | next-themes (light and dark), sonner (toasts), vaul (drawers)                 |
+| Tests        | Vitest, Testing Library, MSW, jsdom                                           |
+| Code quality | ESLint, Prettier, husky, lint-staged, commitlint                              |
+| Hosting      | Vercel (static build), deployed by GitHub Actions                             |
 
 ## Getting started
 
@@ -62,20 +62,21 @@ choosing another one if 5174 is taken. `league-be` allows exactly one CORS origi
 league-fe/
 ├── .github/workflows/     CI (ci.yaml) and production deploy (cd.yaml)
 ├── .husky/                Git hooks
-├── _parked/               League screens waiting to be restored; not compiled or linted
-├── plans/                 Dated feature plans: YYYYMMDD-name/plan-N-*.md
+├── plans/                 Dated feature plans: YYYYMMDD[-HHMM]-name/
 ├── public/                Manifest, icons and service worker, served as they are
 ├── src/
 │   ├── app/               App component, providers, locales (en, vi), styles/index.css tokens
 │   ├── components/
 │   │   ├── icons/         Every icon, from lucide plus custom marks
 │   │   └── ui/            Owned by the shadcn CLI; do not edit by hand
+│   ├── docs/              Conventions and design system: README_<TOPIC>.md
 │   ├── modules/           One folder per domain: auth, division, match, player, session, team
 │   │   └── <domain>/      services/ (api, endpoint, type, hook), components/, hooks/, utils/,
 │   │                      index.ts (the only import path for other modules and pages)
 │   ├── pages/             Route screens (<name>.page.tsx), layout/ and router.tsx
-│   ├── shared/            Domain-free code: components, hooks, utils, constants, configs,
-│   │                      services (BaseAPI), types (errors.ts mirrors league-be's codes)
+│   ├── shared/            Domain-free code: components (incl. the data-table kit), hooks,
+│   │                      utils, constants, configs, services (BaseAPI),
+│   │                      types (errors.ts mirrors league-be's codes)
 │   └── main.tsx           App entry point
 ├── vercel.json            Vercel build, SPA rewrite, security and cache headers
 └── vite.config.ts         Vite config; rejects a production build without VITE_API_URL
@@ -88,20 +89,35 @@ Requests flow in one direction: page → module hook → `queryOptions` factory 
 
 ### Routes
 
-| Path                 | Access    | Screen                   |
-| -------------------- | --------- | ------------------------ |
-| `/login`             | Public    | Google sign-in           |
-| `/rules`, `/privacy` | Public    | Legal pages              |
-| `/`                  | Signed in | Home                     |
-| `/onboarding`        | Signed in | Link account to a member |
+Paths are defined in `src/shared/constants/routes.constant.ts` and wired in
+`src/pages/router.tsx`.
+
+| Path                                           | Access                  | Screen                                 |
+| ---------------------------------------------- | ----------------------- | -------------------------------------- |
+| `/login`                                       | Public                  | Google sign-in                         |
+| `/rules`, `/privacy`                           | Public                  | Legal pages                            |
+| `/`                                            | Signed in               | Schedule                               |
+| `/standings`, `/profile`                       | Signed in               | Standings, profile                     |
+| `/matches/:id` (`/put-up`, `/live`, `/verify`) | `match.read` permission | Team match, put-up, scoring, verifying |
+| `/teams/:id/roster`, `/teams/:id/settings`     | Captain or super admin  | Roster, team settings                  |
+| `/teams/:id/members/:memberId/session`         | Captain or super admin  | A member's session                     |
+| `/admin/players`, `/admin/players/:id`         | Super admin             | Players                                |
+| `/admin/sessions/…` (detail, match detail)     | Super admin             | Sessions                               |
+| `/admin/teams`, `/admin/teams/:id`             | Super admin             | Teams                                  |
+| `/admin/divisions`, `/admin/divisions/:id`     | Super admin             | Divisions                              |
+| `/admin/fees`, `/admin/audit`                  | Super admin             | Fees, audit log                        |
+
+Any other path renders the not-found page.
 
 ### Authentication
 
 - The session is the HttpOnly `sid` cookie, so the app can't read it. To find out whether someone
   is signed in, it calls `GET /api/v1/me`.
-- Mutating requests copy the `csrf` cookie (`__Host-csrf` in production) into the `X-CSRF-Token`
-  header.
+- Mutating requests copy the `csrf` cookie (`__Secure-csrf` in production) into the
+  `X-CSRF-Token` header.
 - There is no token refresh. Any 401 sends the user back to `/login`.
+- Screens are gated by role (`RequireRole`) or permission (`RequirePermission`) from
+  `@/modules/auth`.
 - Google sign-in is a full-page link to the backend, never an XHR request.
 
 ### Errors
@@ -118,7 +134,8 @@ signed-in page to the next person. There is no offline mode.
 
 ## Contributing
 
-Run `pnpm lint`, `pnpm typecheck` and `pnpm test` before opening a pull request. The git hooks
+Run `pnpm format:check`, `pnpm lint`, `pnpm typecheck` and `pnpm test` before opening a pull
+request. The git hooks
 also check your work, and they should not be bypassed with `--no-verify`:
 
 | Hook         | Runs                                                     |
@@ -185,7 +202,8 @@ These steps are only needed for a new Vercel project or repository.
 5. Configure `league-be`:
    - Set `FRONTEND_URL` to the deployed frontend origin. If it doesn't match exactly, the deployed
      app fails with CORS errors that can look like frontend bugs.
-   - Set `APP_ENV` to production, which adds the `__Host-` prefix and `Secure` to its cookies.
+   - Set `APP_ENV` to production, which marks its cookies `Secure` and adds the `__Host-` prefix
+     (or `__Secure-` for cookies with a Domain or path, such as `__Secure-csrf`).
 
 ### Checking a release
 
@@ -207,7 +225,7 @@ vercel rollback
 
 ## Further reading
 
-- [`_parked/RESTORE.md`](_parked/RESTORE.md): how to bring the league screens back
+- [`src/docs/`](src/docs/): source structure, auth model, design system and colour model
 - [`plans/`](plans/): feature plans and the UI spec
 - [`CHANGELOG.md`](CHANGELOG.md): notable changes by date
 - [`CLAUDE.md`](CLAUDE.md) and [`.claude/rules/`](.claude/rules/): detailed project conventions
