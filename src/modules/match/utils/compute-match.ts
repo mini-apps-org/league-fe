@@ -224,7 +224,7 @@ const getEffectiveEvents = (events: ScoreEvent[]): ScoreEvent[] => {
     }
 
     const last = effective.at(-1);
-    if (last !== undefined && last.type !== 'MATCH_RESET') {
+    if (last && last.type !== 'MATCH_RESET') {
       effective.pop();
     }
   });

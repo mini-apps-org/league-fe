@@ -28,7 +28,7 @@ export const getMatchOrder = (param: string | null): number => {
 export const getFirstPutUpSide = (teamMatch: TeamMatch, order: number): MatchSide | null => {
   const putUpOrder = teamMatch.put_up_order;
 
-  if (putUpOrder === null) {
+  if (!putUpOrder) {
     return null;
   }
 
@@ -63,7 +63,7 @@ export const getPlayerMatch = (teamMatch: TeamMatch, order: number): PlayerMatch
 // The first match not put up yet; matches are put up in order. null once all five are.
 export const getNextPutUpOrder = (teamMatch: TeamMatch): number | null => {
   for (let order = FIRST_MATCH_ORDER; order <= LAST_MATCH_ORDER; order++) {
-    if (getPlayerMatch(teamMatch, order) === null) {
+    if (!getPlayerMatch(teamMatch, order)) {
       return order;
     }
   }
@@ -96,7 +96,7 @@ export const getPutUpWait = (teamMatch: TeamMatch, order: number): PutUpWait | n
   for (let earlierOrder = FIRST_MATCH_ORDER; earlierOrder < order; earlierOrder++) {
     const playerMatch = getPlayerMatch(teamMatch, earlierOrder);
 
-    if (playerMatch === null) {
+    if (!playerMatch) {
       return { reason: 'EARLIER_NOT_PUT_UP', order: earlierOrder };
     }
 

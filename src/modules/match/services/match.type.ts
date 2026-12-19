@@ -132,6 +132,67 @@ export interface SubmitPlayerMatchResultInput {
   innings: number;
   home_def_shots: number;
   away_def_shots: number;
+  // The version this phone scores with, from the claim or the take-over. A stale one is 409004.
+  scorekeeper_version: number;
+}
+
+export type TakeoverRequestStatus =
+  'PENDING' | 'RELEASED' | 'DECLINED' | 'AUTO_GRANTED' | 'CANCELLED';
+
+export type TakeoverDecision = 'RELEASE' | 'DECLINE' | 'CANCEL' | 'HANDOFF_RECEIVED';
+
+export interface PendingTakeover {
+  id: string;
+  requested_by: string;
+  requested_by_name: string;
+  from_version: number;
+  expires_at: string;
+}
+
+// Who scores one player match for the caller's team. Every scorekeeper field is null while
+// nobody has claimed it.
+export interface Scorekeeper {
+  match_order: number;
+  scorekeeper_user_id: string | null;
+  scorekeeper_name: string | null;
+  version: number | null;
+  claimed_at: string | null;
+  last_seen_at: string | null;
+  pending_takeover: PendingTakeover | null;
+}
+
+export interface ScorekeeperList {
+  team_id: string;
+  // league-be's clock: count down from expires_at - server_time, not from the phone's clock.
+  server_time: string;
+  scorekeepers: Scorekeeper[];
+}
+
+export interface TakeoverRequest {
+  id: string;
+  match_order: number;
+  requested_by: string;
+  requested_by_name: string;
+  from_version: number;
+  status: TakeoverRequestStatus;
+  expires_at: string;
+  resolved_by: string | null;
+  resolved_at: string | null;
+  created_at: string;
+  // The match's version now; after RELEASED or AUTO_GRANTED the requester scores with it.
+  scorekeeper_version: number | null;
+  // Sent only to the requester, while RELEASED and not yet received.
+  handoff_draft: unknown;
+  handoff_schema_version: number | null;
+  handoff_delivered_at: string | null;
+  server_time: string;
+}
+
+export interface UpdateTakeoverRequestInput {
+  decision: TakeoverDecision;
+  // RELEASE only.
+  draft?: object;
+  schema_version?: number;
 }
 
 export interface PutUpPlayerMatchInput {

@@ -133,7 +133,7 @@ export const usePutUpPlayerMatch = (): UseMutationResult<
       const teamMatchKey = matchQueries.teamMatch(teamMatchId).queryKey;
 
       queryClient.setQueryData(teamMatchKey, (teamMatch) => {
-        if (teamMatch === undefined) {
+        if (!teamMatch) {
           return teamMatch;
         }
 

@@ -39,7 +39,46 @@ export function getInitials(name: string): string {
   `const pick = <T,>(items: T[]) => { ... }`.
 - Function overloads are the only exception: they need `function` declarations.
 
-## 2. Apply the rules consistently
+## 2. Check for `null` and `undefined` with `!`
+
+Test an object, array or function value, or a union of non-empty string literals
+(`'HOME' | 'AWAY'`), for "missing" with `!value` (or `value` for "present"), not
+`value === null`, `value === undefined` or `value == null`.
+
+Prefer:
+
+```ts
+if (!ownTakeover) {
+  return;
+}
+
+if (!scorekeeperList || isMePending) {
+  return { status: 'LOADING' };
+}
+```
+
+Avoid:
+
+```ts
+if (ownTakeover === null) {
+  return;
+}
+
+if (scorekeeperList === undefined || isMePending) {
+  return { status: 'LOADING' };
+}
+```
+
+- `!value` is also true for `0`, `''`, `NaN` and `false`. When the type can hold a number, a
+  plain `string` or a boolean, keep the explicit check: `version != null` keeps a version of
+  `0`, `!version` drops it. A union of string literals never holds `''`, so `!winner` is safe for
+  a `MatchSide | null`.
+- Where the result must be a `boolean` (an `is*` variable or field, a type guard), write
+  `!!value`: `value && …` would type it as the object.
+- Keep `=== null` or `=== undefined` when the two must be told apart, e.g. `undefined` for "not
+  loaded yet" and `null` for "loaded, none".
+
+## 3. Apply the rules consistently
 
 These rules apply to all TypeScript and TSX code, including:
 
@@ -51,6 +90,6 @@ These rules apply to all TypeScript and TSX code, including:
 - Event handlers
 - Utility functions
 
-## 3. Enforcement
+## 4. Enforcement
 
-Rule 1 is checked during code review.
+Rules 1 and 2 are checked during code review.

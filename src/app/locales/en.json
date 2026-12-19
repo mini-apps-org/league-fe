@@ -46,6 +46,11 @@
     "403005": "You do not have permission to do that.",
     "404001": "That item no longer exists.",
     "409001": "That change conflicts with something that already exists.",
+    "409002": "A teammate is already scoring this match.",
+    "409003": "Nobody is scoring this match yet.",
+    "409004": "Another phone took over scoring this match.",
+    "409005": "A teammate has already asked to take over this match.",
+    "409006": "That take-over request has already ended.",
     "500001": "Something went wrong. Please try again."
   },
   "loginError": {
@@ -362,6 +367,28 @@
       "title": "Reset this match?",
       "description": "Every rack is cleared and the match starts again from the lag, with the same players.",
       "confirm": "Reset match"
+    },
+    "takeover": {
+      "scoringNow": "Scoring now: {{name}}",
+      "askTitle": "Take over scoring?",
+      "askBody": "{{name}} is scoring this match. If you take over, they’re asked to hand it to you first.",
+      "askAction": "Take over",
+      "requestingTitle": "Requesting takeover",
+      "requestingBody": "We’ve asked {{name}} to hand scoring to you. If they don’t answer, you become the scorekeeper automatically.",
+      "waiting": "Waiting…",
+      "viewOnly": "View only.",
+      "viewOnlyBody": "{{name}} keeps score now. Buttons are hidden on this phone.",
+      "releaseTitle": "{{name}} wants to keep score",
+      "releaseBody": "Hand scoring to {{name}}? Release sends them every rack so far. If you don’t answer in 20 seconds, it moves to {{name}} anyway.",
+      "seconds": "sec",
+      "secondsLeft_one": "{{count}} second left",
+      "secondsLeft_other": "{{count}} seconds left",
+      "release": "RELEASE",
+      "decline": "DECLINE",
+      "handedOver": "You keep score · all racks kept",
+      "autoGranted": "You keep score now. {{name}}’s racks didn’t arrive, so enter the racks so far.",
+      "declined": "{{name}} is still scoring.",
+      "badDraft": "The racks that arrived couldn’t be read. Enter the racks so far."
     }
   },
   "verify": {

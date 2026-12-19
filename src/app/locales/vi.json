@@ -46,6 +46,11 @@
     "403005": "Bạn không có quyền thực hiện thao tác này.",
     "404001": "Nội dung này không còn tồn tại.",
     "409001": "Thay đổi này xung đột với dữ liệu đã tồn tại.",
+    "409002": "Một đồng đội đang ghi điểm trận này.",
+    "409003": "Chưa có ai ghi điểm trận này.",
+    "409004": "Một điện thoại khác đã nhận ghi điểm trận này.",
+    "409005": "Một đồng đội đã xin nhận ghi điểm trận này.",
+    "409006": "Yêu cầu nhận ghi điểm này đã kết thúc.",
     "500001": "Đã xảy ra lỗi. Vui lòng thử lại."
   },
   "loginError": {
@@ -362,6 +367,28 @@
       "title": "Đặt lại trận này?",
       "description": "Mọi ván sẽ bị xoá và trận bắt đầu lại từ lag, với cùng người chơi.",
       "confirm": "Đặt lại trận"
+    },
+    "takeover": {
+      "scoringNow": "Đang ghi điểm: {{name}}",
+      "askTitle": "Nhận ghi điểm?",
+      "askBody": "{{name}} đang ghi điểm trận này. Nếu bạn nhận ghi điểm, họ sẽ được hỏi để chuyển cho bạn trước.",
+      "askAction": "Nhận ghi điểm",
+      "requestingTitle": "Đang xin nhận ghi điểm",
+      "requestingBody": "Chúng tôi đã hỏi {{name}} chuyển việc ghi điểm cho bạn. Nếu họ không trả lời, bạn sẽ tự động trở thành người ghi điểm.",
+      "waiting": "Đang chờ…",
+      "viewOnly": "Chỉ xem.",
+      "viewOnlyBody": "{{name}} đang ghi điểm. Các nút được ẩn trên điện thoại này.",
+      "releaseTitle": "{{name}} muốn ghi điểm",
+      "releaseBody": "Chuyển việc ghi điểm cho {{name}}? Chuyển giao sẽ gửi cho họ mọi ván đến giờ. Nếu bạn không trả lời trong 20 giây, việc ghi điểm vẫn chuyển cho {{name}}.",
+      "seconds": "giây",
+      "secondsLeft_one": "Còn {{count}} giây",
+      "secondsLeft_other": "Còn {{count}} giây",
+      "release": "CHUYỂN GIAO",
+      "decline": "TỪ CHỐI",
+      "handedOver": "Bạn ghi điểm · giữ nguyên mọi ván",
+      "autoGranted": "Giờ bạn ghi điểm. Các ván của {{name}} không được chuyển đến, hãy nhập lại các ván đến giờ.",
+      "declined": "{{name}} vẫn đang ghi điểm.",
+      "badDraft": "Không đọc được các ván vừa nhận. Hãy nhập lại các ván đến giờ."
     }
   },
   "verify": {

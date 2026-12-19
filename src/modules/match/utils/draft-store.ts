@@ -33,6 +33,34 @@ export const deleteDraft = async (key: string): Promise<void> => {
   await draftStorage.remove(key);
 };
 
+// This phone's open take-over request for a draft, kept beside it so a reload in the middle
+// of a handoff still fetches the draft the scorekeeper released.
+export interface OwnTakeoverRequest {
+  id: string;
+  holderName: string;
+}
+
+const getTakeoverKey = (draftKey: string): string => {
+  return `${draftKey}:takeover`;
+};
+
+export const readOwnTakeover = async (draftKey: string): Promise<OwnTakeoverRequest | null> => {
+  const request = await draftStorage.get<OwnTakeoverRequest>(getTakeoverKey(draftKey));
+
+  return request ?? null;
+};
+
+export const writeOwnTakeover = async (
+  draftKey: string,
+  request: OwnTakeoverRequest,
+): Promise<void> => {
+  await draftStorage.set(getTakeoverKey(draftKey), request);
+};
+
+export const deleteOwnTakeover = async (draftKey: string): Promise<void> => {
+  await draftStorage.remove(getTakeoverKey(draftKey));
+};
+
 // Asks the browser not to evict the drafts under storage pressure. It may say no; the drafts
 // are still kept, only less firmly.
 export const persistDraftStorage = async (): Promise<void> => {

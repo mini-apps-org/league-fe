@@ -61,7 +61,7 @@ export const PutUpStage = ({ teamMatch, matchOrder, firstSide }: PutUpStageProps
   // Score while the viewer's team has not sent this match's result; otherwise wait for the
   // other team.
   const renderResultsAction = (pendingMatch: PlayerMatch) => {
-    if (viewerSide !== null && !isSubmittedBySide(pendingMatch, viewerSide)) {
+    if (viewerSide && !isSubmittedBySide(pendingMatch, viewerSide)) {
       return (
         <Button asChild size="lg" className="w-full">
           <Link to={getLivePath(teamMatch.id, pendingMatch.match_order)}>
@@ -96,8 +96,8 @@ export const PutUpStage = ({ teamMatch, matchOrder, firstSide }: PutUpStageProps
     }
   };
 
-  if (playerMatch !== null) {
-    const isNightReady = getPutUpWait(teamMatch, matchOrder + 1) === null;
+  if (playerMatch) {
+    const isNightReady = !getPutUpWait(teamMatch, matchOrder + 1);
 
     return (
       <div className="flex flex-col gap-3">

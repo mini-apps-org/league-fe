@@ -29,7 +29,8 @@ league-fe/
     │   │   ├── button.tsx
     │   │   └── …
     │   └── icons/
-    │       └── index.ts                Every icon: lucide re-exports + custom marks
+    │       ├── index.ts                Every icon: lucide re-exports + custom marks
+    │       └── ProgressRing.tsx        A mark drawn from props (SVG that a static file can't hold)
     │
     ├── docs/                           Conventions, structure, techniques: README_<TOPIC>.md
     │

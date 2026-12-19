@@ -1,4 +1,5 @@
 export { default as GoogleIcon } from './google.svg?react';
+export { ProgressRing } from './ProgressRing';
 export type { LucideIcon } from 'lucide-react';
 export {
   ArrowLeft,
@@ -17,6 +18,7 @@ export {
   Crown,
   Ellipsis,
   EllipsisVertical,
+  Eye,
   Funnel,
   Info,
   Italic,

@@ -59,9 +59,9 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
     }, FLIP_MS);
   };
 
-  const isFlipping = tossFace !== null;
+  const isFlipping = !!tossFace;
 
-  const winner = coinFace === null ? null : getTossWinner(call, coinFace);
+  const winner = !coinFace ? null : getTossWinner(call, coinFace);
   const showCoinFace = coinFace ?? 'HEADS';
   const restingFace = tossFace ?? showCoinFace;
 
@@ -69,7 +69,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
 
   if (isFlipping) {
     coinLabel = t('match.coin.flippingAria');
-  } else if (coinFace !== null) {
+  } else if (coinFace) {
     coinLabel = t('match.coin.shows', { coinFace: getFaceLabel(coinFace) });
   }
 
@@ -81,7 +81,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
       >
         <div className="flex flex-col gap-0.5 text-center">
           <h2 id="coin-flip-title" className="text-[17px] font-semibold">
-            {winner === null
+            {!winner
               ? t('match.coin.title')
               : t('match.coin.wonToss', {
                   coinFace: getFaceLabel(showCoinFace),
@@ -89,7 +89,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
                 })}
           </h2>
           <p className="text-[13px] text-muted-foreground">
-            {winner === null
+            {!winner
               ? t('match.coin.callHint', { team: awayName })
               : t('match.coin.called', {
                   team: awayName,
@@ -101,7 +101,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
           <TossCoin face={restingFace} label={coinLabel} isTossing={isFlipping} />
         </div>
 
-        {winner === null ? (
+        {!winner ? (
           <ToggleGroup
             type="single"
             variant="outline"
@@ -164,7 +164,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
         )}
       </section>
 
-      {winner === null ? (
+      {!winner ? (
         <Button
           type="button"
           size="lg"

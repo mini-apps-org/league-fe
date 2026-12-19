@@ -15,6 +15,8 @@ import { ScoreMatchDone } from './ScoreMatchDone';
 import { ScorePlayerCards } from './ScorePlayerCards';
 import { ScorePrelag } from './ScorePrelag';
 import { ScoreResetButton } from './ScoreResetButton';
+import { ScoreViewOnly } from './ScoreViewOnly';
+import { TakeoverReleaseDialog } from './TakeoverReleaseDialog';
 
 interface LiveScorekeeperProps {
   teamMatch: TeamMatch;
@@ -26,6 +28,7 @@ interface LiveScorekeeperProps {
 
 // One team scores one player match rack by rack on this phone: the two players, then the
 // panel for the match's phase. The logic is useLiveScorekeeper's; each panel owns its sheet.
+// While a teammate scores, this phone is view-only and can ask to take over.
 export const LiveScorekeeper = ({
   teamMatch,
   playerMatch,
@@ -57,8 +60,23 @@ export const LiveScorekeeper = ({
     );
   }
 
-  const { state, isBusy, isSubmitting, appendEvent, confirmResult } = scorekeeper;
+  const { state, control, isBusy, isSubmitting, appendEvent, confirmResult } = scorekeeper;
   const panelProps = { state, setup, names: names.players, isBusy, onEvent: appendEvent };
+
+  if (control.role === 'VIEWER') {
+    return (
+      <div className="flex flex-col gap-4">
+        <ScoreViewOnly
+          holderName={control.holderName}
+          isRequesting={control.isRequestingTakeover}
+          isBusy={control.isBusy}
+          onRequest={control.requestTakeover}
+          onCancelRequest={control.cancelTakeover}
+        />
+        <ScorePlayerCards state={state} setup={setup} names={names.players} />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -95,6 +113,21 @@ export const LiveScorekeeper = ({
       )}
 
       {state.phase !== 'PRELAG' && <ScoreResetButton isBusy={isBusy} onEvent={appendEvent} />}
+
+      {control.incomingTakeover && (
+        <TakeoverReleaseDialog
+          key={control.incomingTakeover.id}
+          request={control.incomingTakeover}
+          clockOffsetMs={control.clockOffsetMs}
+          isBusy={isBusy}
+          onRelease={async () => {
+            await control.release();
+          }}
+          onDecline={async () => {
+            await control.decline();
+          }}
+        />
+      )}
     </div>
   );
 };
