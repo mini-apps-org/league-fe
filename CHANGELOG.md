@@ -1,3 +1,15 @@
+## [TBD](https://github.com/mini-apps-org/league-fe/releases/tag/TBD) - 2026-12-XX
+
+- [#TBD](https://github.com/mini-apps-org/league-fe/pull/TBD)
+  - feat(match): put up both players of a match on one phone, while other phones see the put-up as locked
+  - feat(match): live scorekeeper at `/matches/:id/live/:order`, where each team scores its match rack by rack on its own phone
+  - feat(match): scorekeeper records who won the lag, undoes the last rack or the lag, and resets the match
+  - feat(match): score drafts are saved on the device, so a reload does not lose the racks scored so far
+  - feat(store): add `IndexedDBStorage` and `LocalStorage`, async key-value stores; `IndexedDBStorage` takes a database and a store name
+  - style(toast): centre toasts and colour them by type
+  - refactor(match): rename `getTeamName` to `getTeamNameBySide`
+  - docs(match): document the put-up workflow in `src/docs/README_PUT_UP.md`
+
 ## [0.7.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.7.0) - 2026-12-13
 
 - [#PR19](https://github.com/mini-apps-org/league-fe/pull/19)

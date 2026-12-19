@@ -1,0 +1,296 @@
+import type { MatchSide, PlayerMatch } from '../services/match.type';
+import { getOtherSide } from './coin';
+import type { RackOutcome } from './rack-outcome';
+import { BREAK_OUTCOMES, isShooterWinOutcome } from './rack-outcome';
+import { pointsFor } from './rules';
+
+// One tap on the scorekeeper, appended to the draft. The draft is this list; the screen is
+// computeMatch(events), so undo, reset and reload all replay the same list.
+export type ScoreEvent =
+  | { type: 'LAG_WON'; side: MatchSide }
+  | { type: 'TURN_OVER' }
+  | { type: 'DEFENSIVE_SHOT' }
+  | { type: 'TIMEOUT' }
+  | { type: 'RACK_WON'; outcome: RackOutcome }
+  | { type: 'RACK_STARTED' }
+  | { type: 'UNDO' }
+  | { type: 'MATCH_RESET' };
+
+export type MatchPhase = 'PRELAG' | 'LIVE' | 'BETWEEN_RACKS' | 'DONE';
+
+export type PerSide<T> = Record<MatchSide, T>;
+
+export interface MatchSetup {
+  races: PerSide<number>;
+  skillLevels: PerSide<number>;
+}
+
+export interface Rack {
+  no: number;
+  breaker: MatchSide;
+  winner: MatchSide;
+  outcome: RackOutcome;
+  innings: number;
+  defensiveShots: PerSide<number>;
+}
+
+export interface MatchState {
+  phase: MatchPhase;
+  lagWinner: MatchSide | null;
+  breaker: MatchSide;
+  shooter: MatchSide;
+  // The breaker has not turned the table over yet this rack: BR and 8OB are still possible.
+  isBreakersFirstTurn: boolean;
+  rackInnings: number;
+  matchInnings: number;
+  games: PerSide<number>;
+  defensiveShots: PerSide<number>;
+  rackDefensiveShots: PerSide<number>;
+  timeoutsLeft: PerSide<number>;
+  racks: Rack[];
+  winner: MatchSide | null;
+  points: PerSide<number> | null;
+  // The event UNDO would take back, for its label; null when there is nothing to undo.
+  lastEvent: ScoreEvent | null;
+}
+
+const LOW_SKILL_LEVEL = 3;
+
+// APA 8-Ball: skill level 3 and under get two time-outs a rack, the rest one.
+const getTimeoutsPerRack = (skillLevel: number): number => {
+  return skillLevel <= LOW_SKILL_LEVEL ? 2 : 1;
+};
+
+const zeroPerSide = (): PerSide<number> => {
+  return { HOME: 0, AWAY: 0 };
+};
+
+const getInitialState = (setup: MatchSetup): MatchState => {
+  return {
+    phase: 'PRELAG',
+    lagWinner: null,
+    breaker: 'HOME',
+    shooter: 'HOME',
+    isBreakersFirstTurn: true,
+    rackInnings: 0,
+    matchInnings: 0,
+    games: zeroPerSide(),
+    defensiveShots: zeroPerSide(),
+    rackDefensiveShots: zeroPerSide(),
+    timeoutsLeft: {
+      HOME: getTimeoutsPerRack(setup.skillLevels.HOME),
+      AWAY: getTimeoutsPerRack(setup.skillLevels.AWAY),
+    },
+    racks: [],
+    winner: null,
+    points: null,
+    lastEvent: null,
+  };
+};
+
+const startRack = (state: MatchState, setup: MatchSetup, breaker: MatchSide): MatchState => {
+  return {
+    ...state,
+    phase: 'LIVE',
+    breaker,
+    shooter: breaker,
+    isBreakersFirstTurn: true,
+    rackInnings: 0,
+    rackDefensiveShots: zeroPerSide(),
+    timeoutsLeft: {
+      HOME: getTimeoutsPerRack(setup.skillLevels.HOME),
+      AWAY: getTimeoutsPerRack(setup.skillLevels.AWAY),
+    },
+  };
+};
+
+const winRack = (state: MatchState, setup: MatchSetup, outcome: RackOutcome): MatchState => {
+  if (
+    BREAK_OUTCOMES.includes(outcome) &&
+    !(state.isBreakersFirstTurn && state.shooter === state.breaker)
+  ) {
+    return state;
+  }
+
+  const winner = isShooterWinOutcome(outcome) ? state.shooter : getOtherSide(state.shooter);
+  const games = { ...state.games, [winner]: state.games[winner] + 1 };
+  const rack: Rack = {
+    no: state.racks.length + 1,
+    breaker: state.breaker,
+    winner,
+    outcome,
+    innings: state.rackInnings,
+    defensiveShots: state.rackDefensiveShots,
+  };
+  const isMatchWon = games[winner] >= setup.races[winner];
+  let points: PerSide<number> | null = null;
+
+  if (isMatchWon) {
+    const verdict = pointsFor({
+      homeGames: games.HOME,
+      awayGames: games.AWAY,
+      homeRace: setup.races.HOME,
+      awayRace: setup.races.AWAY,
+    });
+    points =
+      verdict.status === 'complete' ? { HOME: verdict.homePoints, AWAY: verdict.awayPoints } : null;
+  }
+
+  return {
+    ...state,
+    phase: isMatchWon ? 'DONE' : 'BETWEEN_RACKS',
+    games,
+    racks: [...state.racks, rack],
+    // The rack's winner breaks the next one.
+    breaker: winner,
+    shooter: winner,
+    winner: isMatchWon ? winner : null,
+    points,
+  };
+};
+
+// One event on the state; an event that does not fit the phase changes nothing.
+const applyEvent = (state: MatchState, setup: MatchSetup, event: ScoreEvent): MatchState => {
+  switch (event.type) {
+    case 'LAG_WON':
+      if (state.phase !== 'PRELAG') {
+        return state;
+      }
+      return { ...startRack(state, setup, event.side), lagWinner: event.side };
+
+    case 'TURN_OVER': {
+      if (state.phase !== 'LIVE') {
+        return state;
+      }
+      // An inning is over once the player who did not break hands the table back.
+      const endsInning = state.shooter !== state.breaker;
+      return {
+        ...state,
+        shooter: getOtherSide(state.shooter),
+        isBreakersFirstTurn: false,
+        rackInnings: state.rackInnings + (endsInning ? 1 : 0),
+        matchInnings: state.matchInnings + (endsInning ? 1 : 0),
+      };
+    }
+
+    case 'DEFENSIVE_SHOT': {
+      if (state.phase !== 'LIVE') {
+        return state;
+      }
+      const shooter = state.shooter;
+      return {
+        ...state,
+        defensiveShots: { ...state.defensiveShots, [shooter]: state.defensiveShots[shooter] + 1 },
+        rackDefensiveShots: {
+          ...state.rackDefensiveShots,
+          [shooter]: state.rackDefensiveShots[shooter] + 1,
+        },
+      };
+    }
+
+    case 'TIMEOUT': {
+      const shooter = state.shooter;
+      if (state.phase !== 'LIVE' || state.timeoutsLeft[shooter] === 0) {
+        return state;
+      }
+      return {
+        ...state,
+        timeoutsLeft: { ...state.timeoutsLeft, [shooter]: state.timeoutsLeft[shooter] - 1 },
+      };
+    }
+
+    case 'RACK_WON':
+      return state.phase === 'LIVE' ? winRack(state, setup, event.outcome) : state;
+
+    case 'RACK_STARTED':
+      return state.phase === 'BETWEEN_RACKS' ? startRack(state, setup, state.breaker) : state;
+
+    case 'MATCH_RESET':
+      return getInitialState(setup);
+
+    case 'UNDO':
+      return state;
+  }
+};
+
+// UNDO takes back the event before it, any kind but a reset; undoing again goes one further.
+const getEffectiveEvents = (events: ScoreEvent[]): ScoreEvent[] => {
+  const effective: ScoreEvent[] = [];
+
+  events.forEach((event) => {
+    if (event.type !== 'UNDO') {
+      effective.push(event);
+      return;
+    }
+
+    const last = effective.at(-1);
+    if (last !== undefined && last.type !== 'MATCH_RESET') {
+      effective.pop();
+    }
+  });
+
+  return effective;
+};
+
+// The whole scorekeeper: the draft's events replayed onto an empty match.
+export const computeMatch = (events: ScoreEvent[], setup: MatchSetup): MatchState => {
+  const effective = getEffectiveEvents(events);
+  const state = effective.reduce(
+    (current, event) => applyEvent(current, setup, event),
+    getInitialState(setup),
+  );
+  const lastEvent = effective.at(-1) ?? null;
+
+  return { ...state, lastEvent: lastEvent?.type === 'MATCH_RESET' ? null : lastEvent };
+};
+
+export const isOnHill = (state: MatchState, setup: MatchSetup, side: MatchSide): boolean => {
+  return state.games[side] === setup.races[side] - 1;
+};
+
+export type PlayerBadge = 'LAG' | 'BREAK' | 'HILL' | 'WINNER';
+
+// The badges on a player's card: who won the lag, who broke the rack in play, who is one game
+// from their race, and the match winner.
+export const getPlayerBadges = (
+  state: MatchState,
+  setup: MatchSetup,
+  side: MatchSide,
+): PlayerBadge[] => {
+  const hasStarted = state.phase !== 'PRELAG';
+  const badges: PlayerBadge[] = [];
+
+  if (hasStarted && state.lagWinner === side) {
+    badges.push('LAG');
+  }
+  if (state.phase === 'LIVE' && state.breaker === side) {
+    badges.push('BREAK');
+  }
+  if (hasStarted && isOnHill(state, setup, side)) {
+    badges.push('HILL');
+  }
+  if (state.winner === side) {
+    badges.push('WINNER');
+  }
+
+  return badges;
+};
+
+// The races and skill levels put up for the match; null for a row put up without them.
+export const getMatchSetup = (playerMatch: PlayerMatch): MatchSetup | null => {
+  const { home_race, away_race, home_skill_level, away_skill_level } = playerMatch;
+
+  if (
+    home_race === null ||
+    away_race === null ||
+    home_skill_level === null ||
+    away_skill_level === null
+  ) {
+    return null;
+  }
+
+  return {
+    races: { HOME: home_race, AWAY: away_race },
+    skillLevels: { HOME: home_skill_level, AWAY: away_skill_level },
+  };
+};

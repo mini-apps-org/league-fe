@@ -38,7 +38,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
     };
   }, []);
 
-  const getTeamName = (side: MatchSide): string => {
+  const getTeamNameBySide = (side: MatchSide): string => {
     return side === 'HOME' ? homeName : awayName;
   };
 
@@ -85,7 +85,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
               ? t('match.coin.title')
               : t('match.coin.wonToss', {
                   coinFace: getFaceLabel(showCoinFace),
-                  team: getTeamName(winner),
+                  team: getTeamNameBySide(winner),
                 })}
           </h2>
           <p className="text-[13px] text-muted-foreground">
@@ -131,7 +131,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
           <>
             <fieldset className="flex min-w-0 flex-col gap-2">
               <legend className="mb-2 text-sm font-semibold">
-                {t('match.coin.chooseLegend', { team: getTeamName(winner) })}
+                {t('match.coin.chooseLegend', { team: getTeamNameBySide(winner) })}
               </legend>
               {[winner, getOtherSide(winner)].map((side) => (
                 <label
@@ -151,7 +151,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
                     }}
                   />
                   <span className="flex flex-col leading-tight font-semibold">
-                    {t('match.coin.putsUpFirst', { team: getTeamName(side) })}
+                    {t('match.coin.putsUpFirst', { team: getTeamNameBySide(side) })}
                     <span className="text-xs font-normal text-muted-foreground">
                       {side === winner ? t('match.coin.showFirst') : t('match.coin.answerPick')}
                     </span>

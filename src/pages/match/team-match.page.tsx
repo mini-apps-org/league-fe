@@ -9,7 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import type { MatchSide, TeamMatch } from '@/modules/match';
 import {
   CoinFlip,
-  getTeamName,
+  getTeamNameBySide,
   isMissingTeamMatch,
   matchQueries,
   useTeamMatch,
@@ -97,7 +97,7 @@ const TeamMatchNight = ({ teamMatch }: TeamMatchNightProps) => {
                 <li key={index}>
                   {t('match.night.matchPutsUpFirst', {
                     n: index + 1,
-                    team: getTeamName(teamMatch, side),
+                    team: getTeamNameBySide(teamMatch, side),
                   })}
                 </li>
               ))}
