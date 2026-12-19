@@ -91,6 +91,8 @@
   --animate-coin-toss: coin-toss 1.2s both;
   --animate-coin-spin: coin-spin 1.2s cubic-bezier(0.25, 0.6, 0.35, 1) both;
   --animate-coin-shadow: coin-shadow 1.2s both;
+  /* The take-over sheet's waiting bar (TakeoverSheet). */
+  --animate-takeover-bar: takeover-bar 1.4s linear infinite;
 
   @keyframes coin-toss {
     0% {
@@ -120,6 +122,15 @@
     50% {
       opacity: 0.4;
       scale: 0.6;
+    }
+  }
+
+  @keyframes takeover-bar {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(260%);
     }
   }
 }

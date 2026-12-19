@@ -8,6 +8,8 @@ export interface ScoreDraft {
   events: ScoreEvent[] | null;
   error: unknown;
   appendEvent: (event: ScoreEvent) => Promise<void>;
+  // Writes a draft handed over by the previous scorekeeper in place of this phone's.
+  replaceDraft: (events: ScoreEvent[]) => Promise<void>;
   clearDraft: () => Promise<void>;
 }
 
@@ -50,10 +52,15 @@ export const useScoreDraft = (key: string): ScoreDraft => {
     setDraft({ key, events: next });
   };
 
+  const replaceDraft = async (next: ScoreEvent[]) => {
+    await writeDraft(key, next);
+    setDraft({ key, events: next });
+  };
+
   const clearDraft = async () => {
     await deleteDraft(key);
     setDraft({ key, events: [] });
   };
 
-  return { events, error, appendEvent, clearDraft };
+  return { events, error, appendEvent, replaceDraft, clearDraft };
 };
