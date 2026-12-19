@@ -43,7 +43,7 @@ export const ScoreUndoButton = ({ state, names, isSaving, onEvent }: ScoreUndoBu
       variant="secondary"
       size="lg"
       className="w-full"
-      disabled={isSaving || lastEvent === null}
+      disabled={isSaving || !lastEvent}
       onClick={async () => {
         await onEvent({ type: 'UNDO' });
       }}

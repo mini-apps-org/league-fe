@@ -41,7 +41,7 @@ export const useScoreDraft = (key: string): ScoreDraft => {
   const events = draft?.key === key ? draft.events : null;
 
   const appendEvent = async (event: ScoreEvent) => {
-    if (events === null) {
+    if (!events) {
       return;
     }
 

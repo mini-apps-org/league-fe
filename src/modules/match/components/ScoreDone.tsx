@@ -21,7 +21,7 @@ export const ScoreDone = ({ state, setup, names }: ScoreDoneProps) => {
   const winner = state.winner;
   const points = state.points;
 
-  if (winner === null || points === null) {
+  if (!winner || !points) {
     return null;
   }
 

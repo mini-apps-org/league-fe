@@ -49,10 +49,7 @@ export const PutUpFlow = ({ teamMatch, matchOrder, firstSide }: PutUpFlowProps) 
   const pick = step === 'FIRST' ? firstPick : secondPick;
   const homePick = firstSide === 'HOME' ? firstPick : secondPick;
   const awayPick = firstSide === 'HOME' ? secondPick : firstPick;
-  const race =
-    homePick === null || awayPick === null
-      ? null
-      : raceFor(homePick.skill_level, awayPick.skill_level);
+  const race = !homePick || !awayPick ? null : raceFor(homePick.skill_level, awayPick.skill_level);
 
   const handleSelect = (candidate: PutUpCandidate) => {
     if (step === 'FIRST') {
@@ -63,7 +60,7 @@ export const PutUpFlow = ({ teamMatch, matchOrder, firstSide }: PutUpFlowProps) 
   };
 
   const handleConfirm = async () => {
-    if (homePick === null || awayPick === null) {
+    if (!homePick || !awayPick) {
       return;
     }
 
@@ -108,7 +105,7 @@ export const PutUpFlow = ({ teamMatch, matchOrder, firstSide }: PutUpFlowProps) 
         </h2>
       </div>
 
-      {step === 'SECOND' && firstPick !== null && (
+      {step === 'SECOND' && firstPick && (
         <div className="flex items-center gap-3 rounded-card border border-line bg-card px-3.5 py-2.5">
           <SkillLevelSquare skillLevel={firstPick.skill_level} />
           <span className="flex min-w-0 flex-1 flex-col gap-px">
@@ -139,9 +136,7 @@ export const PutUpFlow = ({ teamMatch, matchOrder, firstSide }: PutUpFlowProps) 
 
       {step === 'SECOND' && (
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {race === null
-            ? t('putUp.raceUnknown')
-            : t('putUp.race', { home: race.home, away: race.away })}
+          {!race ? t('putUp.raceUnknown') : t('putUp.race', { home: race.home, away: race.away })}
         </p>
       )}
 
@@ -151,7 +146,7 @@ export const PutUpFlow = ({ teamMatch, matchOrder, firstSide }: PutUpFlowProps) 
             type="button"
             size="lg"
             className="w-full"
-            disabled={firstPick === null}
+            disabled={!firstPick}
             onClick={() => {
               setStep('SECOND');
             }}
@@ -163,7 +158,7 @@ export const PutUpFlow = ({ teamMatch, matchOrder, firstSide }: PutUpFlowProps) 
             type="button"
             size="lg"
             className="w-full"
-            disabled={secondPick === null || putUpPlayerMatch.isPending}
+            disabled={!secondPick || putUpPlayerMatch.isPending}
             onClick={handleConfirm}
           >
             {putUpPlayerMatch.isPending && <LoaderCircle className="animate-spin" aria-hidden />}

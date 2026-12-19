@@ -178,9 +178,9 @@ export const GameOverDrawer = ({ state, setup, names, onSave, onClose }: GameOve
           <Button
             type="button"
             size="lg"
-            disabled={outcome === null}
+            disabled={!outcome}
             onClick={() => {
-              if (outcome !== null) {
+              if (outcome) {
                 onSave(outcome);
               }
             }}
@@ -213,9 +213,7 @@ export const GameOverDrawer = ({ state, setup, names, onSave, onClose }: GameOve
             ))}
           </fieldset>
         ))}
-        {outcome !== null && (
-          <RackPreviewNote state={state} setup={setup} names={names} outcome={outcome} />
-        )}
+        {outcome && <RackPreviewNote state={state} setup={setup} names={names} outcome={outcome} />}
       </div>
     </ResponsiveDrawer>
   );

@@ -154,7 +154,7 @@ export const ScorePlayerCards = ({ state, setup, names }: ScorePlayerCardsProps)
 
   return (
     <div className="relative grid grid-cols-2 overflow-hidden rounded-card border border-line bg-card">
-      <ShooterFill side={state.shooter} isVisible={shooterSide !== null} />
+      <ShooterFill side={state.shooter} isVisible={!!shooterSide} />
       {MATCH_SIDES.map((side) => (
         <PlayerCard
           key={side}
