@@ -254,6 +254,8 @@
     "playerCard": "{{name}}",
     "skillLevel": "SL{{sl}}",
     "ofRaceGames": "/{{race}} games",
+    "inningsInMatch_one": "{{count}} inning in the match",
+    "inningsInMatch_other": "{{count}} innings in the match",
     "defShotsInMatch_one": "{{count}} defensive shot in the match",
     "defShotsInMatch_other": "{{count}} defensive shots in the match",
     "timeoutsLeft_one": "{{count}} time-out left",

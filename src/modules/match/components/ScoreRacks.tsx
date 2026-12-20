@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { getOtherSide } from '../utils/coin';
 import type { MatchSetup, MatchState, PerSide, Rack } from '../utils/compute-match';
-import { isOnHill } from '../utils/compute-match';
+import { isOnHill } from '../utils/player-badges';
 import { getOutcomeTag, isShooterWinOutcome } from '../utils/rack-outcome';
 
 const HillHillChip = () => {

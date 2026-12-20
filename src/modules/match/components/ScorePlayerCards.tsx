@@ -2,11 +2,12 @@ import { cn } from 'cn';
 import { useTranslation } from 'react-i18next';
 
 import type { LucideIcon } from '@/components/icons';
-import { Clock, Shield } from '@/components/icons';
+import { ArrowLeftRight, Clock, Shield } from '@/components/icons';
 
 import type { MatchSide } from '../services/match.type';
-import type { MatchSetup, MatchState, PerSide, PlayerBadge } from '../utils/compute-match';
-import { getPlayerBadges } from '../utils/compute-match';
+import type { MatchSetup, MatchState, PerSide } from '../utils/compute-match';
+import type { PlayerBadge } from '../utils/player-badges';
+import { getPlayerBadges } from '../utils/player-badges';
 
 const MATCH_SIDES: MatchSide[] = ['HOME', 'AWAY'];
 
@@ -99,6 +100,11 @@ const PlayerCard = ({ side, state, setup, name, isShooter }: PlayerCardProps) =>
         </span>
       </span>
       <span className={cn('tabular flex gap-3 text-[13px]', subtleText)}>
+        <PlayerStat
+          icon={ArrowLeftRight}
+          count={state.playerInnings[side]}
+          label={t('liveScoring.inningsInMatch', { count: state.playerInnings[side] })}
+        />
         <PlayerStat
           icon={Shield}
           count={state.defensiveShots[side]}

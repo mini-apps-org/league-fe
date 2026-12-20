@@ -103,7 +103,9 @@ export const useLiveScorekeeper = ({
         input: {
           home_games: state.games.HOME,
           away_games: state.games.AWAY,
-          innings: state.matchInnings,
+          total_innings: state.matchInnings,
+          home_innings: state.playerInnings.HOME,
+          away_innings: state.playerInnings.AWAY,
           home_def_shots: state.defensiveShots.HOME,
           away_def_shots: state.defensiveShots.AWAY,
           scorekeeper_version: scorekeeperVersion,

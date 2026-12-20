@@ -254,6 +254,8 @@
     "playerCard": "{{name}}",
     "skillLevel": "SL{{sl}}",
     "ofRaceGames": "/{{race}} ván",
+    "inningsInMatch_one": "{{count}} lượt cơ trong trận",
+    "inningsInMatch_other": "{{count}} lượt cơ trong trận",
     "defShotsInMatch_one": "{{count}} cú phòng thủ trong trận",
     "defShotsInMatch_other": "{{count}} cú phòng thủ trong trận",
     "timeoutsLeft_one": "Còn {{count}} lần hội ý",

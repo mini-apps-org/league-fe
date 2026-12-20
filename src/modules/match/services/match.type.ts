@@ -62,7 +62,11 @@ export interface PlayerMatch {
 export interface SubmitPlayerMatchResultInput {
   home_games: number;
   away_games: number;
-  innings: number;
+  // The match's innings: one ends when the player who did not break hands the table back.
+  total_innings: number;
+  // Each player's visits to the table in the match.
+  home_innings: number;
+  away_innings: number;
   home_def_shots: number;
   away_def_shots: number;
   // The version this phone scores with, from the claim or the take-over. A stale one is 409004.
