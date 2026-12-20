@@ -34,7 +34,7 @@ export interface TeamMatch {
   updated_at: string;
 }
 
-export type PlayerMatchState = 'IN_PROGRESS' | 'PUBLISHED';
+export type PlayerMatchStatus = 'IN_PROGRESS' | 'PUBLISHED';
 
 // One player against one player, created by the put-up Confirm with both players. Skill
 // levels and races are the snapshot taken then. Rows from before the put-up flow may lack a
@@ -42,8 +42,8 @@ export type PlayerMatchState = 'IN_PROGRESS' | 'PUBLISHED';
 export interface PlayerMatch {
   id: string;
   match_order: number;
-  first_put_up: MatchSide;
-  status: PlayerMatchState;
+  first_put_up_side: MatchSide;
+  status: PlayerMatchStatus;
   home_player_id: string | null;
   home_player_name: string | null;
   home_skill_level: number | null;
@@ -53,8 +53,8 @@ export interface PlayerMatch {
   away_skill_level: number | null;
   away_race: number | null;
   // Whether each team has sent its result for this match.
-  home_team_submitted: boolean;
-  away_team_submitted: boolean;
+  is_home_result_submitted: boolean;
+  is_away_result_submitted: boolean;
   updated_at: string;
 }
 
