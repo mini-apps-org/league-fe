@@ -1,21 +1,10 @@
-import type { IndividualMatch } from '@/modules/match';
-import { MATCH_ENDPOINTS } from '@/modules/match';
 import { TEAM_ENDPOINTS } from '@/modules/team';
 import { BaseAPI } from '@/shared/services/api.base';
 import type { ApiEnvelope, ApiPage } from '@/shared/types/api';
 import { toBulkItemApiError } from '@/shared/utils/errors';
 
 import { SESSION_ENDPOINTS } from './session.endpoint';
-import type {
-  AdminTeamMatch,
-  AdminTeamMatchDetail,
-  IndividualMatchPatch,
-  RosterEntry,
-  TeamMatchFilters,
-  TeamMatchInput,
-  TeamMatchPatch,
-  VenueOption,
-} from './session.type';
+import type { RosterEntry, VenueOption } from './session.type';
 import type {
   BulkDeleteSessionsResult,
   CreateSessionInput,
@@ -114,91 +103,6 @@ class BaseLeagueAdminAPI extends BaseAPI {
     const { data } = await this.get<ApiEnvelope<VenueOption[]>>(SESSION_ENDPOINTS.VENUES);
 
     return data;
-  }
-
-  async fetchTeamMatches(filters: TeamMatchFilters): Promise<AdminTeamMatch[]> {
-    const { data } = await this.get<ApiEnvelope<AdminTeamMatch[]>>(MATCH_ENDPOINTS.TEAM_MATCHES, {
-      session_id: filters.sessionId,
-      week_no: filters.weekNo,
-      division_id: filters.divisionId,
-      team_id: filters.teamId,
-      status: filters.status,
-      sort: filters.sort,
-    });
-
-    return data;
-  }
-
-  async fetchTeamMatch(teamMatchId: string): Promise<AdminTeamMatchDetail> {
-    const { data } = await this.get<ApiEnvelope<AdminTeamMatchDetail>>(
-      `${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}`,
-    );
-
-    return data;
-  }
-
-  async createTeamMatch(input: TeamMatchInput): Promise<AdminTeamMatchDetail> {
-    const { data } = await this.post<ApiEnvelope<AdminTeamMatchDetail>>(
-      MATCH_ENDPOINTS.TEAM_MATCHES,
-      {
-        divisionId: input.divisionId,
-        weekNo: input.weekNo,
-        homeTeamId: input.homeTeamId,
-        awayTeamId: input.awayTeamId,
-        venueId: input.venueId,
-        scheduledAt: input.scheduledAt,
-      },
-    );
-
-    return data;
-  }
-
-  async updateTeamMatch(teamMatchId: string, patch: TeamMatchPatch): Promise<AdminTeamMatchDetail> {
-    const { data } = await this.patch<ApiEnvelope<AdminTeamMatchDetail>>(
-      `${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}`,
-      {
-        weekNo: patch.weekNo,
-        homeTeamId: patch.homeTeamId,
-        awayTeamId: patch.awayTeamId,
-        venueId: patch.venueId,
-        scheduledAt: patch.scheduledAt,
-        status: patch.status,
-      },
-    );
-
-    return data;
-  }
-
-  async deleteTeamMatch(teamMatchId: string): Promise<void> {
-    await this.delete<void>(`${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}`);
-  }
-
-  // Render the response, not the input: the server snapshots skill levels and races and
-  // computes the points.
-  async updateIndividualMatch(
-    individualMatchId: string,
-    patch: IndividualMatchPatch,
-  ): Promise<IndividualMatch> {
-    const { data } = await this.patch<ApiEnvelope<IndividualMatch>>(
-      `${MATCH_ENDPOINTS.PLAYER_MATCHES}/${individualMatchId}`,
-      {
-        homePlayerId: patch.homePlayerId,
-        awayPlayerId: patch.awayPlayerId,
-        homeGames: patch.homeGames,
-        awayGames: patch.awayGames,
-        innings: patch.innings,
-        homeDefShots: patch.homeDefShots,
-        awayDefShots: patch.awayDefShots,
-        status: patch.status,
-      },
-    );
-
-    return data;
-  }
-
-  // DELETE resets the row to pending rather than removing it: a night always has five.
-  async resetIndividualMatch(individualMatchId: string): Promise<void> {
-    await this.delete<void>(`${MATCH_ENDPOINTS.PLAYER_MATCHES}/${individualMatchId}`);
   }
 }
 

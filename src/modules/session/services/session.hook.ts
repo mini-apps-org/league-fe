@@ -14,13 +14,7 @@ import type { ApiPage } from '@/shared/types/api';
 import type { ApiRequestError } from '@/shared/utils/errors';
 
 import { LeagueAdminAPI } from './session.api';
-import type {
-  AdminTeamMatch,
-  AdminTeamMatchDetail,
-  RosterEntry,
-  TeamMatchFilters,
-  VenueOption,
-} from './session.type';
+import type { RosterEntry, VenueOption } from './session.type';
 import type {
   CreateSessionInput,
   Session,
@@ -117,32 +111,6 @@ export const leagueQueries = {
       },
     });
   },
-
-  allTeamMatches: () => {
-    return ['team-matches'] as const;
-  },
-
-  teamMatchLists: () => {
-    return [...leagueQueries.allTeamMatches(), 'list'] as const;
-  },
-
-  teamMatches: (filters: TeamMatchFilters) => {
-    return queryOptions({
-      queryKey: [...leagueQueries.teamMatchLists(), filters],
-      queryFn: () => {
-        return LeagueAdminAPI.fetchTeamMatches(filters);
-      },
-    });
-  },
-
-  teamMatch: (teamMatchId: string) => {
-    return queryOptions({
-      queryKey: [...leagueQueries.allTeamMatches(), 'detail', teamMatchId],
-      queryFn: () => {
-        return LeagueAdminAPI.fetchTeamMatch(teamMatchId);
-      },
-    });
-  },
 };
 
 export const useSessions = (filters: SessionListParams): UseQueryResult<Session[]> => {
@@ -174,14 +142,6 @@ export const useTeamRoster = (teamId: string | undefined): UseQueryResult<Roster
 
 export const useVenues = (): UseQueryResult<VenueOption[]> => {
   return useQuery(leagueQueries.venues());
-};
-
-export const useTeamMatches = (filters: TeamMatchFilters): UseQueryResult<AdminTeamMatch[]> => {
-  return useQuery(leagueQueries.teamMatches(filters));
-};
-
-export const useAdminTeamMatch = (teamMatchId: string): UseQueryResult<AdminTeamMatchDetail> => {
-  return useQuery(leagueQueries.teamMatch(teamMatchId));
 };
 
 export interface UpdateSessionVariables {
@@ -231,14 +191,10 @@ export const useDeleteSession = (): UseMutationResult<void, ApiRequestError, str
     mutationFn: (sessionId) => {
       return LeagueAdminAPI.deleteSession(sessionId);
     },
-    // A soft delete hides the session from every read, its matches included, so their cached
-    // lists go stale too.
+    // A soft delete hides the session from every read.
     onSuccess: async (_, sessionId) => {
       queryClient.removeQueries({ queryKey: leagueQueries.sessionDetail(sessionId) });
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: leagueQueries.sessionLists() }),
-        queryClient.invalidateQueries({ queryKey: leagueQueries.teamMatchLists() }),
-      ]);
+      await queryClient.invalidateQueries({ queryKey: leagueQueries.sessionLists() });
     },
   });
 };
