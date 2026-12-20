@@ -73,14 +73,14 @@ export const LiveScorekeeper = ({
           onRequest={control.requestTakeover}
           onCancelRequest={control.cancelTakeover}
         />
-        <ScorePlayerCards state={state} setup={setup} names={names.players} />
+        <ScorePlayerCards state={state} setup={setup} teamInfos={names} />
       </div>
     );
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <ScorePlayerCards state={state} setup={setup} names={names.players} />
+      <ScorePlayerCards state={state} setup={setup} teamInfos={names} />
 
       {isSubmittedBySide(playerMatch, viewerSide) && (
         <Alert>

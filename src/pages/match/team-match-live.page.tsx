@@ -11,7 +11,6 @@ import {
   getMatchSetup,
   getPlayerMatch,
   getPutUpPath,
-  getTeamNameBySide,
   isMissingTeamMatch,
   LiveScorekeeper,
   useTeamMatch,
@@ -145,19 +144,6 @@ export const TeamMatchLivePage = () => {
     <div className="mx-auto flex w-full max-w-md flex-col gap-4">
       <div className="flex flex-col gap-1">
         <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
-        <p className="text-sm text-muted-foreground">
-          {setup === null
-            ? t('liveScoring.teams', {
-                home: teamMatch.home_team_name,
-                away: teamMatch.away_team_name,
-              })
-            : t('liveScoring.raceLine', { home: setup.races.HOME, away: setup.races.AWAY })}
-        </p>
-        {viewerSide !== null && (
-          <p className="text-sm font-semibold text-primary">
-            {t('liveScoring.scoringFor', { team: getTeamNameBySide(teamMatch, viewerSide) })}
-          </p>
-        )}
       </div>
       {content}
       {backToPutUp}

@@ -9,7 +9,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import type { MatchSide, TeamMatch } from '@/modules/match';
 import {
   CoinFlip,
-  getTeamNameBySide,
   isMissingTeamMatch,
   matchQueries,
   useTeamMatch,
@@ -24,6 +23,8 @@ import { formatFixtureDateTime } from '@/shared/utils/format';
 interface TeamMatchNightProps {
   teamMatch: TeamMatch;
 }
+
+// const TeamMacthListAfterSubmit = ({ teamM})
 
 // The night before put-up: who plays whom, then the coin flip until the first put-up is
 // saved, then the put-up order of the five matches.
@@ -88,24 +89,7 @@ const TeamMatchNight = ({ teamMatch }: TeamMatchNightProps) => {
           <section
             aria-labelledby="put-up-order-title"
             className="flex flex-col gap-3 rounded-sheet border border-line bg-card p-4"
-          >
-            <h2 id="put-up-order-title" className="text-[17px] font-semibold">
-              {t('match.night.putUpOrderTitle')}
-            </h2>
-            <ol className="flex flex-col gap-2 text-sm">
-              {teamMatch.put_up_order.map((side, index) => (
-                <li key={index}>
-                  {t('match.night.matchPutsUpFirst', {
-                    n: index + 1,
-                    team: getTeamNameBySide(teamMatch, side),
-                  })}
-                </li>
-              ))}
-            </ol>
-          </section>
-          <Button asChild size="lg" className="w-full">
-            <Link to={putUpPath}>{t('match.night.goToPutUp')}</Link>
-          </Button>
+          ></section>
         </>
       )}
     </div>
