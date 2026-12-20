@@ -1,10 +1,3 @@
-import type {
-  IndividualMatch,
-  IndividualMatchStatus,
-  TeamMatchStatus,
-  TeamMatchSummary,
-} from '@/modules/match';
-
 // Mirrors league-be's internal/sessions DTOs, snake_case as they arrive on the wire.
 
 export type SessionType = 'SPRING' | 'SUMMER' | 'FALL';
@@ -85,58 +78,6 @@ export interface BulkDeleteSessionFailure {
 export interface VenueOption {
   id: string;
   name: string;
-}
-
-export type TeamMatchSort = 'week_no' | '-week_no' | 'scheduled_at' | '-scheduled_at';
-
-export interface DivisionSummary {
-  id: string;
-  name: string;
-}
-
-export interface AdminTeamMatch extends TeamMatchSummary {
-  sessionId: string;
-  division: DivisionSummary;
-}
-
-// Always five rows, ordered by matchOrder: the server creates them with the team match.
-export interface AdminTeamMatchDetail extends AdminTeamMatch {
-  individualMatches: IndividualMatch[];
-}
-
-export interface TeamMatchInput {
-  divisionId: string;
-  weekNo: number;
-  homeTeamId: string;
-  awayTeamId: string;
-  venueId?: string | null;
-  scheduledAt: string;
-}
-
-export type TeamMatchPatch = Partial<Omit<TeamMatchInput, 'divisionId'>> & {
-  status?: TeamMatchStatus;
-};
-
-export interface TeamMatchFilters {
-  sessionId: string;
-  weekNo?: number;
-  divisionId?: string;
-  // Matches the team on either side, home or away.
-  teamId?: string;
-  status?: TeamMatchStatus;
-  sort?: TeamMatchSort;
-}
-
-// No points field: the server computes them, and the snapshots, from what is sent here.
-export interface IndividualMatchPatch {
-  homePlayerId?: string | null;
-  awayPlayerId?: string | null;
-  homeGames?: number;
-  awayGames?: number;
-  innings?: number | null;
-  homeDefShots?: number;
-  awayDefShots?: number;
-  status?: IndividualMatchStatus;
 }
 
 export interface RosterEntry {

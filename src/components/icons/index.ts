@@ -3,6 +3,7 @@ export { ProgressRing } from './ProgressRing';
 export type { LucideIcon } from 'lucide-react';
 export {
   ArrowLeft,
+  ArrowLeftRight,
   ArrowRightLeft,
   Bold,
   CalendarDays,

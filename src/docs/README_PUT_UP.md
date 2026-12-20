@@ -217,7 +217,7 @@ sequenceDiagram
     participant API as league-be
     participant W as Away phone
     H->>API: PUT …/submission/player-matches/1
-    API-->>H: 200, home_team_submitted
+    API-->>H: 200, is_home_result_submitted
     H->>H: put-up for Match 2
     Note over H: "Waiting for Match 1's results: Away"
     W->>API: PUT …/submission/player-matches/1
@@ -228,7 +228,7 @@ sequenceDiagram
     Note over H,W: Start put-up appears on both
 ```
 
-The phone shows the gate from `home_team_submitted` / `away_team_submitted` on each player
+The phone shows the gate from `is_home_result_submitted` / `is_away_result_submitted` on each player
 match (`getPutUpWait`). league-be holds the same rule: Confirm of Match N + 1 before both
 results is 409.
 

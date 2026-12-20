@@ -1,75 +1,8 @@
-// TEMPORARY: generate these from league-be's swagger with openapi-typescript once phase 3
-// ships the endpoints, then delete this file. Do not hand-maintain it beyond that point.
-// Payload fields are camelCase; only the envelope's own fields are snake_case.
-
-import type { VenueOption } from '@/modules/session';
-import type { TeamOption } from '@/modules/team';
-
-export type Side = 'home' | 'away';
-
-export type TeamMatchStatus = 'scheduled' | 'in_progress' | 'submitted';
-
-export type IndividualMatchStatus = 'pending' | 'complete';
-
-// Returned by put_up_block_reason(). Switch on these, never on prose.
-export type PutUpBlockReason =
-  'would_break_23' | 'already_put_up' | 'not_on_roster' | 'side_complete';
-
-export interface TeamMatchSummary {
-  id: string;
-  weekNo: number;
-  scheduledAt: string;
-  status: TeamMatchStatus;
-  homeTeam: TeamOption;
-  awayTeam: TeamOption;
-  venue: VenueOption | null;
-  homePoints: number;
-  awayPoints: number;
-}
-
-// One row of player_division_stats.
-export interface RosterPlayer {
-  playerId: string;
-  memberId: string;
-  fullName: string;
-  skillLevel: number;
-  isPaid: boolean;
-  matchesPlayed: number;
-  matchesWon: number;
-  totalPoints: number;
-}
-
-// Skill levels and races are the snapshot taken at put-up, never the player's live level.
-export interface IndividualMatch {
-  id: string;
-  matchOrder: number;
-  firstPutUp: Side;
-  status: IndividualMatchStatus;
-  homePlayerId: string | null;
-  awayPlayerId: string | null;
-  homePlayerName: string | null;
-  awayPlayerName: string | null;
-  homeSkillLevel: number | null;
-  awaySkillLevel: number | null;
-  homeRace: number | null;
-  awayRace: number | null;
-  homeGames: number;
-  awayGames: number;
-  innings: number | null;
-  homeDefShots: number;
-  awayDefShots: number;
-  homePoints: number;
-  awayPoints: number;
-}
-
-// league-be's `matches` package, snake_case like its other packages. The camelCase types above
-// are the old draft; phase 1 of the scorekeeping plan replaces them.
+// league-be's `matches` package, snake_case like its other packages.
 
 export type MatchSide = 'HOME' | 'AWAY';
 
-// league-be's TeamMatchStatus. Named apart from the draft's lowercase TeamMatchStatus above,
-// which the schedule and admin screens still read.
-export type TeamMatchState = 'SCHEDULED' | 'IN_PROGRESS' | 'PENDING_VERIFICATION' | 'PUBLISHED';
+export type TeamMatchStatus = 'SCHEDULED' | 'IN_PROGRESS' | 'PENDING_VERIFICATION' | 'PUBLISHED';
 
 export interface TeamMatch {
   id: string;
@@ -81,7 +14,7 @@ export interface TeamMatch {
   away_team_name: string;
   venue_id: string | null;
   scheduled_at: string;
-  status: TeamMatchState;
+  status: TeamMatchStatus;
   // null until the coin flip is saved.
   first_put_up_side: MatchSide | null;
   first_put_up_set_by: string | null;
@@ -101,7 +34,7 @@ export interface TeamMatch {
   updated_at: string;
 }
 
-export type PlayerMatchState = 'IN_PROGRESS' | 'PUBLISHED';
+export type PlayerMatchStatus = 'IN_PROGRESS' | 'PUBLISHED';
 
 // One player against one player, created by the put-up Confirm with both players. Skill
 // levels and races are the snapshot taken then. Rows from before the put-up flow may lack a
@@ -109,8 +42,8 @@ export type PlayerMatchState = 'IN_PROGRESS' | 'PUBLISHED';
 export interface PlayerMatch {
   id: string;
   match_order: number;
-  first_put_up: MatchSide;
-  status: PlayerMatchState;
+  first_put_up_side: MatchSide;
+  status: PlayerMatchStatus;
   home_player_id: string | null;
   home_player_name: string | null;
   home_skill_level: number | null;
@@ -120,8 +53,8 @@ export interface PlayerMatch {
   away_skill_level: number | null;
   away_race: number | null;
   // Whether each team has sent its result for this match.
-  home_team_submitted: boolean;
-  away_team_submitted: boolean;
+  is_home_result_submitted: boolean;
+  is_away_result_submitted: boolean;
   updated_at: string;
 }
 
@@ -129,7 +62,11 @@ export interface PlayerMatch {
 export interface SubmitPlayerMatchResultInput {
   home_games: number;
   away_games: number;
-  innings: number;
+  // The match's innings: one ends when the player who did not break hands the table back.
+  total_innings: number;
+  // Each player's visits to the table in the match.
+  home_innings: number;
+  away_innings: number;
   home_def_shots: number;
   away_def_shots: number;
   // The version this phone scores with, from the claim or the take-over. A stale one is 409004.

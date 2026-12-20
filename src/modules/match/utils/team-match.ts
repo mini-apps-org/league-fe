@@ -79,11 +79,13 @@ export const isPutUpPlayable = (candidate: PutUpCandidate, isShortOfPlayers: boo
 };
 
 export const isSubmittedBySide = (playerMatch: PlayerMatch, side: MatchSide): boolean => {
-  return side === 'HOME' ? playerMatch.home_team_submitted : playerMatch.away_team_submitted;
+  return side === 'HOME'
+    ? playerMatch.is_home_result_submitted
+    : playerMatch.is_away_result_submitted;
 };
 
 export const isSubmittedByBothTeams = (playerMatch: PlayerMatch): boolean => {
-  return playerMatch.home_team_submitted && playerMatch.away_team_submitted;
+  return playerMatch.is_home_result_submitted && playerMatch.is_away_result_submitted;
 };
 
 // Why Match `order` cannot be put up yet: an earlier match is not put up, or still waits for a

@@ -2,11 +2,12 @@ import { cn } from 'cn';
 import { useTranslation } from 'react-i18next';
 
 import type { LucideIcon } from '@/components/icons';
-import { Clock, Shield } from '@/components/icons';
+import { ArrowLeftRight, Clock, Shield } from '@/components/icons';
 
 import type { MatchSide } from '../services/match.type';
-import type { MatchSetup, MatchState, PerSide, PlayerBadge } from '../utils/compute-match';
-import { getPlayerBadges } from '../utils/compute-match';
+import type { MatchSetup, MatchState, PerSide } from '../utils/compute-match';
+import type { PlayerBadge } from '../utils/player-badges';
+import { getPlayerBadges } from '../utils/player-badges';
 
 const MATCH_SIDES: MatchSide[] = ['HOME', 'AWAY'];
 
@@ -100,6 +101,11 @@ const PlayerCard = ({ side, state, setup, name, isShooter }: PlayerCardProps) =>
       </span>
       <span className={cn('tabular flex gap-3 text-[13px]', subtleText)}>
         <PlayerStat
+          icon={ArrowLeftRight}
+          count={state.playerInnings[side]}
+          label={t('liveScoring.inningsInMatch', { count: state.playerInnings[side] })}
+        />
+        <PlayerStat
           icon={Shield}
           count={state.defensiveShots[side]}
           label={t('liveScoring.defShotsInMatch', { count: state.defensiveShots[side] })}
@@ -141,30 +147,54 @@ const ShooterFill = ({ side, isVisible }: ShooterFillProps) => {
   );
 };
 
+type TeamInfos = {
+  players: PerSide<string>;
+  teams: PerSide<string>;
+};
+
 interface ScorePlayerCardsProps {
   state: MatchState;
   setup: MatchSetup;
-  names: PerSide<string>;
+  teamInfos: TeamInfos;
 }
 
+interface ScoreTeamInformationProps {
+  teams: PerSide<string>;
+}
+
+export const ScoreTeamInformation = ({ teams }: ScoreTeamInformationProps) => {
+  return (
+    <>
+      <div className="flex items-center justify-between pb-1">
+        <p>{teams['HOME']}</p>
+        <span className="text-2xl">0 : 0</span>
+        <p>{teams['AWAY']}</p>
+      </div>
+    </>
+  );
+};
 // Both players side by side. The shooter's card is the filled one while a rack is live.
-export const ScorePlayerCards = ({ state, setup, names }: ScorePlayerCardsProps) => {
+export const ScorePlayerCards = ({ state, setup, teamInfos }: ScorePlayerCardsProps) => {
   // The one place that decides who is shooting, so the fill and the white text agree.
   const shooterSide: MatchSide | null = state.phase === 'LIVE' ? state.shooter : null;
+  const { teams, players } = teamInfos;
 
   return (
-    <div className="relative grid grid-cols-2 overflow-hidden rounded-card border border-line bg-card">
-      <ShooterFill side={state.shooter} isVisible={!!shooterSide} />
-      {MATCH_SIDES.map((side) => (
-        <PlayerCard
-          key={side}
-          side={side}
-          state={state}
-          setup={setup}
-          name={names[side]}
-          isShooter={shooterSide === side}
-        />
-      ))}
+    <div>
+      <ScoreTeamInformation teams={teams} />
+      <div className="relative grid grid-cols-2 overflow-hidden rounded-card border border-line bg-card">
+        <ShooterFill side={state.shooter} isVisible={!!shooterSide} />
+        {MATCH_SIDES.map((side) => (
+          <PlayerCard
+            key={side}
+            side={side}
+            state={state}
+            setup={setup}
+            name={players[side]}
+            isShooter={shooterSide === side}
+          />
+        ))}
+      </div>
     </div>
   );
 };

@@ -7,5 +7,6 @@ export * from './services/match.hook';
 export * from './services/match.type';
 export * from './utils/compute-match';
 export * from './utils/match-paths';
+export * from './utils/player-badges';
 export * from './utils/rack-outcome';
 export * from './utils/team-match';

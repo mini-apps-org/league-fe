@@ -154,11 +154,6 @@
       }
     }
   },
-  "matchStatus": {
-    "scheduled": "Chưa đấu",
-    "in_progress": "Đang đấu",
-    "submitted": "Đã chốt"
-  },
   "schedule": {
     "title": "Lịch đấu",
     "session": "Giải",
@@ -166,7 +161,6 @@
     "week": "Tuần {{n}}",
     "weekShort": "T{{n}}",
     "weeks": "Các tuần",
-    "vs": "vs",
     "emptyTitle": "Tuần này chưa có trận",
     "emptyBody": "Hãy chọn tuần hoặc giải khác.",
     "noSessionTitle": "Chưa có mùa giải",
@@ -178,34 +172,18 @@
     "away": "Khách",
     "player": "Người chơi",
     "skillLevel": "SL",
-    "record": "T/TĐ",
-    "points": "Điểm",
     "startMatch": "Bắt đầu trận",
     "addPaidMember": "Thêm thành viên đã đóng phí",
     "emptyTitle": "Đội này chưa có người chơi",
     "emptyBody": "Đội trưởng có thể thêm thành viên đã đóng phí của bảng đấu.",
-    "caption": "Danh sách đội kèm trình độ, thành tích và điểm",
-    "unpaid": "Chưa đóng phí"
+    "caption": "Danh sách đội kèm trình độ, thành tích và điểm"
   },
   "putUp": {
     "title": "Trận {{n}} / 5",
-    "homeFirst": "Chủ nhà ra người trước",
-    "awayFirst": "Khách ra người trước",
-    "yourPick": "Lượt chọn của bạn",
-    "opponentPutUp": "Đối thủ đã ra",
     "slUsed": "Tổng SL {{used}}/{{cap}}",
     "confirm": "Xác nhận",
     "selectPlayer": "Chọn người chơi",
     "raceUnknown": "Số game cần thắng xác định khi cả hai đã ra người",
-    "reason": {
-      "would_break_23": "Vượt mức 23",
-      "already_put_up": "Đã đấu tối nay",
-      "not_on_roster": "Không thuộc đội này",
-      "side_complete": "Đã ra đủ năm người"
-    },
-    "staleList": "Không thể chọn người này nữa — danh sách đã thay đổi.",
-    "emptyTitle": "Không còn người chơi",
-    "emptyBody": "Mọi người trong đội đều đã đấu hoặc sẽ vượt mức 23.",
     "teamFirst": "{{team}} ra người trước",
     "notFlippedTitle": "Chưa tung đồng xu",
     "notFlippedBody": "Tung đồng xu ở trang trận đấu để chọn đội ra người trước.",
@@ -246,11 +224,7 @@
     "submit": "Chốt buổi đấu",
     "confirmTitle": "Chốt buổi đấu này?",
     "confirmBody": "Sau khi chốt, đội trưởng không sửa được nữa. Quản trị viên vẫn có thể điều chỉnh.",
-    "submittedBy": "Chốt bởi {{name}}",
-    "matchN": "Trận {{n}}",
-    "notPlayed": "Chưa đấu",
-    "bye": "Nghỉ",
-    "raceLine": "Chạm {{homeRace}}–{{awayRace}} · {{homePoints}}–{{awayPoints}} điểm"
+    "submittedBy": "Chốt bởi {{name}}"
   },
   "standings": {
     "title": "Bảng xếp hạng"
@@ -280,6 +254,8 @@
     "playerCard": "{{name}}",
     "skillLevel": "SL{{sl}}",
     "ofRaceGames": "/{{race}} ván",
+    "inningsInMatch_one": "{{count}} lượt cơ trong trận",
+    "inningsInMatch_other": "{{count}} lượt cơ trong trận",
     "defShotsInMatch_one": "{{count}} cú phòng thủ trong trận",
     "defShotsInMatch_other": "{{count}} cú phòng thủ trong trận",
     "timeoutsLeft_one": "Còn {{count}} lần hội ý",
