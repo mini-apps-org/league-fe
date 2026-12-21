@@ -32,7 +32,8 @@ league-fe/
     │       ├── index.ts                Every icon: lucide re-exports + custom marks
     │       └── ProgressRing.tsx        A mark drawn from props (SVG that a static file can't hold)
     │
-    ├── docs/                           Conventions, structure, techniques: README_<TOPIC>.md
+    ├── docs/                           Codebase docs only: design system, conventions, structure,
+    │                                   process. README_<TOPIC>.md
     │
     ├── modules/                        One folder per domain
     │   ├── auth/  division/  match/  player/  session/
@@ -47,6 +48,7 @@ league-fe/
     │       ├── components/             Domain UI (TeamsTable, TeamCreateDrawer, …)
     │       ├── hooks/                  Domain UI hooks (useTeamFilters, …)
     │       ├── utils/                  Pure domain helpers
+    │       ├── docs/                   (match, auth) Docs about the domain: README_<TOPIC>.md
     │       ├── constants/              (auth) role constants
     │       └── guards/                 (auth only) RequireAuth, RequireRole, RequirePermission, PermissionGate
     │
@@ -86,23 +88,24 @@ league-fe/
 
 The same structure as a lookup table.
 
-| Path                     | Holds                                                                                                                                       |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/main.tsx`           | Vite entry: renders `<App/>`, registers the service worker                                                                                  |
-| `src/app/`               | `App.tsx`, `providers/app.provider.tsx`, `locales/` (en, vi), `styles/index.css`                                                            |
-| `src/components/ui/`     | Stock shadcn from the CLI. Only the colours are customised, through `index.css` tokens                                                      |
-| `src/components/icons/`  | Every icon, re-exported from lucide, plus custom marks                                                                                      |
-| `src/docs/`              | Conventions, structure and techniques of this codebase: `README_<TOPIC>.md`                                                                 |
-| `src/modules/<domain>/`  | auth, division, match, player, session, team. See [Module anatomy](#module-anatomy)                                                         |
-| `src/shared/components/` | Domain-free UI used by several modules or pages                                                                                             |
-| `src/shared/hooks/`      | Domain-free hooks (`useMobile`, `useDebouncedCallback`, `usePageTitle`, …)                                                                  |
-| `src/shared/utils/`      | Pure helpers: errors, csrf, format, paging, sort, navigate, status-colors                                                                   |
-| `src/shared/constants/`  | `ROLE`, `ROUTES`, `NAV_SECTIONS`. Import from `@/shared/constants`                                                                          |
-| `src/shared/configs/`    | Library setup: axios instance, query client, i18n (`index.ts`, `i18next.d.ts`)                                                              |
-| `src/shared/services/`   | `api.base.ts` (`BaseAPI`), `api.constant.ts` (the shared `/api/v1` prefix, `API_BASE`), `storage.*.ts` (`IndexedDBStorage`, `LocalStorage`) |
-| `src/shared/types/`      | Cross-module API types; `errors.ts` mirrors league-be's error-code registry                                                                 |
-| `src/pages/`             | Route components (`<name>.page.tsx`), `layout/` (app shell, legal layout), `router.tsx`                                                     |
-| `plans/`                 | Dated feature plans: `YYYYMMDD-name/plan-N-*.md`                                                                                            |
+| Path                         | Holds                                                                                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/main.tsx`               | Vite entry: renders `<App/>`, registers the service worker                                                                                  |
+| `src/app/`                   | `App.tsx`, `providers/app.provider.tsx`, `locales/` (en, vi), `styles/index.css`                                                            |
+| `src/components/ui/`         | Stock shadcn from the CLI. Only the colours are customised, through `index.css` tokens                                                      |
+| `src/components/icons/`      | Every icon, re-exported from lucide, plus custom marks                                                                                      |
+| `src/docs/`                  | Docs about the codebase itself: design system, conventions, rules, structure, process. `README_<TOPIC>.md`                                  |
+| `src/modules/<domain>/docs/` | Docs about one domain (match: innings, put-up, take-over; auth: the auth model). `README_<TOPIC>.md`                                        |
+| `src/modules/<domain>/`      | auth, division, match, player, session, team. See [Module anatomy](#module-anatomy)                                                         |
+| `src/shared/components/`     | Domain-free UI used by several modules or pages                                                                                             |
+| `src/shared/hooks/`          | Domain-free hooks (`useMobile`, `useDebouncedCallback`, `usePageTitle`, …)                                                                  |
+| `src/shared/utils/`          | Pure helpers: errors, csrf, format, paging, sort, navigate, status-colors                                                                   |
+| `src/shared/constants/`      | `ROLE`, `ROUTES`, `NAV_SECTIONS`. Import from `@/shared/constants`                                                                          |
+| `src/shared/configs/`        | Library setup: axios instance, query client, i18n (`index.ts`, `i18next.d.ts`)                                                              |
+| `src/shared/services/`       | `api.base.ts` (`BaseAPI`), `api.constant.ts` (the shared `/api/v1` prefix, `API_BASE`), `storage.*.ts` (`IndexedDBStorage`, `LocalStorage`) |
+| `src/shared/types/`          | Cross-module API types; `errors.ts` mirrors league-be's error-code registry                                                                 |
+| `src/pages/`                 | Route components (`<name>.page.tsx`), `layout/` (app shell, legal layout), `router.tsx`                                                     |
+| `plans/`                     | Dated feature plans: `YYYYMMDD-name/plan-N-*.md`                                                                                            |
 
 ## Import direction
 
@@ -144,6 +147,12 @@ A module holds `services/` (`<domain>.api.ts` class over `BaseAPI`, `<domain>.en
 hooks), plus `components/`, `hooks/`, `utils/` and, in auth, `guards/` and `constants/`. A
 module creates only the folders it needs (`match/` has no `hooks/`).
 
+A module's `docs/` holds the docs about its domain, as `README_<TOPIC>.md`: how the league
+plays, counts or decides something, or how the domain works, and how the code follows it
+(`match/docs/`: `README_INNINGS.md`, `README_PUT_UP.md`, `README_TAKEOVER.md`; `auth/docs/`:
+`README.md`, the auth model). A doc about how the codebase as a whole is built (design system,
+conventions, structure, process) goes in `src/docs/`.
+
 A hook file that would pass 300 lines splits by sub-resource (`team.hook.ts` +
 `roster.hook.ts`).
 
@@ -158,7 +167,8 @@ Is it about one domain (team, match, …)?
 │         ├── talks to the API?      → services/
 │         ├── renders UI?            → components/
 │         ├── a React hook for UI?   → hooks/
-│         └── a pure function?       → utils/
+│         ├── a pure function?       → utils/
+│         └── a doc about it?        → docs/README_<TOPIC>.md
 └── no  → Is it a route?
           ├── yes → src/pages/<area>/<name>.page.tsx (+ router.tsx)
           └── no  → src/shared/{components,hooks,utils,constants,configs,types}/

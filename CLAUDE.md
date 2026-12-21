@@ -90,8 +90,11 @@ Enforced by `pnpm lint` (`eslint.config.mjs`). These are the ones that usually t
 
 ## Layout
 
-Folders, module anatomy and import rules live in `src/docs/README_STRUCTURE.md`. Conventions and
-techniques go in `src/docs/` as `README_<TOPIC>.md`. Feature plans go in
+Folders, module anatomy and import rules live in `src/docs/README_STRUCTURE.md`. Docs about the
+codebase (design system, conventions, rules, structure, process) go in `src/docs/` as
+`README_<TOPIC>.md`. Docs about one domain go in that module's `docs/`
+(`src/modules/match/docs/`: innings, put-up, take-over; `src/modules/auth/docs/README.md`: the
+auth model). Feature plans go in
 `plans/YYYYMMDD[-HHMM]-name/`.
 
 @src/docs/README_STRUCTURE.md
@@ -107,8 +110,8 @@ hand-roll a table.
 ## Auth model
 
 The session, sign-in, CSRF, 401 handling, sign-out, roles, permissions and guards are in
-`src/docs/README_AUTH.md`. Read it before touching `modules/auth`, the axios interceptors or route
-guards. The short version: ask `/me` through `useMe()` (never `document.cookie`), a 401 is
+`src/modules/auth/docs/README.md`. Read it before touching `modules/auth`, the axios interceptors
+or route guards. The short version: ask `/me` through `useMe()` (never `document.cookie`), a 401 is
 terminal, Google sign-in is an `<a href>`, and prefer `RequirePermission` over `RequireRole`.
 
 ## Errors
