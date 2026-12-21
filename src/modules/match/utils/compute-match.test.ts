@@ -161,4 +161,41 @@ describe('computeMatch', () => {
 
     expect(state.points).toEqual({ HOME: 3, AWAY: 0 });
   });
+
+  // Player innings per Notion "Score keeper 8-Ball" §2.1: the break visit is not counted unless
+  // the rack ends on it. See src/modules/match/docs/README_INNINGS.md.
+  describe('player innings', () => {
+    it('counts each visit after the break, as in the Notion example', () => {
+      const state = computeMatch(
+        [lagHome, turnOver, turnOver, turnOver, { type: 'RACK_WON', outcome: 'MAKE_8' }],
+        SETUP,
+      );
+
+      expect(state.racks[0]).toMatchObject({ innings: 1, playerInnings: { HOME: 1, AWAY: 2 } });
+      expect(state.playerInnings).toEqual({ HOME: 1, AWAY: 2 });
+    });
+
+    it('gives the breaker 1 and the other player 0 for a break and run', () => {
+      const state = computeMatch([lagHome, { type: 'RACK_WON', outcome: 'BREAK_AND_RUN' }], SETUP);
+
+      expect(state.racks[0]).toMatchObject({ innings: 0, playerInnings: { HOME: 1, AWAY: 0 } });
+    });
+
+    it('gives the breaker 1 and the other player 0 for an 8 on the break', () => {
+      const state = computeMatch([lagHome, { type: 'RACK_WON', outcome: 'EIGHT_ON_BREAK' }], SETUP);
+
+      expect(state.racks[0]).toMatchObject({ innings: 0, playerInnings: { HOME: 1, AWAY: 0 } });
+    });
+
+    it('leaves the breaker at 0 when they miss and the other player runs out', () => {
+      const afterBreak = computeMatch([lagHome, turnOver], SETUP);
+      const state = computeMatch(
+        [lagHome, turnOver, { type: 'RACK_WON', outcome: 'MAKE_8' }],
+        SETUP,
+      );
+
+      expect(afterBreak.rackPlayerInnings).toEqual({ HOME: 0, AWAY: 0 });
+      expect(state.racks[0]).toMatchObject({ innings: 0, playerInnings: { HOME: 0, AWAY: 1 } });
+    });
+  });
 });

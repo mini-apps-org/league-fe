@@ -64,7 +64,8 @@ export interface SubmitPlayerMatchResultInput {
   away_games: number;
   // The match's innings: one ends when the player who did not break hands the table back.
   total_innings: number;
-  // Each player's visits to the table in the match.
+  // Each player's innings in the match: visits to the table, the break visit not counted
+  // unless the rack ended on it.
   home_innings: number;
   away_innings: number;
   home_def_shots: number;

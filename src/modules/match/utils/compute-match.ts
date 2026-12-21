@@ -31,7 +31,8 @@ export interface Rack {
   winner: MatchSide;
   outcome: RackOutcome;
   innings: number;
-  // Each player's visits to the table in this rack.
+  // Each player's innings in this rack: visits to the table, not counting the break visit
+  // unless the rack ended on it.
   playerInnings: PerSide<number>;
   defensiveShots: PerSide<number>;
 }
@@ -48,7 +49,8 @@ export interface MatchState {
   games: PerSide<number>;
   defensiveShots: PerSide<number>;
   rackDefensiveShots: PerSide<number>;
-  // A player's inning is one visit to the table: it ends on a turn over or with the rack.
+  // A player's inning is one visit to the table: it ends on a turn over or with the rack. The
+  // break visit counts only when the rack ends on it.
   playerInnings: PerSide<number>;
   rackPlayerInnings: PerSide<number>;
   timeoutsLeft: PerSide<number>;
@@ -126,7 +128,8 @@ const winRack = (state: MatchState, setup: MatchSetup, outcome: RackOutcome): Ma
 
   const winner = isShooterWinOutcome(outcome) ? state.shooter : getOtherSide(state.shooter);
   const games = { ...state.games, [winner]: state.games[winner] + 1 };
-  // The rack ends the shooter's visit, so it counts as one of their innings.
+  // The rack ends the shooter's visit, so it counts as one of their innings. That includes a
+  // rack that ends on the break visit (break and run: 1 for the breaker, 0 for the other).
   const playerInnings = addOne(state.playerInnings, state.shooter);
   const rackPlayerInnings = addOne(state.rackPlayerInnings, state.shooter);
   const rack: Rack = {
@@ -182,14 +185,20 @@ const applyEvent = (state: MatchState, setup: MatchSetup, event: ScoreEvent): Ma
       }
       // An inning is over once the player who did not break hands the table back.
       const endsInning = state.shooter !== state.breaker;
+      // The break visit is not a player inning; only a rack that ends on it counts (winRack).
+      const isBreakVisit = state.isBreakersFirstTurn && state.shooter === state.breaker;
       return {
         ...state,
         shooter: getOtherSide(state.shooter),
         isBreakersFirstTurn: false,
         rackInnings: state.rackInnings + (endsInning ? 1 : 0),
         matchInnings: state.matchInnings + (endsInning ? 1 : 0),
-        playerInnings: addOne(state.playerInnings, state.shooter),
-        rackPlayerInnings: addOne(state.rackPlayerInnings, state.shooter),
+        playerInnings: isBreakVisit
+          ? state.playerInnings
+          : addOne(state.playerInnings, state.shooter),
+        rackPlayerInnings: isBreakVisit
+          ? state.rackPlayerInnings
+          : addOne(state.rackPlayerInnings, state.shooter),
       };
     }
 
