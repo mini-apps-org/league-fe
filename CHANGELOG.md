@@ -1,6 +1,22 @@
+# 2026-12-21
+
+- feat(match): update logic count innings
+- docs: move domain docs into module docs folders
+
 ## [TBD](https://github.com/mini-apps-org/league-fe/releases/tag/TBD) - 2026-12-XX
 
-- [#TBD](https://github.com/mini-apps-org/league-fe/pull/TBD)
+- [#27](https://github.com/mini-apps-org/league-fe/pull/27)
+  - feat(match): rework the night and scoring screen headers; the scoring screen shows both team names above the player cards
+  - feat(match): count innings per player and send `home_innings` / `away_innings` with the result; `innings` becomes `total_innings`
+  - refactor(match): rename `PlayerMatch` fields to match league-be, e.g. `first_put_up` to `first_put_up_side` and `home_team_submitted` to `is_home_result_submitted`
+  - refactor(match): remove the old draft types, components and admin team-match code
+
+- [#25](https://github.com/mini-apps-org/league-fe/pull/25)
+  - feat(match): take over scoring from a teammate's phone; the request is auto-granted after 20 s with no answer
+  - docs(match): document how a take-over survives a reload, in `README_TAKEOVER.md`
+  - refactor(match): check null and undefined with `!`
+
+- [#24](https://github.com/mini-apps-org/league-fe/pull/24)
   - feat(match): put up both players of a match on one phone, while other phones see the put-up as locked
   - feat(match): live scorekeeper at `/matches/:id/live/:order`, where each team scores its match rack by rack on its own phone
   - feat(match): scorekeeper records who won the lag, undoes the last rack or the lag, and resets the match
@@ -9,6 +25,9 @@
   - style(toast): centre toasts and colour them by type
   - refactor(match): rename `getTeamName` to `getTeamNameBySide`
   - docs(match): document the put-up workflow in `src/docs/README_PUT_UP.md`
+
+- [#23](https://github.com/mini-apps-org/league-fe/pull/23)
+  - feat: set up the harness: `scripts/init.sh`, `scripts/check-features.sh`, `README_HARNESS_PROCESS.md` and the auth model doc
 
 ## [0.7.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.7.0) - 2026-12-13
 
