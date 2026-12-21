@@ -22,15 +22,15 @@ The process follows the
 
 ## 1. What you need once
 
-| Need                 | How                                                                                                                                         |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node 24 and pnpm 10  | `nvm use` (reads `.nvmrc`), then `corepack enable`                                                                                          |
-| Dependencies and env | `pnpm install`, then `cp .env.example .env.local`                                                                                           |
-| league-be running    | Start it locally on `http://localhost:9200`, with `FRONTEND_URL` set to `http://localhost:5174`. Without it the app stops at the login page |
-| `jq`                 | `brew install jq`. The harness scripts read `features.json` with it                                                                         |
-| Claude Code          | Installed and signed in. Open the repo once and accept the workspace trust prompt                                                           |
-| The team's agents    | `planner`, `tracker`, `frontend-dev`, `backend-dev`, `tester` in `~/.claude/agents/`. Ask the team where to copy them from                  |
-| The design canvases  | Ask the designer to share each canvas with you on claude.ai. Claude reads them through your account                                         |
+| Need                 | How                                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Node 24 and pnpm 10  | `nvm use` (reads `.nvmrc`), then `corepack enable`                                                                                                            |
+| Dependencies and env | `pnpm install`, then `cp .env.example .env.local`                                                                                                             |
+| league-be running    | Start it locally on `http://localhost:9200`, with `FRONTEND_URL` set to `http://localhost:5174`. Without it the app stops at the login page                   |
+| `jq`                 | `brew install jq`. The harness scripts read `features.json` with it                                                                                           |
+| Claude Code          | Installed and signed in. Open the repo once and accept the workspace trust prompt                                                                             |
+| The team's agents    | `planner`, `tracker`, `frontend-dev`, `tester` in [`.claude/agents/`](../../.claude/agents/), shipped with the repo. `~/.claude/agents/` is only the fallback |
+| The design canvases  | Ask the designer to share each canvas with you on claude.ai. Claude reads them through your account                                                           |
 
 Check it all at once:
 
@@ -57,7 +57,7 @@ Who may set which status in `features.json`:
 | Status                        | Set by                                          |
 | ----------------------------- | ----------------------------------------------- |
 | `not-started`, `blocked`      | `planner`                                       |
-| `in-progress` → `implemented` | `frontend-dev` / `backend-dev` (the builder)    |
+| `in-progress` → `implemented` | `frontend-dev` (the builder)                    |
 | `pass`, `fail`                | `tester` or you, after doing the `verify` steps |
 | `fail` from a code review     | `planner`, recording `tracker`'s verdict        |
 
@@ -135,8 +135,9 @@ Two ways to run it. Both end with the feature at `implemented`.
 
 #### A. Guided
 
-Tell `planner` to start. It hands one feature `id` at a time to `frontend-dev` (or
-`backend-dev` for league-be work). For each feature, the builder:
+Tell `planner` to start. It hands one feature `id` at a time to `frontend-dev`. A feature that
+needs a league-be change is set `blocked` and done in the league-be repo. For each feature,
+the builder:
 
 1. Sets it to `in-progress`.
 2. For a UI feature, reads each artboard in its `design` field.
