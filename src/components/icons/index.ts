@@ -34,6 +34,7 @@ export {
   Moon,
   Pencil,
   Plus,
+  RotateCcw,
   ScrollText,
   Search,
   SearchX,

@@ -95,6 +95,12 @@ export const isConflictError = (err: unknown): boolean => {
   return isApiError(err) && err.code === ERROR_CODE.CONFLICT;
 };
 
+// Any 409: league-be gives most conflicts their own code, and a screen that only needs to
+// refetch what changed does not care which.
+export const isAnyConflictError = (err: unknown): boolean => {
+  return isApiError(err) && Math.trunc(err.code / CODES_PER_STATUS) === 409;
+};
+
 export const isNotFoundError = (err: unknown): boolean => {
   return isApiError(err) && err.code === ERROR_CODE.NOT_FOUND;
 };

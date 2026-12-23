@@ -11,14 +11,14 @@
     "signingOut": "Đang đăng xuất…",
     "account": "Tài khoản",
     "loading": "Đang tải…",
-    "tagline": "Điều hành buổi đấu ngay trên điện thoại.",
+    "tagline": "Điều hành trận đồng đội ngay trên điện thoại.",
     "continueWithGoogle": "Tiếp tục với Google",
     "signingIn": "Đang mở Google…",
     "legal": "Khi tiếp tục, bạn đồng ý với <rules>luật giải</rules> và <privacy>chính sách bảo mật</privacy>.",
-    "brandHeadline": "Điều hành buổi đấu mà không cần bảng điểm giấy.",
+    "brandHeadline": "Điều hành trận đồng đội mà không cần bảng điểm giấy.",
     "brandPointPutUp": "Ra năm người mà không vượt mức 23.",
     "brandPointResults": "Nhập kết quả và theo dõi tỉ số tăng dần.",
-    "brandPointSubmit": "Chốt buổi đấu khi ván cuối kết thúc.",
+    "brandPointSubmit": "Chốt trận đồng đội khi ván cuối kết thúc.",
     "brandSeason": "Fall 2026 · 8-Ball Open",
     "unauthorized": "Bạn không có quyền truy cập trang này",
     "unauthorizedBody": "Tài khoản của bạn không có vai trò mà trang này yêu cầu. Hãy liên hệ quản trị viên giải nếu cần quyền truy cập.",
@@ -51,6 +51,15 @@
     "409004": "Một điện thoại khác đã nhận ghi điểm trận này.",
     "409005": "Một đồng đội đã xin nhận ghi điểm trận này.",
     "409006": "Yêu cầu nhận ghi điểm này đã kết thúc.",
+    "409007": "Một người khác đang ra người.",
+    "409008": "Quyền ra người của bạn đã hết hạn. Hãy bắt đầu ra người lại.",
+    "409009": "Kết quả trận trước chưa được gửi.",
+    "409010": "Cơ thủ này làm đội vượt giới hạn tổng hạng.",
+    "409011": "Cơ thủ này đã đánh trong trận đồng đội này, trong khi đội vẫn còn người chưa đánh.",
+    "409012": "Kết quả của đội bạn đã khoá và không thể thay đổi.",
+    "409013": "Đội vẫn còn cơ thủ có thể đánh trận này.",
+    "409014": "Trận này đã có kết quả được gửi nên không thể đặt lại.",
+    "409015": "Cơ thủ đã đánh phải đồng ý trước khi đánh lần nữa.",
     "500001": "Đã xảy ra lỗi. Vui lòng thử lại."
   },
   "loginError": {
@@ -186,11 +195,11 @@
     "raceUnknown": "Số game cần thắng xác định khi cả hai đã ra người",
     "teamFirst": "{{team}} ra người trước",
     "notFlippedTitle": "Chưa tung đồng xu",
-    "notFlippedBody": "Tung đồng xu ở trang trận đấu để chọn đội ra người trước.",
-    "backToNight": "Về trang trận đấu",
+    "notFlippedBody": "Tung đồng xu ở trang trận đồng đội để chọn đội ra người trước.",
+    "backToNight": "Về trang trận đồng đội",
     "playedMatch": "Đã đấu trận {{orders}}",
     "shortTitle": "Hết người chưa đấu",
-    "shortBody": "Những người chưa đấu tối nay đã ra hết hoặc sẽ vượt mức 23. Một người đã đấu có thể đấu thêm trận nữa, hoặc đội chịu xử thua trận này.",
+    "shortBody": "Những người chưa đấu trong trận đồng đội này đã ra hết hoặc sẽ vượt mức 23. Một người đã đấu có thể đấu thêm trận nữa, hoặc đội chịu xử thua trận này.",
     "step": "Bước {{n}} / 2",
     "firstPicks": "{{team}} ra người",
     "secondPicks": "{{team}} ra người đáp",
@@ -212,7 +221,33 @@
     "scoreMatch": "Ghi điểm trận {{n}}",
     "waitingResults": "Đang chờ {{teams}} gửi kết quả trận {{n}}.",
     "waitingResultsTitle": "Đang chờ kết quả trận {{n}}",
-    "waitingResultsBody": "Trận {{n}} được ra người khi cả hai đội đã gửi kết quả."
+    "waitingResultsBody": "Trận {{n}} được ra người khi cả hai đội đã gửi kết quả.",
+    "overCap": "Vượt giới hạn",
+    "replay": {
+      "title": "Bạn chắc chắn ra cơ thủ này làm người đánh lại?",
+      "chip": "Đánh lại",
+      "body": "{{name}} đã đánh Trận {{orders}}. Cơ thủ phải đồng ý đánh lần hai, và vẫn tính vào giới hạn SL: {{used}} + {{sl}} = {{total}} / {{cap}}.",
+      "pickOther": "Chọn người khác",
+      "agreed": "{{name}} đã đồng ý đánh lại.",
+      "declined": "{{name}} đã từ chối. Hãy chọn người khác hoặc ghi xử thua.",
+      "agrees": "Có, {{name}} đánh",
+      "declines": "Không, {{name}} từ chối"
+    },
+    "forfeit": {
+      "offer": "{{team}} không có người · Ghi xử thua",
+      "record": "Ghi xử thua",
+      "pickWinner": "{{team}} bỏ Trận {{n}}. Chọn cơ thủ được tính thắng.",
+      "recorded": "Đã ghi Trận {{n}} là xử thua.",
+      "points_one": "+{{count}} điểm",
+      "points_other": "+{{count}} điểm",
+      "zeroPoints": "0 điểm",
+      "winBody": "{{team}} không có người đánh. {{name}} được tính thắng.",
+      "lossBody": "Không còn cơ thủ hợp lệ. {{name}} được tính thắng.",
+      "nightSoFar": "Tổng trận đồng đội",
+      "chipWin": "Trận {{n}} · Thắng do đối thủ bỏ cuộc",
+      "chipLoss": "Trận {{n}} · Thua do bỏ cuộc",
+      "chipNeutral": "Trận {{n}} · Bỏ cuộc"
+    }
   },
   "result": {
     "ofRace": "/ {{race}}",
@@ -220,9 +255,9 @@
     "increase": "Tăng {{field}}"
   },
   "night": {
-    "summaryTitle": "Tổng kết buổi đấu",
-    "submit": "Chốt buổi đấu",
-    "confirmTitle": "Chốt buổi đấu này?",
+    "summaryTitle": "Tổng kết trận đồng đội",
+    "submit": "Chốt trận đồng đội",
+    "confirmTitle": "Chốt trận đồng đội này?",
     "confirmBody": "Sau khi chốt, đội trưởng không sửa được nữa. Quản trị viên vẫn có thể điều chỉnh.",
     "submittedBy": "Chốt bởi {{name}}"
   },
@@ -283,7 +318,8 @@
       "lag": "Bỏ kết quả lag",
       "rack": "Bỏ ván {{n}}",
       "rackStart": "Bỏ bắt đầu ván",
-      "none": "Không có gì để hoàn tác"
+      "none": "Không có gì để hoàn tác",
+      "rackEdit": "Hoàn tác sửa ván {{n}}"
     },
     "prelag": {
       "title": "Chưa có ván nào",
@@ -340,9 +376,17 @@
     },
     "reset": {
       "action": "Đặt lại trận",
-      "title": "Đặt lại trận này?",
-      "description": "Mọi ván sẽ bị xoá và trận bắt đầu lại từ lag, với cùng người chơi.",
-      "confirm": "Đặt lại trận"
+      "title": "Huỷ và đặt lại Trận {{n}}?",
+      "description": "Đã ra nhầm người. Không thể đổi người giữa trận, nên hãy bắt đầu lại trận.",
+      "wipes": "Xoá toàn bộ ván, lượt cơ, lag và thống kê",
+      "pool": "Cả hai cơ thủ trở lại danh sách",
+      "backToPutUp": "Trận quay về bước ra người",
+      "typeToConfirm": "Gõ {{word}} để xác nhận",
+      "confirm": "Đặt lại trận",
+      "done": "Đã đặt lại Trận {{n}}. Hãy ra người lại.",
+      "noticeTitle": "{{team}} đã đặt lại Trận {{n}}",
+      "noticeTitleUnknown": "Trận {{n}} đã được đặt lại",
+      "noticeBody": "Ván, lượt cơ và lag đã bị xoá. Cả hai đội ra người lại."
     },
     "takeover": {
       "scoringNow": "Đang ghi điểm: {{name}}",
@@ -365,6 +409,18 @@
       "autoGranted": "Giờ bạn ghi điểm. Các ván của {{name}} không được chuyển đến, hãy nhập lại các ván đến giờ.",
       "declined": "{{name}} vẫn đang ghi điểm.",
       "badDraft": "Không đọc được các ván vừa nhận. Hãy nhập lại các ván đến giờ."
+    },
+    "editRack": {
+      "title": "Sửa ván {{n}}",
+      "recorded": "Đã ghi: {{name}} thắng · {{outcome}}",
+      "winnerLegend": "Ai thắng ván",
+      "outcomeLegend": "Ván kết thúc thế nào",
+      "wonRack": "{{name}} thắng ván {{n}}",
+      "breakOnly": "Chỉ dành cho người phá ván này",
+      "recalc": "Tỉ số thành {{home}} {{homeGames}} · {{away}} {{awayGames}}.",
+      "recalcWins": "{{name}} chạm đích và thắng trận.",
+      "save": "Lưu ván {{n}}",
+      "open": "Sửa ván {{n}}"
     }
   },
   "verify": {
@@ -398,14 +454,32 @@
       "weekAt": "Tuần {{week}} · {{date}}",
       "home": "Chủ nhà",
       "away": "Khách",
-      "putUpOrderTitle": "Thứ tự ra người",
-      "matchPutsUpFirst": "Trận {{n}} · {{team}} ra người trước",
-      "goToPutUp": "Tới phần ra người",
       "notFoundTitle": "Không tìm thấy trận đội",
       "notFoundBody": "Đường dẫn này trỏ tới một trận đội không tồn tại.",
       "backToSchedule": "Về lịch thi đấu",
       "errorTitle": "Không tải được trận đội này",
-      "errorBody": "Kiểm tra kết nối rồi thử lại."
+      "errorBody": "Kiểm tra kết nối rồi thử lại.",
+      "matchesTitle": "Các trận",
+      "matchN": "Trận {{n}}",
+      "race": "Chạm {{home}}–{{away}}",
+      "notPutUpYet": "Chưa ra người",
+      "score": "Chấm điểm",
+      "putUp": "Ra người",
+      "goToPutUpN": "Đến ra người · Trận {{n}}",
+      "colMatch": "Trận",
+      "colHomePlayer": "Cơ thủ đội nhà",
+      "colAwayPlayer": "Cơ thủ đội khách",
+      "colRace": "Chạm",
+      "colState": "Trạng thái",
+      "colActions": "Thao tác",
+      "state": {
+        "notPutUp": "Chưa ra người",
+        "puttingUp": "Đang ra người",
+        "scoring": "Đang chấm điểm",
+        "resultsIn": "Đã có kết quả"
+      },
+      "submitted": "Đã gửi",
+      "forfeitBy": "{{team}} bỏ cuộc"
     }
   },
   "admin": {
@@ -1007,7 +1081,7 @@
     }
   },
   "divisions": {
-    "intro": "Các bảng đấu của từng mùa: đánh vào tối nào, nhận bao nhiêu đội và quy định danh sách đội.",
+    "intro": "Các bảng đấu của từng mùa: đánh vào ngày nào, nhận bao nhiêu đội và quy định danh sách đội.",
     "session": "Mùa giải",
     "noSessionsTitle": "Chưa có mùa giải",
     "noSessionsBody": "Hãy tạo một mùa giải trước, rồi thêm các bảng đấu của mùa đó.",
@@ -1023,9 +1097,9 @@
       "9-ball": "Bi 9",
       "10-ball": "Bi 10"
     },
-    "noNight": "Chưa chọn tối thi đấu",
+    "noNight": "Chưa chọn ngày thi đấu",
     "strip": {
-      "title": "Các tối thi đấu",
+      "title": "Các ngày thi đấu",
       "divisions_one": "{{count}} bảng đấu",
       "divisions_other": "{{count}} bảng đấu",
       "slots": "Đã lấp {{filled}} / {{total}} suất đội",
@@ -1036,13 +1110,13 @@
       "teams": "{{count}}/{{max}} đội",
       "teamsNoLimit_one": "{{count}} đội",
       "teamsNoLimit_other": "{{count}} đội",
-      "compactLabel": "Số bảng đấu theo tối: {{nights}}",
+      "compactLabel": "Số bảng đấu theo ngày: {{nights}}",
       "compactNight": "{{day}} {{count}}"
     },
     "filters": {
       "search": "Tìm bảng đấu",
       "format": "Thể thức",
-      "play_day": "Tối thi đấu",
+      "play_day": "Ngày thi đấu",
       "status": "Trạng thái",
       "any": "Tất cả",
       "sort": "Sắp xếp",
@@ -1055,8 +1129,8 @@
       "apply": "Xem bảng đấu"
     },
     "sort": {
-      "play_day": "Tối thi đấu, Thứ Hai trước",
-      "-play_day": "Tối thi đấu, Chủ Nhật trước",
+      "play_day": "Ngày thi đấu, Thứ Hai trước",
+      "-play_day": "Ngày thi đấu, Chủ Nhật trước",
       "name": "Tên A–Z",
       "-name": "Tên Z–A",
       "-team_count": "Số đội, nhiều trước",
@@ -1068,7 +1142,7 @@
       "columns": {
         "division": "Bảng đấu",
         "format": "Thể thức",
-        "night": "Tối thi đấu",
+        "night": "Ngày thi đấu",
         "teams": "Số đội",
         "rosterRules": "Quy định danh sách",
         "status": "Trạng thái"
@@ -1086,7 +1160,7 @@
       "allInSession_other": "Tất cả {{count}} bảng đấu trong {{session}}",
       "showingInSession": "Đang hiển thị {{shown}} / {{total}} bảng đấu trong {{session}}",
       "emptyTitle": "{{session}} chưa có bảng đấu",
-      "emptyBody": "Bảng đấu quy định tối thi đấu, số đội và quy định danh sách. Các đội tham gia sau khi bảng được tạo.",
+      "emptyBody": "Bảng đấu quy định ngày thi đấu, số đội và quy định danh sách. Các đội tham gia sau khi bảng được tạo.",
       "noMatchesTitle": "Không có bảng đấu khớp bộ lọc",
       "noMatchesBody": "Thử tìm kiếm khác, hoặc xoá bộ lọc.",
       "errorTitle": "Không tải được danh sách bảng đấu",
@@ -1104,8 +1178,8 @@
       "nameHint": "Không được trùng trong mùa giải này.",
       "format": "Thể thức",
       "formatLocked": "Bị khoá khi đã có trận đấu.",
-      "night": "Tối thi đấu",
-      "nightHint": "Một cơ thủ không thể ở hai đội thi đấu cùng một tối.",
+      "night": "Ngày thi đấu",
+      "nightHint": "Một cơ thủ không thể ở hai đội thi đấu cùng một ngày.",
       "nightCount_one": "{{count}} bảng",
       "nightCount_other": "{{count}} bảng",
       "nightFree": "trống",
@@ -1119,7 +1193,7 @@
       "rosterMin": "Tối thiểu",
       "rosterMax": "Tối đa",
       "skillLevelCap": "Trần SL",
-      "skillLevelCapHint": "Tổng skill level một đội xếp ra trong một tối không được vượt quá mức trần.",
+      "skillLevelCapHint": "Tổng skill level một đội xếp ra trong một trận đồng đội không được vượt quá mức trần.",
       "status": "Trạng thái",
       "summary_one": "Sửa {{count}} trường để tiếp tục",
       "summary_other": "Sửa {{count}} trường để tiếp tục",
@@ -1127,8 +1201,8 @@
         "nameRequired": "Nhập tên bảng đấu.",
         "duplicateName": "Đã có bảng đấu khác trong mùa giải này dùng tên này.",
         "format": "Chọn thể thức.",
-        "playDay": "Chọn tối thi đấu.",
-        "clash": "Một số cơ thủ đã thi đấu vào tối này.",
+        "playDay": "Chọn ngày thi đấu.",
+        "clash": "Một số cơ thủ đã thi đấu vào ngày này.",
         "startTime": "Nhập giờ dạng 19:30.",
         "maxTeams": "Nhập số nguyên từ 1 trở lên, hoặc để trống.",
         "maxTeamsBelowTeamCount": "Không được ít hơn {{count}} đội đang có trong bảng.",
@@ -1149,7 +1223,7 @@
     },
     "edit": {
       "title": "Sửa cài đặt",
-      "description": "{{name}} · thay đổi áp dụng từ tối thi đấu kế tiếp.",
+      "description": "{{name}} · thay đổi áp dụng từ ngày thi đấu kế tiếp.",
       "submit": "Lưu thay đổi",
       "notSaved": "Thay đổi chưa được lưu.",
       "failed": "Không lưu được thay đổi",
@@ -1160,7 +1234,7 @@
       "title_other": "{{day}} bị trùng lịch với {{count}} cơ thủ",
       "names": "{{names}} đã thi đấu vào {{day}}.",
       "namesAndMore": "{{names}} và {{count}} người khác đã thi đấu vào {{day}}.",
-      "hint": "Chọn tối khác để lưu, hoặc chuyển các cơ thủ này trước.",
+      "hint": "Chọn ngày khác để lưu, hoặc chuyển các cơ thủ này trước.",
       "seeAll_one": "Xem {{count}} cơ thủ",
       "seeAll_other": "Xem cả {{count}} cơ thủ",
       "player": "{{name}} · {{division}}"
@@ -1196,7 +1270,7 @@
       "settings": {
         "title": "Cài đặt",
         "format": "Thể thức",
-        "night": "Tối thi đấu và giờ bắt đầu",
+        "night": "Ngày thi đấu và giờ bắt đầu",
         "nightAndTime": "{{night}} · {{time}}",
         "teams": "Số đội",
         "rosterRules": "Quy định danh sách"

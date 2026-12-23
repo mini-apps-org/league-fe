@@ -12,6 +12,8 @@ interface ConfirmDrawerProps {
   description?: string;
   confirmLabel: string;
   isPending: boolean;
+  // A guard the caller checks, such as a typed confirmation word.
+  isConfirmDisabled?: boolean;
   errorMessage?: string;
   children?: ReactNode;
   onConfirm: () => void;
@@ -23,6 +25,7 @@ export const ConfirmDrawer = ({
   description,
   confirmLabel,
   isPending,
+  isConfirmDisabled = false,
   errorMessage,
   children,
   onConfirm,
@@ -40,7 +43,11 @@ export const ConfirmDrawer = ({
           <Button variant="outline" disabled={isPending} onClick={onClose}>
             {t('common.cancel')}
           </Button>
-          <Button variant="destructive" disabled={isPending} onClick={onConfirm}>
+          <Button
+            variant="destructive"
+            disabled={isPending || isConfirmDisabled}
+            onClick={onConfirm}
+          >
             {isPending && <LoaderCircle className="animate-spin" aria-hidden />}
             {confirmLabel}
           </Button>

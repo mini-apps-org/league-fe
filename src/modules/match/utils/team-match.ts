@@ -43,8 +43,8 @@ export const getTeamIdBySide = (teamMatch: TeamMatch, side: MatchSide): string =
   return side === 'HOME' ? teamMatch.home_team_id : teamMatch.away_team_id;
 };
 
-export const getPlayerNameBySide = (playerMatch: PlayerMatch, side: MatchSide): string | null => {
-  return side === 'HOME' ? playerMatch?.home_player_name : playerMatch?.away_player_name;
+export const getPlayerNameBySide = (playerMatch: PlayerMatch, side: MatchSide): string => {
+  return (side === 'HOME' ? playerMatch?.home_player_name : playerMatch?.away_player_name) ?? '';
 };
 
 export const getSkillLevelBySide = (playerMatch: PlayerMatch, side: MatchSide): number | null => {
@@ -119,8 +119,8 @@ export interface MatchNames {
 export const getMatchNames = (teamMatch: TeamMatch, playerMatch: PlayerMatch): MatchNames => {
   return {
     players: {
-      HOME: getPlayerNameBySide(playerMatch, 'HOME') ?? getTeamNameBySide(teamMatch, 'HOME'),
-      AWAY: getPlayerNameBySide(playerMatch, 'AWAY') ?? getTeamNameBySide(teamMatch, 'AWAY'),
+      HOME: getPlayerNameBySide(playerMatch, 'HOME'),
+      AWAY: getPlayerNameBySide(playerMatch, 'AWAY'),
     },
     teams: {
       HOME: getTeamNameBySide(teamMatch, 'HOME'),
@@ -128,3 +128,42 @@ export const getMatchNames = (teamMatch: TeamMatch, playerMatch: PlayerMatch): M
     },
   };
 };
+
+// The match the night page's put-up link opens: the last match put up while it still waits
+// for a team's result (its put-up page shows Score or the wait), otherwise the next match to
+// put up. null once all five are put up and both teams have sent every result.
+export const getPutUpLinkOrder = (teamMatch: TeamMatch): number | null => {
+  const waiting = teamMatch.player_matches.find((playerMatch) => {
+    return !isSubmittedByBothTeams(playerMatch);
+  });
+
+  return waiting ? waiting.match_order : getNextPutUpOrder(teamMatch);
+};
+
+// Another phone may still move the team match on: the coin flip, a put-up, a result. True until
+// all five matches are put up and both teams have sent every result.
+export const isNightLive = (teamMatch: TeamMatch): boolean => {
+  const isOpen = teamMatch.status === 'SCHEDULED' || teamMatch.status === 'IN_PROGRESS';
+
+  return teamMatch.put_up_locked_by !== null || (isOpen && getPutUpLinkOrder(teamMatch) !== null);
+};
+
+export type MatchLoopState = 'NOT_PUT_UP' | 'PUTTING_UP' | 'SCORING' | 'RESULTS_IN';
+
+// Where Match `order` is in the loop. Putting up is the next match while a phone holds the
+// lock.
+export const getMatchLoopState = (teamMatch: TeamMatch, order: number): MatchLoopState => {
+  const playerMatch = getPlayerMatch(teamMatch, order);
+
+  if (playerMatch) {
+    return isSubmittedByBothTeams(playerMatch) ? 'RESULTS_IN' : 'SCORING';
+  }
+
+  if (teamMatch.put_up_locked_by !== null && getNextPutUpOrder(teamMatch) === order) {
+    return 'PUTTING_UP';
+  }
+
+  return 'NOT_PUT_UP';
+};
+
+export const MATCH_ORDERS = [1, 2, 3, 4, 5] as const;

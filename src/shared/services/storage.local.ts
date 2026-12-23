@@ -38,6 +38,15 @@ export class LocalStorage implements KeyValueStorage {
     });
   }
 
+  public keys(): Promise<string[]> {
+    return new Promise((resolve) => {
+      const storagePrefix = this.toStorageKey('');
+      const keys = Object.keys(localStorage).filter((key) => key.startsWith(storagePrefix));
+
+      resolve(keys.map((key) => key.slice(storagePrefix.length)));
+    });
+  }
+
   private toStorageKey(key: string): string {
     return `${this.prefix}:${key}`;
   }

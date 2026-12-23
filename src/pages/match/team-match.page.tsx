@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { generatePath, Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { toast } from 'sonner';
 
 import { ArrowLeft, Search, TriangleAlert } from '@/components/icons';
@@ -9,8 +9,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 import type { MatchSide, TeamMatch } from '@/modules/match';
 import {
   CoinFlip,
+  getPutUpLinkOrder,
+  getPutUpPath,
   isMissingTeamMatch,
+  isNightLive,
   matchQueries,
+  PlaydayMatchList,
   useTeamMatch,
   useUpdateFirstPutUp,
 } from '@/modules/match';
@@ -24,16 +28,18 @@ interface TeamMatchNightProps {
   teamMatch: TeamMatch;
 }
 
-// const TeamMacthListAfterSubmit = ({ teamM})
+// While a match is put up or scored on another phone, the night refetches this often.
+const NIGHT_POLL_MS = 2_000;
+const FIRST_ORDER = 1;
 
-// The night before put-up: who plays whom, then the coin flip until the first put-up is
-// saved, then the put-up order of the five matches.
+// The night: who plays whom, then the coin flip until the first put-up is saved, then the
+// five matches and a link to the one that needs attention.
 const TeamMatchNight = ({ teamMatch }: TeamMatchNightProps) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const updateFirstPutUp = useUpdateFirstPutUp();
-  const putUpPath = `${generatePath(ROUTES.TEAM_MATCH_PUT_UP, { id: teamMatch.id })}?order=1`;
+  const putUpLinkOrder = getPutUpLinkOrder(teamMatch);
 
   const handleContinue = async (side: MatchSide) => {
     try {
@@ -41,7 +47,7 @@ const TeamMatchNight = ({ teamMatch }: TeamMatchNightProps) => {
         teamMatchId: teamMatch.id,
         input: { first_put_up_side: side },
       });
-      await navigate(putUpPath);
+      await navigate(getPutUpPath(teamMatch.id, FIRST_ORDER));
     } catch (err) {
       toast.error(messageFor(err));
 
@@ -55,7 +61,7 @@ const TeamMatchNight = ({ teamMatch }: TeamMatchNightProps) => {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4 md:max-w-3xl">
       <div className="flex flex-col gap-1">
         <PageTitle>{t('match.title')}</PageTitle>
         <p className="text-sm text-muted-foreground">
@@ -86,10 +92,14 @@ const TeamMatchNight = ({ teamMatch }: TeamMatchNightProps) => {
         />
       ) : (
         <>
-          <section
-            aria-labelledby="put-up-order-title"
-            className="flex flex-col gap-3 rounded-sheet border border-line bg-card p-4"
-          ></section>
+          <PlaydayMatchList teamMatch={teamMatch} />
+          {!!teamMatch.viewer_side && putUpLinkOrder !== null && (
+            <Button asChild size="lg" className="w-full">
+              <Link to={getPutUpPath(teamMatch.id, putUpLinkOrder)}>
+                {t('match.night.goToPutUpN', { n: putUpLinkOrder })}
+              </Link>
+            </Button>
+          )}
         </>
       )}
     </div>
@@ -99,7 +109,11 @@ const TeamMatchNight = ({ teamMatch }: TeamMatchNightProps) => {
 export const TeamMatchPage = () => {
   const { t } = useTranslation();
   const { id: teamMatchId = '' } = useParams();
-  const teamMatchQuery = useTeamMatch(teamMatchId);
+  const teamMatchQuery = useTeamMatch(teamMatchId, {
+    refetchInterval: (teamMatch) => {
+      return teamMatch && isNightLive(teamMatch) ? NIGHT_POLL_MS : false;
+    },
+  });
 
   if (teamMatchQuery.isPending) {
     return (

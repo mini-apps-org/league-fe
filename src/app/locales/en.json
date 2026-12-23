@@ -11,14 +11,14 @@
     "signingOut": "Signing out…",
     "account": "Account",
     "loading": "Loading…",
-    "tagline": "Run your league night from your phone.",
+    "tagline": "Run your team matches from your phone.",
     "continueWithGoogle": "Continue with Google",
     "signingIn": "Opening Google…",
     "legal": "By continuing you agree to the <rules>league rules</rules> and the <privacy>privacy notice</privacy>.",
-    "brandHeadline": "Run league night without the paper scoresheet.",
+    "brandHeadline": "Run team matches without the paper scoresheet.",
     "brandPointPutUp": "Put up five players without breaking 23.",
     "brandPointResults": "Enter results and watch the score build.",
-    "brandPointSubmit": "Submit the night when the last rack drops.",
+    "brandPointSubmit": "Submit the team match when the last rack drops.",
     "brandSeason": "Fall 2026 · 8-Ball Open",
     "unauthorized": "You don't have access to this page",
     "unauthorizedBody": "Your account doesn't have the role this page needs. Ask your league admin if you need access.",
@@ -51,6 +51,15 @@
     "409004": "Another phone took over scoring this match.",
     "409005": "A teammate has already asked to take over this match.",
     "409006": "That take-over request has already ended.",
+    "409007": "Someone else is putting up right now.",
+    "409008": "Your put-up lock ran out. Start put-up again.",
+    "409009": "The previous match's result has not been sent yet.",
+    "409010": "That player would take the team past the skill level cap.",
+    "409011": "That player already played in this team match, and the team still has a player who has not.",
+    "409012": "Your team's results are locked and can no longer change.",
+    "409013": "The team still has a player who can play this match.",
+    "409014": "A result for this match has already been sent, so it can't be reset.",
+    "409015": "A player who already played must agree before playing again.",
     "500001": "Something went wrong. Please try again."
   },
   "loginError": {
@@ -186,11 +195,11 @@
     "raceUnknown": "Race decided once both players are up",
     "teamFirst": "{{team}} puts up first",
     "notFlippedTitle": "The coin hasn't been flipped",
-    "notFlippedBody": "Flip the coin on the night page to decide who puts up first.",
-    "backToNight": "Back to the night",
+    "notFlippedBody": "Flip the coin on the team match page to decide who puts up first.",
+    "backToNight": "Back to the team match",
     "playedMatch": "Played Match {{orders}}",
     "shortTitle": "No fresh players left",
-    "shortBody": "Everyone who hasn't played tonight is used up or would break 23. A player who already played can play twice, or the team forfeits this match.",
+    "shortBody": "Everyone who hasn't played in this team match is used up or would break 23. A player who already played can play twice, or the team forfeits this match.",
     "step": "Step {{n}} of 2",
     "firstPicks": "{{team}} puts up",
     "secondPicks": "{{team}} answers",
@@ -212,7 +221,33 @@
     "scoreMatch": "Score Match {{n}}",
     "waitingResults": "Waiting for {{teams}} to send Match {{n}}'s result.",
     "waitingResultsTitle": "Waiting for Match {{n}}'s results",
-    "waitingResultsBody": "Match {{n}} is put up once both teams have sent their result."
+    "waitingResultsBody": "Match {{n}} is put up once both teams have sent their result.",
+    "overCap": "Over the cap",
+    "replay": {
+      "title": "Are you sure putting this player as a replay player?",
+      "chip": "Replay player",
+      "body": "{{name}} already played Match {{orders}}. They must agree to play twice, and the SL cap still counts them: {{used}} + {{sl}} = {{total}} of {{cap}}.",
+      "pickOther": "Pick someone else",
+      "agreed": "{{name}} agreed to play again.",
+      "declined": "{{name}} declined. Pick someone else or record a forfeit.",
+      "agrees": "Yes, {{name}} plays",
+      "declines": "No, {{name}} declines"
+    },
+    "forfeit": {
+      "offer": "{{team}} can’t field a player · Record forfeit",
+      "record": "Record forfeit",
+      "pickWinner": "{{team}} forfeits Match {{n}}. Pick the player credited with the win.",
+      "recorded": "Match {{n}} logged as a forfeit.",
+      "points_one": "+{{count}} pt",
+      "points_other": "+{{count}} pts",
+      "zeroPoints": "0 pts",
+      "winBody": "{{team}} couldn’t field a player. {{name}} is credited with the win.",
+      "lossBody": "No eligible player was left. {{name}} is credited with the win.",
+      "nightSoFar": "Team match so far",
+      "chipWin": "Match {{n}} · Win by forfeit",
+      "chipLoss": "Match {{n}} · Loss by forfeit",
+      "chipNeutral": "Match {{n}} · Forfeit"
+    }
   },
   "result": {
     "ofRace": "/ {{race}}",
@@ -220,9 +255,9 @@
     "increase": "Increase {{field}}"
   },
   "night": {
-    "summaryTitle": "Night summary",
-    "submit": "Submit night",
-    "confirmTitle": "Submit this night?",
+    "summaryTitle": "Team match summary",
+    "submit": "Submit team match",
+    "confirmTitle": "Submit this team match?",
     "confirmBody": "Scores are final for captains after submitting. An admin can still make corrections.",
     "submittedBy": "Submitted by {{name}}"
   },
@@ -283,7 +318,8 @@
       "lag": "Undo the lag",
       "rack": "Undo rack {{n}}",
       "rackStart": "Undo starting the rack",
-      "none": "Nothing to undo"
+      "none": "Nothing to undo",
+      "rackEdit": "Undo the edit to rack {{n}}"
     },
     "prelag": {
       "title": "No racks yet",
@@ -340,9 +376,17 @@
     },
     "reset": {
       "action": "Reset match",
-      "title": "Reset this match?",
-      "description": "Every rack is cleared and the match starts again from the lag, with the same players.",
-      "confirm": "Reset match"
+      "title": "Cancel and reset Match {{n}}?",
+      "description": "The wrong player was put up. Players can’t be swapped mid-match, so start the match over.",
+      "wipes": "All racks, innings, lag and stats are wiped",
+      "pool": "Both players go back to the roster pool",
+      "backToPutUp": "The match goes back to put-up",
+      "typeToConfirm": "Type {{word}} to confirm",
+      "confirm": "Reset match",
+      "done": "Match {{n}} reset. Put it up again.",
+      "noticeTitle": "{{team}} reset Match {{n}}",
+      "noticeTitleUnknown": "Match {{n}} was reset",
+      "noticeBody": "Racks, innings and the lag were wiped. Put-up starts again for both teams."
     },
     "takeover": {
       "scoringNow": "Scoring now: {{name}}",
@@ -365,6 +409,18 @@
       "autoGranted": "You keep score now. {{name}}’s racks didn’t arrive, so enter the racks so far.",
       "declined": "{{name}} is still scoring.",
       "badDraft": "The racks that arrived couldn’t be read. Enter the racks so far."
+    },
+    "editRack": {
+      "title": "Edit rack {{n}}",
+      "recorded": "Recorded as: {{name}} won · {{outcome}}",
+      "winnerLegend": "Who won the rack",
+      "outcomeLegend": "How it ended",
+      "wonRack": "{{name}} won rack {{n}}",
+      "breakOnly": "Only for the player who broke this rack",
+      "recalc": "Score becomes {{home}} {{homeGames}} · {{away}} {{awayGames}}.",
+      "recalcWins": "{{name}} reaches the race and wins the match.",
+      "save": "Save rack {{n}}",
+      "open": "Edit rack {{n}}"
     }
   },
   "verify": {
@@ -398,14 +454,32 @@
       "weekAt": "Week {{week}} · {{date}}",
       "home": "Home",
       "away": "Away",
-      "putUpOrderTitle": "Put-up order",
-      "matchPutsUpFirst": "Match {{n}} · {{team}} puts up first",
-      "goToPutUp": "Go to put-up",
       "notFoundTitle": "Team match not found",
       "notFoundBody": "This link points to a team match that doesn't exist.",
       "backToSchedule": "Back to schedule",
       "errorTitle": "This team match couldn't load",
-      "errorBody": "Check your connection and try again."
+      "errorBody": "Check your connection and try again.",
+      "matchesTitle": "Matches",
+      "matchN": "Match {{n}}",
+      "race": "Race {{home}}–{{away}}",
+      "notPutUpYet": "Not put up yet",
+      "score": "Score",
+      "putUp": "Put up",
+      "goToPutUpN": "Go to put-up · Match {{n}}",
+      "colMatch": "Match",
+      "colHomePlayer": "Home player",
+      "colAwayPlayer": "Away player",
+      "colRace": "Race",
+      "colState": "State",
+      "colActions": "Actions",
+      "state": {
+        "notPutUp": "Not put up",
+        "puttingUp": "Putting up",
+        "scoring": "Scoring",
+        "resultsIn": "Results in"
+      },
+      "submitted": "Submitted",
+      "forfeitBy": "Forfeit by {{team}}"
     }
   },
   "admin": {
@@ -1007,7 +1081,7 @@
     }
   },
   "divisions": {
-    "intro": "Each session's divisions: the night they play, how many teams they take and their roster rules.",
+    "intro": "Each session's divisions: the day they play, how many teams they take and their roster rules.",
     "session": "Session",
     "noSessionsTitle": "No sessions yet",
     "noSessionsBody": "Create a session first, then add its divisions.",
@@ -1023,9 +1097,9 @@
       "9-ball": "9-Ball",
       "10-ball": "10-Ball"
     },
-    "noNight": "No night set",
+    "noNight": "No play day set",
     "strip": {
-      "title": "Match nights",
+      "title": "Play days",
       "divisions_one": "{{count}} division",
       "divisions_other": "{{count}} divisions",
       "slots": "{{filled}} of {{total}} team slots filled",
@@ -1036,13 +1110,13 @@
       "teams": "{{count}}/{{max}} teams",
       "teamsNoLimit_one": "{{count}} team",
       "teamsNoLimit_other": "{{count}} teams",
-      "compactLabel": "Divisions by night: {{nights}}",
+      "compactLabel": "Divisions by play day: {{nights}}",
       "compactNight": "{{day}} {{count}}"
     },
     "filters": {
       "search": "Search divisions",
       "format": "Format",
-      "play_day": "Night",
+      "play_day": "Play day",
       "status": "Status",
       "any": "Any",
       "sort": "Sort",
@@ -1055,8 +1129,8 @@
       "apply": "Show divisions"
     },
     "sort": {
-      "play_day": "Night, Monday first",
-      "-play_day": "Night, Sunday first",
+      "play_day": "Play day, Monday first",
+      "-play_day": "Play day, Sunday first",
       "name": "Name A–Z",
       "-name": "Name Z–A",
       "-team_count": "Teams, most first",
@@ -1068,7 +1142,7 @@
       "columns": {
         "division": "Division",
         "format": "Format",
-        "night": "Night",
+        "night": "Play day",
         "teams": "Teams",
         "rosterRules": "Roster rules",
         "status": "Status"
@@ -1086,7 +1160,7 @@
       "allInSession_other": "All {{count}} divisions in {{session}}",
       "showingInSession": "Showing {{shown}} of {{total}} divisions in {{session}}",
       "emptyTitle": "No divisions in {{session}} yet",
-      "emptyBody": "A division sets the night, the number of teams and the roster rules. Teams join once it exists.",
+      "emptyBody": "A division sets the play day, the number of teams and the roster rules. Teams join once it exists.",
       "noMatchesTitle": "No divisions match these filters",
       "noMatchesBody": "Try another search, or clear the filters.",
       "errorTitle": "Divisions couldn't load",
@@ -1104,8 +1178,8 @@
       "nameHint": "Must be unique in this session.",
       "format": "Game format",
       "formatLocked": "Locked once matches are played.",
-      "night": "Match night",
-      "nightHint": "Players can't join two teams on the same night.",
+      "night": "Play day",
+      "nightHint": "Players can't join two teams on the same play day.",
       "nightCount_one": "{{count}} div",
       "nightCount_other": "{{count}} div",
       "nightFree": "free",
@@ -1119,7 +1193,7 @@
       "rosterMin": "Min players",
       "rosterMax": "Max players",
       "skillLevelCap": "SL cap",
-      "skillLevelCapHint": "The skill levels a team puts up on a night can't add up past the cap.",
+      "skillLevelCapHint": "The skill levels a team puts up in one team match can't add up past the cap.",
       "status": "Status",
       "summary_one": "Fix {{count}} field to continue",
       "summary_other": "Fix {{count}} fields to continue",
@@ -1127,8 +1201,8 @@
         "nameRequired": "Enter a name for the division.",
         "duplicateName": "Another division in this session already has this name.",
         "format": "Choose a game format.",
-        "playDay": "Choose the match night.",
-        "clash": "Some players already play on this night.",
+        "playDay": "Choose the play day.",
+        "clash": "Some players already play on this day.",
         "startTime": "Enter a time such as 19:30.",
         "maxTeams": "Enter a whole number of at least 1, or leave it empty.",
         "maxTeamsBelowTeamCount": "Can't be below the {{count}} teams already in it.",
@@ -1149,7 +1223,7 @@
     },
     "edit": {
       "title": "Edit settings",
-      "description": "{{name}} · changes apply from the next match night.",
+      "description": "{{name}} · changes apply from the next play day.",
       "submit": "Save changes",
       "notSaved": "The changes weren't saved.",
       "failed": "Couldn't save the changes",
@@ -1160,7 +1234,7 @@
       "title_other": "{{day}} clashes for {{count}} players",
       "names": "{{names}} already play on {{day}}.",
       "namesAndMore": "{{names}} and {{count}} more already play on {{day}}.",
-      "hint": "Pick another night to save, or move these players first.",
+      "hint": "Pick another play day to save, or move these players first.",
       "seeAll_one": "See the {{count}} player",
       "seeAll_other": "See all {{count}} players",
       "player": "{{name}} · {{division}}"
@@ -1196,7 +1270,7 @@
       "settings": {
         "title": "Settings",
         "format": "Game format",
-        "night": "Match night and start",
+        "night": "Play day and start",
         "nightAndTime": "{{night}} · {{time}}",
         "teams": "Teams",
         "rosterRules": "Roster rules"

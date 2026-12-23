@@ -1,8 +1,9 @@
 import type { MatchSide, PlayerMatch } from '../services/match.type';
 import { getOtherSide } from './coin';
+import { editRack, getMatchPoints } from './edit-rack';
 import type { RackOutcome } from './rack-outcome';
 import { BREAK_OUTCOMES, isShooterWinOutcome } from './rack-outcome';
-import { pointsFor } from './rules';
+import { loadSentRacks } from './submission';
 
 // One tap on the scorekeeper, appended to the draft. The draft is this list; the screen is
 // computeMatch(events), so undo, reset and reload all replay the same list.
@@ -13,6 +14,10 @@ export type ScoreEvent =
   | { type: 'TIMEOUT' }
   | { type: 'RACK_WON'; outcome: RackOutcome }
   | { type: 'RACK_STARTED' }
+  // A finished rack fixed afterwards: its winner or how it ended.
+  | { type: 'RACK_EDITED'; rackNo: number; winner: MatchSide; outcome: RackOutcome }
+  // The team's sent result, to correct it: the first event of a correction's draft.
+  | { type: 'SENT_RESULT_LOADED'; lagWinner: MatchSide; racks: Rack[] }
   | { type: 'UNDO' }
   | { type: 'MATCH_RESET' };
 
@@ -142,18 +147,7 @@ const winRack = (state: MatchState, setup: MatchSetup, outcome: RackOutcome): Ma
     defensiveShots: state.rackDefensiveShots,
   };
   const isMatchWon = games[winner] >= setup.races[winner];
-  let points: PerSide<number> | null = null;
-
-  if (isMatchWon) {
-    const verdict = pointsFor({
-      homeGames: games.HOME,
-      awayGames: games.AWAY,
-      homeRace: setup.races.HOME,
-      awayRace: setup.races.AWAY,
-    });
-    points =
-      verdict.status === 'complete' ? { HOME: verdict.homePoints, AWAY: verdict.awayPoints } : null;
-  }
+  const points = isMatchWon ? getMatchPoints(games, setup) : null;
 
   return {
     ...state,
@@ -234,6 +228,12 @@ const applyEvent = (state: MatchState, setup: MatchSetup, event: ScoreEvent): Ma
     case 'RACK_STARTED':
       return state.phase === 'BETWEEN_RACKS' ? startRack(state, setup, state.breaker) : state;
 
+    case 'RACK_EDITED':
+      return editRack(state, setup, event);
+
+    case 'SENT_RESULT_LOADED':
+      return loadSentRacks(state, setup, event);
+
     case 'MATCH_RESET':
       return getInitialState(setup);
 
@@ -242,7 +242,12 @@ const applyEvent = (state: MatchState, setup: MatchSetup, event: ScoreEvent): Ma
   }
 };
 
-// UNDO takes back the event before it, any kind but a reset; undoing again goes one further.
+// A reset and a loaded sent result are where undo stops.
+const isUndoBarrier = (event: ScoreEvent): boolean => {
+  return event.type === 'MATCH_RESET' || event.type === 'SENT_RESULT_LOADED';
+};
+
+// UNDO takes back the event before it, but not a barrier; undoing again goes one further.
 const getEffectiveEvents = (events: ScoreEvent[]): ScoreEvent[] => {
   const effective: ScoreEvent[] = [];
 
@@ -253,7 +258,7 @@ const getEffectiveEvents = (events: ScoreEvent[]): ScoreEvent[] => {
     }
 
     const last = effective.at(-1);
-    if (last && last.type !== 'MATCH_RESET') {
+    if (last && !isUndoBarrier(last)) {
       effective.pop();
     }
   });
@@ -270,7 +275,7 @@ export const computeMatch = (events: ScoreEvent[], setup: MatchSetup): MatchStat
   );
   const lastEvent = effective.at(-1) ?? null;
 
-  return { ...state, lastEvent: lastEvent?.type === 'MATCH_RESET' ? null : lastEvent };
+  return { ...state, lastEvent: lastEvent && isUndoBarrier(lastEvent) ? null : lastEvent };
 };
 
 // The races and skill levels put up for the match; null for a row put up without them.

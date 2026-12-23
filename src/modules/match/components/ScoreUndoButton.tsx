@@ -13,7 +13,8 @@ interface ScoreUndoButtonProps {
   onEvent: (event: ScoreEvent) => Promise<void>;
 }
 
-// Takes back the last tap, which its label names; a reset cannot be undone.
+// Takes back the last tap, which its label names; a reset, or the sent result a correction
+// starts from, cannot be undone.
 export const ScoreUndoButton = ({ state, names, isSaving, onEvent }: ScoreUndoButtonProps) => {
   const { t } = useTranslation();
   const lastEvent = state.lastEvent;
@@ -32,6 +33,8 @@ export const ScoreUndoButton = ({ state, names, isSaving, onEvent }: ScoreUndoBu
         return t('liveScoring.undo.rack', { n: state.racks.length });
       case 'RACK_STARTED':
         return t('liveScoring.undo.rackStart');
+      case 'RACK_EDITED':
+        return t('liveScoring.undo.rackEdit', { n: lastEvent.rackNo });
       default:
         return t('liveScoring.undo.none');
     }

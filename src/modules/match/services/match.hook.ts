@@ -41,15 +41,24 @@ export const matchQueries = {
 };
 
 interface TeamMatchQueryOptions {
-  // Milliseconds between refetches, for screens that wait on another phone.
-  refetchInterval?: number;
+  // Milliseconds between refetches, for screens that wait on another phone. A function
+  // decides from the last answer, and false stops the polling.
+  refetchInterval?: number | ((teamMatch: TeamMatch | undefined) => number | false);
 }
 
 export const useTeamMatch = (
   teamMatchId: string,
   { refetchInterval }: TeamMatchQueryOptions = {},
 ): UseQueryResult<TeamMatch> => {
-  return useQuery({ ...matchQueries.teamMatch(teamMatchId), refetchInterval });
+  return useQuery({
+    ...matchQueries.teamMatch(teamMatchId),
+    refetchInterval:
+      typeof refetchInterval === 'function'
+        ? (query) => {
+            return refetchInterval(query.state.data);
+          }
+        : refetchInterval,
+  });
 };
 
 export const usePutUpCandidates = (
@@ -170,9 +179,10 @@ export const useSubmitPlayerMatchResult = (): UseMutationResult<
       return MatchesAPI.submitPlayerMatchResult(teamMatchId, matchOrder, input);
     },
     onSuccess: async (_, { teamMatchId }) => {
-      await queryClient.invalidateQueries({
-        queryKey: matchQueries.teamMatch(teamMatchId).queryKey,
-      });
+      await invalidateKeys(queryClient, [
+        matchQueries.teamMatch(teamMatchId).queryKey,
+        [...MATCH_KEYS.ALL, 'submission', teamMatchId],
+      ]);
     },
   });
 };

@@ -1,10 +1,14 @@
 import { cn } from 'cn';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Pencil } from '@/components/icons';
+
 import { getOtherSide } from '../utils/coin';
-import type { MatchSetup, MatchState, PerSide, Rack } from '../utils/compute-match';
+import type { MatchSetup, MatchState, PerSide, Rack, ScoreEvent } from '../utils/compute-match';
 import { isOnHill } from '../utils/player-badges';
 import { getOutcomeTag, isShooterWinOutcome } from '../utils/rack-outcome';
+import { EditRackDrawer } from './EditRackDrawer';
 
 const HillHillChip = () => {
   const { t } = useTranslation();
@@ -97,14 +101,40 @@ const RackStats = ({ rack }: RackStatsProps) => {
 interface RackRowProps {
   rack: Rack;
   names: PerSide<string>;
+  isBusy: boolean;
+  onEdit?: (rack: Rack) => void;
 }
 
-const RackRow = ({ rack, names }: RackRowProps) => {
+// A finished rack; tapping it opens the edit sheet when the rack can still be fixed.
+const RackRow = ({ rack, names, isBusy, onEdit }: RackRowProps) => {
+  const { t } = useTranslation();
+
+  if (!onEdit) {
+    return (
+      <li className="flex items-center gap-3 rounded-card border border-line bg-card px-3 py-2.5">
+        <RackNumber no={rack.no} />
+        <RackSummary rack={rack} names={names} />
+        <RackStats rack={rack} />
+      </li>
+    );
+  }
+
   return (
-    <li className="flex items-center gap-3 rounded-card border border-line bg-card px-3 py-2.5">
-      <RackNumber no={rack.no} />
-      <RackSummary rack={rack} names={names} />
-      <RackStats rack={rack} />
+    <li>
+      <button
+        type="button"
+        aria-label={t('liveScoring.editRack.open', { n: rack.no })}
+        disabled={isBusy}
+        className="flex w-full items-center gap-3 rounded-card border border-line bg-card px-3 py-2.5 text-left hover:bg-accent disabled:opacity-60"
+        onClick={() => {
+          onEdit(rack);
+        }}
+      >
+        <RackNumber no={rack.no} />
+        <RackSummary rack={rack} names={names} />
+        <RackStats rack={rack} />
+        <Pencil aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+      </button>
     </li>
   );
 };
@@ -113,11 +143,15 @@ interface ScoreRacksProps {
   state: MatchState;
   setup: MatchSetup;
   names: PerSide<string>;
+  isBusy?: boolean;
+  // Given, each rack opens the edit sheet and a save is written as a RACK_EDITED event.
+  onEvent?: (event: ScoreEvent) => Promise<void>;
 }
 
 // The racks played so far: who won each, how it ended, its innings and defensive shots.
-export const ScoreRacks = ({ state, setup, names }: ScoreRacksProps) => {
+export const ScoreRacks = ({ state, setup, names, isBusy = false, onEvent }: ScoreRacksProps) => {
   const { t } = useTranslation();
+  const [editingRack, setEditingRack] = useState<Rack | null>(null);
   const isHillHill = isOnHill(state, setup, 'HOME') && isOnHill(state, setup, 'AWAY');
 
   return (
@@ -130,9 +164,30 @@ export const ScoreRacks = ({ state, setup, names }: ScoreRacksProps) => {
       </div>
       <ol className="flex flex-col gap-2">
         {state.racks.map((rack) => (
-          <RackRow key={rack.no} rack={rack} names={names} />
+          <RackRow
+            key={rack.no}
+            rack={rack}
+            names={names}
+            isBusy={isBusy}
+            onEdit={onEvent && setEditingRack}
+          />
         ))}
       </ol>
+      {editingRack && onEvent && (
+        <EditRackDrawer
+          state={state}
+          setup={setup}
+          rack={editingRack}
+          names={names}
+          onSave={async ({ winner, outcome }) => {
+            setEditingRack(null);
+            await onEvent({ type: 'RACK_EDITED', rackNo: editingRack.no, winner, outcome });
+          }}
+          onClose={() => {
+            setEditingRack(null);
+          }}
+        />
+      )}
     </section>
   );
 };

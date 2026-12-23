@@ -196,8 +196,9 @@ stateDiagram-v2
 
 - Every tap is an event (`LAG_WON`, `TURN_OVER`, `DEFENSIVE_SHOT`, `TIMEOUT`, `RACK_WON`,
   `RACK_STARTED`, `UNDO`, `MATCH_RESET`) appended to the team's draft in IndexedDB
-  (`scorekeeper:v1:{teamMatchId}:{teamId}:{order}`) before the screen shows it. A reload or a
-  lost connection loses nothing.
+  (`scorekeeper:v2:{teamMatchId}:{teamId}:{order}:{playerMatchId}`) before the screen shows it. A reload or a
+  lost connection loses nothing. Opening the scorekeeper deletes this team match's drafts whose
+  player match was reset, and its old `scorekeeper:v1:…` drafts.
 - The screen is `computeMatch(events, setup)`: games, innings, defensive shots, time-outs,
   racks, winner and points.
 - **Confirm result** sends the totals to `PUT …/submission/player-matches/N`, deletes the
@@ -236,15 +237,24 @@ results is 409.
 
 `…` is short for `/team-matches/{id}`.
 
-| Method and path                           | Used by                      | Does                                                                                      |
-| ----------------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------- |
-| `GET …`                                   | Every page, polled on put-up | The night, `put_up_order`, the lock, `player_matches` with submitted flags, `viewer_side` |
-| `PUT …/first-put-up`                      | Coin flip                    | Saves who puts up first in Match 1                                                        |
-| `GET …/put-up-candidates?team_id=`        | Two-step pick                | One team's roster with `played_match_orders`, `is_short_of_players`                       |
-| `PUT …/put-up-lock`                       | Start put-up, renewal        | Claims or renews the 60 s lock                                                            |
-| `PUT …/put-up-lock/release`               | Cancel, leaving the page     | Releases the caller's lock                                                                |
-| `PUT …/player-matches/{order}/put-up`     | Confirm put-up               | Creates the player match with both players, races; releases the lock                      |
-| `PUT …/submission/player-matches/{order}` | Confirm result               | The team's result into its submission                                                     |
+| Method and path                               | Used by                                 | Does                                                                                                     |
+| --------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `GET …`                                       | Every page, polled on put-up            | The night, `put_up_order`, the lock, `player_matches` with submitted flags, `viewer_side`                |
+| `PUT …/first-put-up`                          | Coin flip                               | Saves who puts up first in Match 1                                                                       |
+| `GET …/put-up-candidates?team_id=`            | Two-step pick                           | One team's roster with `played_match_orders`, `is_short_of_players`                                      |
+| `PUT …/put-up-lock`                           | Start put-up, renewal                   | Claims or renews the 60 s lock                                                                           |
+| `PUT …/put-up-lock/release`                   | Cancel, leaving the page                | Releases the caller's lock                                                                               |
+| `PUT …/player-matches/{order}/put-up`         | Confirm put-up                          | Creates the player match with both players, races; releases the lock                                     |
+| `PUT …/submission/player-matches/{order}`     | Confirm result                          | The team's result into its submission                                                                    |
+| `GET …/submission/player-matches/{order}`     | Reopening a sent match                  | The team's sent version with lag and racks, to correct it from where it was sent                         |
+| `PUT …/player-matches/{order}/reset`          | Reset match (typed RESET)               | Takes the match back to put-up before any result is sent                                                 |
+| `PUT …/player-matches/{order}/forfeit`        | Record forfeit                          | Logs the match for the other side's pick, 2–0 points, both submissions                                   |
+| `PUT …/player-matches/{order}/replay-request` | Yes, {name} plays / No, {name} declines | Records whether a player who already played agrees to play this match too, upserted per player and match |
+
+A team short of players picks a player who already played only after the put-up phone records
+their agreement in the replay drawer, and records a forfeit once every replay player who fits
+under the cap has declined (`PutUpFlow`, `ReplayPlayerDrawer`). Each 409 has its own code
+(409007–409015) and copy in `apiError.*`.
 
 ## 9. Where the code lives
 

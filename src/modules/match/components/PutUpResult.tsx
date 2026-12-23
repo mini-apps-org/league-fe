@@ -9,6 +9,7 @@ import {
   getSkillLevelBySide,
   getTeamNameBySide,
 } from '../utils/team-match';
+import { ForfeitResultCard } from './ForfeitResultCard';
 
 const MATCH_SIDES: MatchSide[] = ['HOME', 'AWAY'];
 
@@ -20,6 +21,10 @@ interface PutUpResultProps {
 // A put-up match: both players with the skill levels and races league-be saved at Confirm.
 export const PutUpResult = ({ teamMatch, playerMatch }: PutUpResultProps) => {
   const { t } = useTranslation();
+
+  if (playerMatch.outcome !== 'PLAYED') {
+    return <ForfeitResultCard teamMatch={teamMatch} playerMatch={playerMatch} />;
+  }
 
   return (
     <section
