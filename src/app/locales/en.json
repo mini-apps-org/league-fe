@@ -51,6 +51,15 @@
     "409004": "Another phone took over scoring this match.",
     "409005": "A teammate has already asked to take over this match.",
     "409006": "That take-over request has already ended.",
+    "409007": "Someone else is putting up right now.",
+    "409008": "Your put-up lock ran out. Start put-up again.",
+    "409009": "The previous match's result has not been sent yet.",
+    "409010": "That player would take the team past the skill level cap.",
+    "409011": "That player already played in this team match, and the team still has a player who has not.",
+    "409012": "Your team's results are locked and can no longer change.",
+    "409013": "The team still has a player who can play this match.",
+    "409014": "A result for this match has already been sent, so it can't be reset.",
+    "409015": "A player who already played must agree before playing again.",
     "500001": "Something went wrong. Please try again."
   },
   "loginError": {

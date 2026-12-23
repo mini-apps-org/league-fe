@@ -3,16 +3,19 @@ import type { ApiEnvelope } from '@/shared/types/api';
 
 import { MATCH_ENDPOINTS } from './match.endpoint';
 import type {
+  ForfeitPlayerMatchInput,
   PlayerMatch,
   PutUpCandidates,
   PutUpPlayerMatchInput,
   Scorekeeper,
   ScorekeeperList,
+  SubmissionPlayerMatch,
   SubmitPlayerMatchResultInput,
   TakeoverRequest,
   TeamMatch,
   UpdateFirstPutUpInput,
   UpdateTakeoverRequestInput,
+  UpsertReplayRequestInput,
 } from './match.type';
 
 class BaseMatchesAPI extends BaseAPI {
@@ -143,6 +146,59 @@ class BaseMatchesAPI extends BaseAPI {
   ): Promise<TakeoverRequest> {
     const { data } = await this.patch<ApiEnvelope<TakeoverRequest>>(
       `${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}/takeover-requests/${requestId}`,
+      input,
+    );
+
+    return data;
+  }
+
+  // The caller's team's sent version of one player match, with its racks. 404001 while the
+  // team has not sent it.
+  async fetchSubmissionPlayerMatch(
+    teamMatchId: string,
+    matchOrder: number,
+  ): Promise<SubmissionPlayerMatch> {
+    const { data } = await this.get<ApiEnvelope<SubmissionPlayerMatch>>(
+      `${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}/submission/player-matches/${matchOrder}`,
+    );
+
+    return data;
+  }
+
+  // Takes a match back to put-up: by the team's scorekeeper of it, before any result is sent
+  // (409014 after).
+  async resetPlayerMatch(teamMatchId: string, matchOrder: number): Promise<TeamMatch> {
+    const { data } = await this.put<ApiEnvelope<TeamMatch>>(
+      `${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}/player-matches/${matchOrder}/reset`,
+    );
+
+    return data;
+  }
+
+  // Logs a match as forfeited by a team short of players, by the put-up lock holder. 409013
+  // while that team still has a fresh player.
+  async forfeitPlayerMatch(
+    teamMatchId: string,
+    matchOrder: number,
+    input: ForfeitPlayerMatchInput,
+  ): Promise<PlayerMatch> {
+    const { data } = await this.put<ApiEnvelope<PlayerMatch>>(
+      `${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}/player-matches/${matchOrder}/forfeit`,
+      input,
+    );
+
+    return data;
+  }
+
+  // Records, from the put-up phone, whether a player who already played agrees to play this
+  // match too. Upserted per player and match: answering again replaces the answer.
+  async upsertReplayRequest(
+    teamMatchId: string,
+    matchOrder: number,
+    input: UpsertReplayRequestInput,
+  ): Promise<TeamMatch> {
+    const { data } = await this.put<ApiEnvelope<TeamMatch>>(
+      `${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}/player-matches/${matchOrder}/replay-request`,
       input,
     );
 

@@ -51,6 +51,15 @@
     "409004": "Một điện thoại khác đã nhận ghi điểm trận này.",
     "409005": "Một đồng đội đã xin nhận ghi điểm trận này.",
     "409006": "Yêu cầu nhận ghi điểm này đã kết thúc.",
+    "409007": "Một người khác đang ra người.",
+    "409008": "Quyền ra người của bạn đã hết hạn. Hãy bắt đầu ra người lại.",
+    "409009": "Kết quả trận trước chưa được gửi.",
+    "409010": "Cơ thủ này làm đội vượt giới hạn tổng hạng.",
+    "409011": "Cơ thủ này đã đánh trong trận đồng đội này, trong khi đội vẫn còn người chưa đánh.",
+    "409012": "Kết quả của đội bạn đã khoá và không thể thay đổi.",
+    "409013": "Đội vẫn còn cơ thủ có thể đánh trận này.",
+    "409014": "Trận này đã có kết quả được gửi nên không thể đặt lại.",
+    "409015": "Cơ thủ đã đánh phải đồng ý trước khi đánh lần nữa.",
     "500001": "Đã xảy ra lỗi. Vui lòng thử lại."
   },
   "loginError": {

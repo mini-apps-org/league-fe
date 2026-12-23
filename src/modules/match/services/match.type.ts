@@ -30,11 +30,42 @@ export interface TeamMatch {
   player_matches: PlayerMatch[];
   // The caller's team in this night; null when they are on neither roster.
   viewer_side: MatchSide | null;
+  // The last player match reset back to put-up, and the side that reset it; null when none was.
+  last_reset: LastReset | null;
+  // Players who already played, asked to play a match again, with their answers: one per player
+  // asked per match, in match order.
+  replay_requests: ReplayRequest[];
   created_at: string;
   updated_at: string;
 }
 
 export type PlayerMatchStatus = 'IN_PROGRESS' | 'PUBLISHED';
+
+// PLAYED, or forfeited at put-up by the side named: that side's player is null.
+export type PlayerMatchOutcome = 'PLAYED' | 'FORFEIT_HOME' | 'FORFEIT_AWAY';
+
+export interface LastReset {
+  match_order: number;
+  side: MatchSide | null;
+  reset_at: string;
+}
+
+// The put-up phone records the answer as it asks, so a request never waits.
+export type ReplayRequestStatus = 'AGREED' | 'DECLINED';
+
+export interface ReplayRequest {
+  id: string;
+  player_id: string;
+  player_name: string;
+  match_order: number;
+  status: ReplayRequestStatus;
+  updated_at: string;
+}
+
+export interface PlayerMatchPoints {
+  home_points: number;
+  away_points: number;
+}
 
 // One player against one player, created by the put-up Confirm with both players. Skill
 // levels and races are the snapshot taken then. Rows from before the put-up flow may lack a
@@ -44,6 +75,7 @@ export interface PlayerMatch {
   match_order: number;
   first_put_up_side: MatchSide;
   status: PlayerMatchStatus;
+  outcome: PlayerMatchOutcome;
   home_player_id: string | null;
   home_player_name: string | null;
   home_skill_level: number | null;
@@ -55,6 +87,8 @@ export interface PlayerMatch {
   // Whether each team has sent its result for this match.
   is_home_result_submitted: boolean;
   is_away_result_submitted: boolean;
+  // The points in the caller's team's sent result; null until it is sent.
+  viewer_team_points: PlayerMatchPoints | null;
   updated_at: string;
 }
 
@@ -72,6 +106,51 @@ export interface SubmitPlayerMatchResultInput {
   away_def_shots: number;
   // The version this phone scores with, from the claim or the take-over. A stale one is 409004.
   scorekeeper_version: number;
+}
+
+export interface SubmittedRack {
+  rack_no: number;
+  breaker_side: MatchSide;
+  winner_side: MatchSide;
+  outcome: RackOutcomeCode | null;
+  total_innings: number;
+  home_innings: number;
+  away_innings: number;
+  home_def_shots: number;
+  away_def_shots: number;
+}
+
+export type RackOutcomeCode =
+  'MAKE_8' | 'BREAK_AND_RUN' | 'EIGHT_ON_BREAK' | 'EARLY_8' | 'SCRATCH_ON_8' | 'WRONG_POCKET_8';
+
+// The caller's team's sent version of one player match.
+export interface SubmissionPlayerMatch {
+  match_order: number;
+  outcome: PlayerMatchOutcome;
+  lag_winner_side: MatchSide | null;
+  home_games: number;
+  away_games: number;
+  total_innings: number | null;
+  home_innings: number;
+  away_innings: number;
+  home_def_shots: number;
+  away_def_shots: number;
+  home_points: number;
+  away_points: number;
+  racks: SubmittedRack[];
+  updated_at: string;
+}
+
+// A player who already played: will they play this match too?
+export interface UpsertReplayRequestInput {
+  player_id: string;
+  is_agreed: boolean;
+}
+
+export interface ForfeitPlayerMatchInput {
+  forfeiting_side: MatchSide;
+  // The other side's put-up player, credited with the win.
+  winner_player_id: string;
 }
 
 export type TakeoverRequestStatus =
@@ -156,5 +235,8 @@ export interface PutUpCandidates {
   // No player who has not played tonight can be put up. Players who already played then
   // unlock (one plays twice), or the team forfeits the match.
   is_short_of_players: boolean;
+  // The skill levels the team has put up tonight, and the division's cap on them.
+  skill_level_used: number;
+  skill_level_cap: number;
   candidates: PutUpCandidate[];
 }

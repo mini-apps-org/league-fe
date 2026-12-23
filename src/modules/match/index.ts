@@ -5,6 +5,7 @@ export * from './services/match.api';
 export * from './services/match.endpoint';
 export * from './services/match.hook';
 export * from './services/match.type';
+export * from './services/play-day.hook';
 export * from './utils/compute-match';
 export * from './utils/match-paths';
 export * from './utils/player-badges';
