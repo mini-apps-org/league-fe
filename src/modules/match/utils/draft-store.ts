@@ -13,10 +13,24 @@ const draftStorage: KeyValueStorage = IndexedDBStorage.isSupported()
   ? new IndexedDBStorage(DRAFT_DB_NAME, DRAFT_STORE_NAME)
   : new LocalStorage(DRAFT_DB_NAME);
 
+export interface DraftOwner {
+  teamMatchId: string;
+  teamId: string;
+  matchOrder: number;
+  // A reset deletes the player match and a new put-up creates another: keying on its id keeps
+  // a draft of the reset match from replaying onto the new one.
+  playerMatchId: string;
+}
+
 // TODO vincent: Will refactor later...
 // One draft per player match per team: each team scores the same match on its own phone.
-export const getDraftKey = (teamMatchId: string, teamId: string, matchOrder: number): string => {
-  return `scorekeeper:v1:${teamMatchId}:${teamId}:${matchOrder}`;
+export const getDraftKey = ({
+  teamMatchId,
+  teamId,
+  matchOrder,
+  playerMatchId,
+}: DraftOwner): string => {
+  return `scorekeeper:v2:${teamMatchId}:${teamId}:${matchOrder}:${playerMatchId}`;
 };
 
 export const readDraft = async (key: string): Promise<ScoreEvent[]> => {

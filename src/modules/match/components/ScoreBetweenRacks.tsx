@@ -27,7 +27,7 @@ export const ScoreBetweenRacks = ({
 
   return (
     <>
-      <ScoreRacks state={state} setup={setup} names={names} />
+      <ScoreRacks state={state} setup={setup} names={names} isBusy={isBusy} onEvent={onEvent} />
       <Button
         type="button"
         size="lg"

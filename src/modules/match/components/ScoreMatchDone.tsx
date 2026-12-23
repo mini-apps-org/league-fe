@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 
 import type { MatchSetup, MatchState, PerSide, ScoreEvent } from '../utils/compute-match';
 import { ScoreDone } from './ScoreDone';
+import { ScoreRacks } from './ScoreRacks';
 import { ScoreUndoButton } from './ScoreUndoButton';
 
 interface ScoreMatchDoneProps {
@@ -17,7 +18,8 @@ interface ScoreMatchDoneProps {
   onConfirm: () => Promise<void>;
 }
 
-// The race is reached: the result, Confirm to send it, and Undo to reopen the last rack.
+// The race is reached: the result, Confirm to send it, Undo to reopen the last rack, and the
+// racks, any of which can still be fixed before the result is sent.
 export const ScoreMatchDone = ({
   state,
   setup,
@@ -37,6 +39,7 @@ export const ScoreMatchDone = ({
         {t('liveScoring.done.confirm')}
       </Button>
       <ScoreUndoButton state={state} names={names} isSaving={isBusy} onEvent={onEvent} />
+      <ScoreRacks state={state} setup={setup} names={names} isBusy={isBusy} onEvent={onEvent} />
     </>
   );
 };

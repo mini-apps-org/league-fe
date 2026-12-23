@@ -106,6 +106,9 @@ export interface SubmitPlayerMatchResultInput {
   away_def_shots: number;
   // The version this phone scores with, from the claim or the take-over. A stale one is 409004.
   scorekeeper_version: number;
+  lag_winner_side: MatchSide | null;
+  // The racks in the order they were played; each side won as many as its games.
+  racks: SubmittedRack[];
 }
 
 export interface SubmittedRack {

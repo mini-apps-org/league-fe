@@ -318,7 +318,8 @@
       "lag": "Bỏ kết quả lag",
       "rack": "Bỏ ván {{n}}",
       "rackStart": "Bỏ bắt đầu ván",
-      "none": "Không có gì để hoàn tác"
+      "none": "Không có gì để hoàn tác",
+      "rackEdit": "Hoàn tác sửa ván {{n}}"
     },
     "prelag": {
       "title": "Chưa có ván nào",
@@ -375,9 +376,17 @@
     },
     "reset": {
       "action": "Đặt lại trận",
-      "title": "Đặt lại trận này?",
-      "description": "Mọi ván sẽ bị xoá và trận bắt đầu lại từ lag, với cùng người chơi.",
-      "confirm": "Đặt lại trận"
+      "title": "Huỷ và đặt lại Trận {{n}}?",
+      "description": "Đã ra nhầm người. Không thể đổi người giữa trận, nên hãy bắt đầu lại trận.",
+      "wipes": "Xoá toàn bộ ván, lượt cơ, lag và thống kê",
+      "pool": "Cả hai cơ thủ trở lại danh sách",
+      "backToPutUp": "Trận quay về bước ra người",
+      "typeToConfirm": "Gõ {{word}} để xác nhận",
+      "confirm": "Đặt lại trận",
+      "done": "Đã đặt lại Trận {{n}}. Hãy ra người lại.",
+      "noticeTitle": "{{team}} đã đặt lại Trận {{n}}",
+      "noticeTitleUnknown": "Trận {{n}} đã được đặt lại",
+      "noticeBody": "Ván, lượt cơ và lag đã bị xoá. Cả hai đội ra người lại."
     },
     "takeover": {
       "scoringNow": "Đang ghi điểm: {{name}}",
@@ -400,6 +409,18 @@
       "autoGranted": "Giờ bạn ghi điểm. Các ván của {{name}} không được chuyển đến, hãy nhập lại các ván đến giờ.",
       "declined": "{{name}} vẫn đang ghi điểm.",
       "badDraft": "Không đọc được các ván vừa nhận. Hãy nhập lại các ván đến giờ."
+    },
+    "editRack": {
+      "title": "Sửa ván {{n}}",
+      "recorded": "Đã ghi: {{name}} thắng · {{outcome}}",
+      "winnerLegend": "Ai thắng ván",
+      "outcomeLegend": "Ván kết thúc thế nào",
+      "wonRack": "{{name}} thắng ván {{n}}",
+      "breakOnly": "Chỉ dành cho người phá ván này",
+      "recalc": "Tỉ số thành {{home}} {{homeGames}} · {{away}} {{awayGames}}.",
+      "recalcWins": "{{name}} chạm đích và thắng trận.",
+      "save": "Lưu ván {{n}}",
+      "open": "Sửa ván {{n}}"
     }
   },
   "verify": {

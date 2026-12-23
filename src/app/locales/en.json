@@ -318,7 +318,8 @@
       "lag": "Undo the lag",
       "rack": "Undo rack {{n}}",
       "rackStart": "Undo starting the rack",
-      "none": "Nothing to undo"
+      "none": "Nothing to undo",
+      "rackEdit": "Undo the edit to rack {{n}}"
     },
     "prelag": {
       "title": "No racks yet",
@@ -375,9 +376,17 @@
     },
     "reset": {
       "action": "Reset match",
-      "title": "Reset this match?",
-      "description": "Every rack is cleared and the match starts again from the lag, with the same players.",
-      "confirm": "Reset match"
+      "title": "Cancel and reset Match {{n}}?",
+      "description": "The wrong player was put up. Players can’t be swapped mid-match, so start the match over.",
+      "wipes": "All racks, innings, lag and stats are wiped",
+      "pool": "Both players go back to the roster pool",
+      "backToPutUp": "The match goes back to put-up",
+      "typeToConfirm": "Type {{word}} to confirm",
+      "confirm": "Reset match",
+      "done": "Match {{n}} reset. Put it up again.",
+      "noticeTitle": "{{team}} reset Match {{n}}",
+      "noticeTitleUnknown": "Match {{n}} was reset",
+      "noticeBody": "Racks, innings and the lag were wiped. Put-up starts again for both teams."
     },
     "takeover": {
       "scoringNow": "Scoring now: {{name}}",
@@ -400,6 +409,18 @@
       "autoGranted": "You keep score now. {{name}}’s racks didn’t arrive, so enter the racks so far.",
       "declined": "{{name}} is still scoring.",
       "badDraft": "The racks that arrived couldn’t be read. Enter the racks so far."
+    },
+    "editRack": {
+      "title": "Edit rack {{n}}",
+      "recorded": "Recorded as: {{name}} won · {{outcome}}",
+      "winnerLegend": "Who won the rack",
+      "outcomeLegend": "How it ended",
+      "wonRack": "{{name}} won rack {{n}}",
+      "breakOnly": "Only for the player who broke this rack",
+      "recalc": "Score becomes {{home}} {{homeGames}} · {{away}} {{awayGames}}.",
+      "recalcWins": "{{name}} reaches the race and wins the match.",
+      "save": "Save rack {{n}}",
+      "open": "Edit rack {{n}}"
     }
   },
   "verify": {

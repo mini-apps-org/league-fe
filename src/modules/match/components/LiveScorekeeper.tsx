@@ -24,6 +24,7 @@ interface LiveScorekeeperProps {
   setup: MatchSetup;
   viewerSide: MatchSide;
   onSubmitted: () => void | Promise<void>;
+  onReset: () => void | Promise<void>;
 }
 
 // One team scores one player match rack by rack on this phone: the two players, then the
@@ -35,6 +36,7 @@ export const LiveScorekeeper = ({
   setup,
   viewerSide,
   onSubmitted,
+  onReset,
 }: LiveScorekeeperProps) => {
   const { t } = useTranslation();
   const scorekeeper = useLiveScorekeeper({
@@ -43,6 +45,7 @@ export const LiveScorekeeper = ({
     setup,
     viewerSide,
     onSubmitted,
+    onReset,
   });
   const names = getMatchNames(teamMatch, playerMatch);
 
@@ -60,7 +63,8 @@ export const LiveScorekeeper = ({
     );
   }
 
-  const { state, control, isBusy, isSubmitting, appendEvent, confirmResult } = scorekeeper;
+  const { state, control, isBusy, isSubmitting, appendEvent, confirmResult, resetMatch } =
+    scorekeeper;
   const panelProps = { state, setup, names: names.players, isBusy, onEvent: appendEvent };
 
   if (control.role === 'VIEWER') {
@@ -112,7 +116,13 @@ export const LiveScorekeeper = ({
         <ScoreMatchDone {...panelProps} isSubmitting={isSubmitting} onConfirm={confirmResult} />
       )}
 
-      {state.phase !== 'PRELAG' && <ScoreResetButton isBusy={isBusy} onEvent={appendEvent} />}
+      {!isSubmittedBySide(playerMatch, 'HOME') && !isSubmittedBySide(playerMatch, 'AWAY') && (
+        <ScoreResetButton
+          matchOrder={playerMatch.match_order}
+          isBusy={isBusy}
+          onReset={resetMatch}
+        />
+      )}
 
       {control.incomingTakeover && (
         <TakeoverReleaseDialog

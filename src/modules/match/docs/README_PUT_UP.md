@@ -196,7 +196,7 @@ stateDiagram-v2
 
 - Every tap is an event (`LAG_WON`, `TURN_OVER`, `DEFENSIVE_SHOT`, `TIMEOUT`, `RACK_WON`,
   `RACK_STARTED`, `UNDO`, `MATCH_RESET`) appended to the team's draft in IndexedDB
-  (`scorekeeper:v1:{teamMatchId}:{teamId}:{order}`) before the screen shows it. A reload or a
+  (`scorekeeper:v2:{teamMatchId}:{teamId}:{order}:{playerMatchId}`) before the screen shows it. A reload or a
   lost connection loses nothing.
 - The screen is `computeMatch(events, setup)`: games, innings, defensive shots, time-outs,
   racks, winner and points.
