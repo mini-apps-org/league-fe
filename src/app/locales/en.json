@@ -454,14 +454,32 @@
       "weekAt": "Week {{week}} · {{date}}",
       "home": "Home",
       "away": "Away",
-      "putUpOrderTitle": "Put-up order",
-      "matchPutsUpFirst": "Match {{n}} · {{team}} puts up first",
-      "goToPutUp": "Go to put-up",
       "notFoundTitle": "Team match not found",
       "notFoundBody": "This link points to a team match that doesn't exist.",
       "backToSchedule": "Back to schedule",
       "errorTitle": "This team match couldn't load",
-      "errorBody": "Check your connection and try again."
+      "errorBody": "Check your connection and try again.",
+      "matchesTitle": "Matches",
+      "matchN": "Match {{n}}",
+      "race": "Race {{home}}–{{away}}",
+      "notPutUpYet": "Not put up yet",
+      "score": "Score",
+      "putUp": "Put up",
+      "goToPutUpN": "Go to put-up · Match {{n}}",
+      "colMatch": "Match",
+      "colHomePlayer": "Home player",
+      "colAwayPlayer": "Away player",
+      "colRace": "Race",
+      "colState": "State",
+      "colActions": "Actions",
+      "state": {
+        "notPutUp": "Not put up",
+        "puttingUp": "Putting up",
+        "scoring": "Scoring",
+        "resultsIn": "Results in"
+      },
+      "submitted": "Submitted",
+      "forfeitBy": "Forfeit by {{team}}"
     }
   },
   "admin": {

@@ -1,6 +1,7 @@
 export * from './components/CoinFlip';
 export * from './components/ForfeitResultCard';
 export * from './components/LiveScorekeeper';
+export * from './components/PlaydayMatchList';
 export * from './components/PutUpStage';
 export * from './components/ScoreResetNotice';
 export * from './services/match.api';

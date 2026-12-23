@@ -454,14 +454,32 @@
       "weekAt": "Tuần {{week}} · {{date}}",
       "home": "Chủ nhà",
       "away": "Khách",
-      "putUpOrderTitle": "Thứ tự ra người",
-      "matchPutsUpFirst": "Trận {{n}} · {{team}} ra người trước",
-      "goToPutUp": "Tới phần ra người",
       "notFoundTitle": "Không tìm thấy trận đội",
       "notFoundBody": "Đường dẫn này trỏ tới một trận đội không tồn tại.",
       "backToSchedule": "Về lịch thi đấu",
       "errorTitle": "Không tải được trận đội này",
-      "errorBody": "Kiểm tra kết nối rồi thử lại."
+      "errorBody": "Kiểm tra kết nối rồi thử lại.",
+      "matchesTitle": "Các trận",
+      "matchN": "Trận {{n}}",
+      "race": "Chạm {{home}}–{{away}}",
+      "notPutUpYet": "Chưa ra người",
+      "score": "Chấm điểm",
+      "putUp": "Ra người",
+      "goToPutUpN": "Đến ra người · Trận {{n}}",
+      "colMatch": "Trận",
+      "colHomePlayer": "Cơ thủ đội nhà",
+      "colAwayPlayer": "Cơ thủ đội khách",
+      "colRace": "Chạm",
+      "colState": "Trạng thái",
+      "colActions": "Thao tác",
+      "state": {
+        "notPutUp": "Chưa ra người",
+        "puttingUp": "Đang ra người",
+        "scoring": "Đang chấm điểm",
+        "resultsIn": "Đã có kết quả"
+      },
+      "submitted": "Đã gửi",
+      "forfeitBy": "{{team}} bỏ cuộc"
     }
   },
   "admin": {
