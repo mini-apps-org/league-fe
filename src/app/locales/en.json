@@ -221,7 +221,33 @@
     "scoreMatch": "Score Match {{n}}",
     "waitingResults": "Waiting for {{teams}} to send Match {{n}}'s result.",
     "waitingResultsTitle": "Waiting for Match {{n}}'s results",
-    "waitingResultsBody": "Match {{n}} is put up once both teams have sent their result."
+    "waitingResultsBody": "Match {{n}} is put up once both teams have sent their result.",
+    "overCap": "Over the cap",
+    "replay": {
+      "title": "Are you sure putting this player as a replay player?",
+      "chip": "Replay player",
+      "body": "{{name}} already played Match {{orders}}. They must agree to play twice, and the SL cap still counts them: {{used}} + {{sl}} = {{total}} of {{cap}}.",
+      "pickOther": "Pick someone else",
+      "agreed": "{{name}} agreed to play again.",
+      "declined": "{{name}} declined. Pick someone else or record a forfeit.",
+      "agrees": "Yes, {{name}} plays",
+      "declines": "No, {{name}} declines"
+    },
+    "forfeit": {
+      "offer": "{{team}} can’t field a player · Record forfeit",
+      "record": "Record forfeit",
+      "pickWinner": "{{team}} forfeits Match {{n}}. Pick the player credited with the win.",
+      "recorded": "Match {{n}} logged as a forfeit.",
+      "points_one": "+{{count}} pt",
+      "points_other": "+{{count}} pts",
+      "zeroPoints": "0 pts",
+      "winBody": "{{team}} couldn’t field a player. {{name}} is credited with the win.",
+      "lossBody": "No eligible player was left. {{name}} is credited with the win.",
+      "nightSoFar": "Team match so far",
+      "chipWin": "Match {{n}} · Win by forfeit",
+      "chipLoss": "Match {{n}} · Loss by forfeit",
+      "chipNeutral": "Match {{n}} · Forfeit"
+    }
   },
   "result": {
     "ofRace": "/ {{race}}",

@@ -221,7 +221,33 @@
     "scoreMatch": "Ghi điểm trận {{n}}",
     "waitingResults": "Đang chờ {{teams}} gửi kết quả trận {{n}}.",
     "waitingResultsTitle": "Đang chờ kết quả trận {{n}}",
-    "waitingResultsBody": "Trận {{n}} được ra người khi cả hai đội đã gửi kết quả."
+    "waitingResultsBody": "Trận {{n}} được ra người khi cả hai đội đã gửi kết quả.",
+    "overCap": "Vượt giới hạn",
+    "replay": {
+      "title": "Bạn chắc chắn ra cơ thủ này làm người đánh lại?",
+      "chip": "Đánh lại",
+      "body": "{{name}} đã đánh Trận {{orders}}. Cơ thủ phải đồng ý đánh lần hai, và vẫn tính vào giới hạn SL: {{used}} + {{sl}} = {{total}} / {{cap}}.",
+      "pickOther": "Chọn người khác",
+      "agreed": "{{name}} đã đồng ý đánh lại.",
+      "declined": "{{name}} đã từ chối. Hãy chọn người khác hoặc ghi xử thua.",
+      "agrees": "Có, {{name}} đánh",
+      "declines": "Không, {{name}} từ chối"
+    },
+    "forfeit": {
+      "offer": "{{team}} không có người · Ghi xử thua",
+      "record": "Ghi xử thua",
+      "pickWinner": "{{team}} bỏ Trận {{n}}. Chọn cơ thủ được tính thắng.",
+      "recorded": "Đã ghi Trận {{n}} là xử thua.",
+      "points_one": "+{{count}} điểm",
+      "points_other": "+{{count}} điểm",
+      "zeroPoints": "0 điểm",
+      "winBody": "{{team}} không có người đánh. {{name}} được tính thắng.",
+      "lossBody": "Không còn cơ thủ hợp lệ. {{name}} được tính thắng.",
+      "nightSoFar": "Tổng trận đồng đội",
+      "chipWin": "Trận {{n}} · Thắng do đối thủ bỏ cuộc",
+      "chipLoss": "Trận {{n}} · Thua do bỏ cuộc",
+      "chipNeutral": "Trận {{n}} · Bỏ cuộc"
+    }
   },
   "result": {
     "ofRace": "/ {{race}}",

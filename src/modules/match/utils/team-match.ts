@@ -43,8 +43,8 @@ export const getTeamIdBySide = (teamMatch: TeamMatch, side: MatchSide): string =
   return side === 'HOME' ? teamMatch.home_team_id : teamMatch.away_team_id;
 };
 
-export const getPlayerNameBySide = (playerMatch: PlayerMatch, side: MatchSide): string | null => {
-  return side === 'HOME' ? playerMatch?.home_player_name : playerMatch?.away_player_name;
+export const getPlayerNameBySide = (playerMatch: PlayerMatch, side: MatchSide): string => {
+  return (side === 'HOME' ? playerMatch?.home_player_name : playerMatch?.away_player_name) ?? '';
 };
 
 export const getSkillLevelBySide = (playerMatch: PlayerMatch, side: MatchSide): number | null => {
@@ -119,8 +119,8 @@ export interface MatchNames {
 export const getMatchNames = (teamMatch: TeamMatch, playerMatch: PlayerMatch): MatchNames => {
   return {
     players: {
-      HOME: getPlayerNameBySide(playerMatch, 'HOME') ?? getTeamNameBySide(teamMatch, 'HOME'),
-      AWAY: getPlayerNameBySide(playerMatch, 'AWAY') ?? getTeamNameBySide(teamMatch, 'AWAY'),
+      HOME: getPlayerNameBySide(playerMatch, 'HOME'),
+      AWAY: getPlayerNameBySide(playerMatch, 'AWAY'),
     },
     teams: {
       HOME: getTeamNameBySide(teamMatch, 'HOME'),

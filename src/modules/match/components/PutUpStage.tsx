@@ -7,7 +7,7 @@ import { LoaderCircle, Lock, Users } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { useMe } from '@/modules/auth';
 import { StateCard } from '@/shared/components/StateCard';
-import { isConflictError, messageFor } from '@/shared/utils/errors';
+import { isAnyConflictError, messageFor } from '@/shared/utils/errors';
 
 import { usePutUpLockRenewal } from '../hooks/usePutUpLockRenewal';
 import { matchQueries, useClaimPutUpLock } from '../services/match.hook';
@@ -51,6 +51,7 @@ export const PutUpStage = ({ teamMatch, matchOrder, firstSide }: PutUpStageProps
   const playerMatch = getPlayerMatch(teamMatch, matchOrder);
   const nextOrder = getNextPutUpOrder(teamMatch);
   const viewerSide = teamMatch.viewer_side;
+  const putUpWait = getPutUpWait(teamMatch, matchOrder);
 
   const getPendingTeams = (pendingMatch: PlayerMatch): string => {
     return MATCH_SIDES.filter((side) => !isSubmittedBySide(pendingMatch, side))
@@ -88,7 +89,7 @@ export const PutUpStage = ({ teamMatch, matchOrder, firstSide }: PutUpStageProps
       toast.error(messageFor(err));
 
       // Another phone claimed it first: show who holds it.
-      if (isConflictError(err)) {
+      if (isAnyConflictError(err)) {
         await queryClient.invalidateQueries({
           queryKey: matchQueries.teamMatch(teamMatch.id).queryKey,
         });
@@ -115,22 +116,22 @@ export const PutUpStage = ({ teamMatch, matchOrder, firstSide }: PutUpStageProps
     );
   }
 
-  // if (putUpWait?.reason === 'EARLIER_NOT_PUT_UP') {
-  //   return (
-  //     <StateCard
-  //       icon={Users}
-  //       title={t('putUp.earlierFirstTitle', { n: putUpWait.order })}
-  //       body={t('putUp.earlierFirstBody')}
-  //       action={
-  //         <Button asChild>
-  //           <Link to={getPutUpPath(teamMatch.id, putUpWait.order)}>
-  //             {t('putUp.nextMatch', { n: putUpWait.order })}
-  //           </Link>
-  //         </Button>
-  //       }
-  //     />
-  //   );
-  // }
+  if (putUpWait?.reason === 'EARLIER_NOT_PUT_UP') {
+    return (
+      <StateCard
+        icon={Users}
+        title={t('putUp.earlierFirstTitle', { n: putUpWait.order })}
+        body={t('putUp.earlierFirstBody')}
+        action={
+          <Button asChild>
+            <Link to={getPutUpPath(teamMatch.id, putUpWait.order)}>
+              {t('putUp.nextMatch', { n: putUpWait.order })}
+            </Link>
+          </Button>
+        }
+      />
+    );
+  }
 
   // if (putUpWait?.reason === 'RESULTS_MISSING') {
   //   return (

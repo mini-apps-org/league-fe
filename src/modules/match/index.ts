@@ -1,4 +1,5 @@
 export * from './components/CoinFlip';
+export * from './components/ForfeitResultCard';
 export * from './components/LiveScorekeeper';
 export * from './components/PutUpStage';
 export * from './services/match.api';
@@ -7,6 +8,7 @@ export * from './services/match.hook';
 export * from './services/match.type';
 export * from './services/play-day.hook';
 export * from './utils/compute-match';
+export * from './utils/forfeit';
 export * from './utils/match-paths';
 export * from './utils/player-badges';
 export * from './utils/rack-outcome';
