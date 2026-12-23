@@ -197,7 +197,8 @@ stateDiagram-v2
 - Every tap is an event (`LAG_WON`, `TURN_OVER`, `DEFENSIVE_SHOT`, `TIMEOUT`, `RACK_WON`,
   `RACK_STARTED`, `UNDO`, `MATCH_RESET`) appended to the team's draft in IndexedDB
   (`scorekeeper:v2:{teamMatchId}:{teamId}:{order}:{playerMatchId}`) before the screen shows it. A reload or a
-  lost connection loses nothing.
+  lost connection loses nothing. Opening the scorekeeper deletes this team match's drafts whose
+  player match was reset, and its old `scorekeeper:v1:…` drafts.
 - The screen is `computeMatch(events, setup)`: games, innings, defensive shots, time-outs,
   racks, winner and points.
 - **Confirm result** sends the totals to `PUT …/submission/player-matches/N`, deletes the

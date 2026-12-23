@@ -24,7 +24,8 @@ import { ROUTES } from '@/shared/constants';
 
 const LAST_MATCH_ORDER = 5;
 // The other team may reset the match: the page checks the team match this often. A reset is
-// refused once a result is sent (409014), so the polling stops when the viewer's team has sent.
+// refused once a result is sent (409014), so the polling stops when the viewer's team has sent,
+// and never starts for a viewer on neither roster.
 const LIVE_POLL_MS = 3_000;
 
 // One team scores Match `order` rack by rack on its own phone and sends its result, then goes
@@ -40,7 +41,12 @@ export const TeamMatchLivePage = () => {
       const sentMatch = teamMatch ? getPlayerMatch(teamMatch, matchOrder) : null;
       const sentSide = teamMatch?.viewer_side;
 
-      return sentMatch && sentSide && isSubmittedBySide(sentMatch, sentSide) ? false : LIVE_POLL_MS;
+      // A viewer on neither roster can't send a result, so nothing would stop the polling.
+      if (!sentSide) {
+        return false;
+      }
+
+      return sentMatch && isSubmittedBySide(sentMatch, sentSide) ? false : LIVE_POLL_MS;
     },
   });
   const putUpPath = getPutUpPath(teamMatchId, matchOrder);

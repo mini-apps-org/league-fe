@@ -5,4 +5,6 @@ export interface KeyValueStorage {
   get<T>(key: string): Promise<T | undefined>;
   set<T>(key: string, value: T): Promise<void>;
   remove(key: string): Promise<void>;
+  // Every key held, for a caller that cleans up after itself.
+  keys(): Promise<string[]>;
 }

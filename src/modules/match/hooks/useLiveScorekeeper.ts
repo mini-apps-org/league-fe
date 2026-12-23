@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
@@ -15,7 +15,7 @@ import type {
 import { useResetPlayerMatch, useSubmissionPlayerMatch } from '../services/play-day.hook';
 import type { MatchSetup, MatchState, ScoreEvent } from '../utils/compute-match';
 import { computeMatch } from '../utils/compute-match';
-import { getDraftKey } from '../utils/draft-store';
+import { getDraftKey, pruneDrafts } from '../utils/draft-store';
 import { getRacksFromSubmission, getSubmittedRacks } from '../utils/submission';
 import { getTeamIdBySide, isSubmittedBySide } from '../utils/team-match';
 import { useScoreDraft } from './useScoreDraft';
@@ -81,6 +81,11 @@ export const useLiveScorekeeper = ({
     playerMatchId: playerMatch.id,
   });
   const draft = useScoreDraft(draftKey);
+  // Changes only when a match is put up or reset, not on every poll.
+  const livePlayerMatchIds = teamMatch.player_matches.map((match) => match.id).join(',');
+  const pruneOrphanDrafts = useEffectEvent(() => {
+    pruneDrafts(teamMatch.id, teamMatch.player_matches).catch(console.error);
+  });
   const control = useScorekeeperControl({
     teamMatchId: teamMatch.id,
     matchOrder: playerMatch.match_order,
@@ -95,6 +100,11 @@ export const useLiveScorekeeper = ({
   const sentQuery = useSubmissionPlayerMatch(teamMatch.id, playerMatch.match_order, {
     isEnabled: isCorrection,
   });
+
+  // Drafts of matches reset since this phone last scored are dropped.
+  useEffect(() => {
+    pruneOrphanDrafts();
+  }, [livePlayerMatchIds]);
 
   if (draft.error !== null) {
     return { status: 'ERROR', error: draft.error };

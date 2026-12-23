@@ -73,6 +73,14 @@ export class IndexedDBStorage implements KeyValueStorage {
     await toCommitted(transaction);
   }
 
+  public async keys(): Promise<string[]> {
+    const db = await this.open();
+    const store = db.transaction(this.storeName, 'readonly').objectStore(this.storeName);
+    const keys = await toPromise(store.getAllKeys());
+
+    return keys.filter((key) => typeof key === 'string');
+  }
+
   private open(): Promise<IDBDatabase> {
     this.connection ??= this.connect().catch((error: unknown) => {
       this.connection = null;
