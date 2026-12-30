@@ -1,16 +1,12 @@
 {
   "app": {
-    "name": "Billiard League",
-    "signedIn": "You are signed in. The session lives in a cookie and survives a reload."
+    "name": "Billiard League"
   },
   "auth": {
     "title": "Sign in",
-    "subtitle": "Sign in to continue.",
-    "signInWithGoogle": "Sign in with Google",
     "signOut": "Sign out",
     "signingOut": "Signing out…",
     "account": "Account",
-    "loading": "Loading…",
     "tagline": "Run your team matches from your phone.",
     "continueWithGoogle": "Continue with Google",
     "signingIn": "Opening Google…",
@@ -70,7 +66,6 @@
   "nav": {
     "schedule": "Schedule",
     "standings": "Standings",
-    "profile": "Profile",
     "players": "Players",
     "sessions": "Sessions",
     "teams": "Teams",
@@ -164,34 +159,17 @@
     }
   },
   "schedule": {
-    "title": "Schedule",
-    "session": "Session",
-    "selectSession": "Select a session",
-    "week": "Week {{n}}",
-    "weekShort": "W{{n}}",
-    "weeks": "Weeks",
-    "emptyTitle": "No fixtures this week",
-    "emptyBody": "Try another week or session.",
-    "noSessionTitle": "No active season",
-    "noSessionBody": "An admin needs to create a season and a division first."
+    "title": "Schedule"
   },
   "roster": {
     "title": "Roster",
-    "home": "Home",
-    "away": "Away",
-    "player": "Player",
-    "skillLevel": "SL",
-    "startMatch": "Start match",
-    "addPaidMember": "Add paid member",
     "emptyTitle": "No players on this roster",
-    "emptyBody": "A captain can add a paid member of this division.",
-    "caption": "Roster with skill level, record and points"
+    "emptyBody": "A captain can add a paid member of this division."
   },
   "putUp": {
     "title": "Match {{n}} of 5",
     "slUsed": "SL used {{used}}/{{cap}}",
     "confirm": "Confirm put-up",
-    "selectPlayer": "Select a player",
     "raceUnknown": "Race decided once both players are up",
     "teamFirst": "{{team}} puts up first",
     "notFlippedTitle": "The coin hasn't been flipped",
@@ -253,13 +231,6 @@
     "ofRace": "/ {{race}}",
     "decrease": "Decrease {{field}}",
     "increase": "Increase {{field}}"
-  },
-  "night": {
-    "summaryTitle": "Team match summary",
-    "submit": "Submit team match",
-    "confirmTitle": "Submit this team match?",
-    "confirmBody": "Scores are final for captains after submitting. An admin can still make corrections.",
-    "submittedBy": "Submitted by {{name}}"
   },
   "standings": {
     "title": "Standings"
@@ -484,23 +455,6 @@
   },
   "admin": {
     "playersTitle": "Players",
-    "search": "Name or member ID",
-    "searchHint": "Type at least two characters.",
-    "clearSearch": "Clear search",
-    "noResults": "No players match that search.",
-    "team": "Team",
-    "noTeam": "No team",
-    "skillLevel": "Skill level",
-    "racePreview": "vs SL 5: races to {{now}} (was {{before}})",
-    "reason": "Reason",
-    "reasonHelp": "Required. Shown in this player's history.",
-    "saveSkillLevel": "Save skill level",
-    "transfer": "Transfer team",
-    "transferAction": "Transfer",
-    "history": "History",
-    "historyEmpty": "No changes yet.",
-    "changedBy": "by {{name}}",
-    "appliesNextMatch": "Applies from the next match. Played matches keep their snapshot.",
     "teamsTitle": "Teams",
     "divisionsTitle": "Divisions",
     "feesTitle": "Fees",
@@ -512,7 +466,6 @@
       "description": "Seasons of league play. Open a session to manage its weeks and team matches.",
       "new": "New session",
       "searchPlaceholder": "Search sessions by name",
-      "clearFilters": "Clear filters",
       "stats": {
         "active": "Active session",
         "noneActive": "None active",
@@ -524,16 +477,9 @@
         "type": "Type",
         "year": "Year",
         "status": "Status",
-        "sort": "Sort",
         "allTypes": "All types",
         "allYears": "All years",
         "allStatuses": "All statuses"
-      },
-      "chips": {
-        "label": "Active filters",
-        "name": "Name: “{{q}}”",
-        "remove": "Remove filter {{label}}",
-        "clearAll": "Clear all"
       },
       "sort": {
         "-starts_on": "Newest start",
@@ -549,8 +495,7 @@
         "year": "Year",
         "dates": "Dates",
         "status": "Status",
-        "active": "Active",
-        "actions": "Actions"
+        "active": "Active"
       },
       "type": {
         "SPRING": "Spring",
@@ -570,20 +515,9 @@
       "noWeeks": "No weeks scheduled",
       "editSession": "Edit {{name}}",
       "deleteSession": "Delete {{name}}",
-      "footer": {
-        "showing": "Showing {{from}}–{{to}} of {{total}} sessions",
-        "rowHint": "Click a row to open its weeks",
-        "previousPage": "Previous page",
-        "nextPage": "Next page",
-        "rowsPerPage": "Rows per page"
-      },
       "states": {
-        "errorTitle": "We couldn’t load sessions",
-        "retry": "Try again",
         "emptyTitle": "No sessions yet",
-        "emptyBody": "Create your first session, such as Fall 2026, to start scheduling weeks and team matches.",
-        "filteredTitle": "No sessions match these filters",
-        "filteredBody": "Try a different name, or clear the filters to see all {{count}} sessions."
+        "emptyBody": "Create your first session, such as Fall 2026, to start scheduling weeks and team matches."
       },
       "form": {
         "createTitle": "New session",
@@ -654,30 +588,16 @@
       "columns": {
         "team": "Team",
         "captain": "Captain",
-        "created": "Created",
-        "actions": "Actions"
+        "created": "Created"
       },
-      "selectAll": "Select all teams on this page",
-      "select": "Select {{name}}",
-      "actions": "Actions for {{name}}",
-      "open": "Open team",
-      "showing": "Showing {{shown}} of {{total}} teams",
-      "allLoaded_one": "All {{count}} team loaded",
-      "allLoaded_other": "All {{count}} teams loaded",
       "emptyTitle": "No teams yet",
-      "emptyBody": "Create a team in its home division to start building rosters and fixtures.",
-      "noMatchesTitle": "No teams match",
-      "noMatchesBody": "Try another search, or clear the filters.",
-      "errorTitle": "We couldn't load teams",
-      "errorBody": "The server didn't respond. Check your connection, then try again."
+      "emptyBody": "Create a team in its home division to start building rosters and fixtures."
     },
     "filters": {
       "search": "Search teams by name or code",
       "divisionId": "Division ID",
       "venueId": "Venue ID",
-      "invalidId": "Paste the full ID. It looks like 7b1f0a52-2c6e-4d0a-9a3e-1f0c2b9d4e11.",
-      "sort": "Sort teams",
-      "clear": "Clear filters"
+      "invalidId": "Paste the full ID. It looks like 7b1f0a52-2c6e-4d0a-9a3e-1f0c2b9d4e11."
     },
     "sort": {
       "team_code": "Code, A to Z",
@@ -695,10 +615,6 @@
       "needed": "Needs a captain"
     },
     "bulk": {
-      "region": "Selected teams",
-      "selected_one": "{{count}} team selected",
-      "selected_other": "{{count}} teams selected",
-      "clear": "Clear selection",
       "delete_one": "Delete {{count}} team",
       "delete_other": "Delete {{count}} teams",
       "confirmTitle_one": "Delete {{count}} team?",
@@ -991,8 +907,6 @@
     },
     "form": {
       "fullName": "Full name",
-      "memberId": "Member ID",
-      "memberIdHint": "Leave empty until the league assigns one.",
       "skillLevel": "Skill level",
       "skillLevelNote": "A change applies from the player's next match.",
       "skillLevelLocked": "You can't change skill levels.",
@@ -1286,8 +1200,7 @@
         "count_one": "{{count}} team in this division",
         "count_other": "{{count}} teams in this division",
         "emptyTitle": "No teams yet",
-        "emptyBody": "Teams entered into {{name}} show here. Create the first one to start building rosters.",
-        "errorTitle": "This division's teams couldn't load"
+        "emptyBody": "Teams entered into {{name}} show here. Create the first one to start building rosters."
       },
       "notFoundTitle": "Division not found",
       "notFoundBody": "It may have been deleted, or the link is wrong.",
