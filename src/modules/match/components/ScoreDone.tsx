@@ -3,20 +3,18 @@ import { useTranslation } from 'react-i18next';
 
 import type { MatchSide } from '../services/match.type';
 import { getOtherSide } from '../utils/coin';
-import type { MatchSetup, MatchState, PerSide } from '../utils/compute-match';
+import type { MatchState, PerSide } from '../utils/compute-match';
 import { getOutcomeTag } from '../utils/rack-outcome';
 
 const MATCH_SIDES: MatchSide[] = ['HOME', 'AWAY'];
 
 interface ScoreDoneProps {
   state: MatchState;
-  setup: MatchSetup;
   names: PerSide<string>;
 }
 
-// The match is over: the score, the points each team earns and why, and the totals the
-// Confirm sends.
-export const ScoreDone = ({ state, setup, names }: ScoreDoneProps) => {
+// The match is over: the score, the points each team earns, and the totals sent with the result.
+export const ScoreDone = ({ state, names }: ScoreDoneProps) => {
   const { t } = useTranslation();
   const winner = state.winner;
   const points = state.points;
@@ -27,20 +25,6 @@ export const ScoreDone = ({ state, setup, names }: ScoreDoneProps) => {
 
   const loser = getOtherSide(winner);
   const loserGames = state.games[loser];
-
-  const getWhy = (): string => {
-    if (loserGames === 0) {
-      return t('liveScoring.done.whyShutout', { loser: names[loser], winner: names[winner] });
-    }
-    if (loserGames >= setup.races[loser] - 1) {
-      return t('liveScoring.done.whyHill', {
-        loser: names[loser],
-        games: loserGames,
-        race: setup.races[loser],
-      });
-    }
-    return t('liveScoring.done.whyPlain', { loser: names[loser], games: loserGames });
-  };
 
   const accolades = state.racks
     .filter((rack) => rack.outcome === 'BREAK_AND_RUN' || rack.outcome === 'EIGHT_ON_BREAK')
@@ -77,7 +61,6 @@ export const ScoreDone = ({ state, setup, names }: ScoreDoneProps) => {
           </div>
         ))}
       </div>
-      <p className="text-[13px] text-muted-foreground">{getWhy()}</p>
       <dl className="grid grid-cols-3 gap-2 border-t border-line pt-3">
         <div className="flex flex-col">
           <dt className="text-xs text-muted-foreground">{t('liveScoring.done.innings')}</dt>

@@ -35,8 +35,22 @@ export interface TeamMatch {
   // Players who already played, asked to play a match again, with their answers: one per player
   // asked per match, in match order.
   replay_requests: ReplayRequest[];
+  // When the League Operator published the result; null until PUBLISHED.
+  published_at: string | null;
+  // The official team points; null until PUBLISHED.
+  result: TeamMatchResult | null;
   created_at: string;
   updated_at: string;
+}
+
+// The official team points of a published night. Total is subtotal plus bonus.
+export interface TeamMatchResult {
+  home_subtotal: number;
+  away_subtotal: number;
+  home_bonus: number;
+  away_bonus: number;
+  home_total: number;
+  away_total: number;
 }
 
 export type PlayerMatchStatus = 'IN_PROGRESS' | 'PUBLISHED';
@@ -89,7 +103,20 @@ export interface PlayerMatch {
   is_away_result_submitted: boolean;
   // The points in the caller's team's sent result; null until it is sent.
   viewer_team_points: PlayerMatchPoints | null;
+  // The official result, the same for every caller; null until this player match is PUBLISHED.
+  official_result: PlayerMatchOfficialResult | null;
   updated_at: string;
+}
+
+// The agreed result of one player match, copied at publish. Points are without the bonus, which
+// is the team's (TeamMatchResult).
+export interface PlayerMatchOfficialResult {
+  home_games: number;
+  away_games: number;
+  home_points: number;
+  away_points: number;
+  total_innings: number | null;
+  lag_winner_side: MatchSide | null;
 }
 
 // One team's finished result of one player match. league-be computes the points.
@@ -104,6 +131,9 @@ export interface SubmitPlayerMatchResultInput {
   away_innings: number;
   home_def_shots: number;
   away_def_shots: number;
+  // Time-outs each player took in the whole match.
+  home_timeouts: number;
+  away_timeouts: number;
   // The version this phone scores with, from the claim or the take-over. A stale one is 409004.
   scorekeeper_version: number;
   lag_winner_side: MatchSide | null;
@@ -138,6 +168,9 @@ export interface SubmissionPlayerMatch {
   away_innings: number;
   home_def_shots: number;
   away_def_shots: number;
+  // 0 for a result sent before time-outs were.
+  home_timeouts: number;
+  away_timeouts: number;
   home_points: number;
   away_points: number;
   racks: SubmittedRack[];

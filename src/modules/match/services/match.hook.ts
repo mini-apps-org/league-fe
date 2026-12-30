@@ -9,7 +9,6 @@ import type {
   PlayerMatch,
   PutUpCandidates,
   PutUpPlayerMatchInput,
-  SubmitPlayerMatchResultInput,
   TeamMatch,
   UpdateFirstPutUpInput,
 } from './match.type';
@@ -155,34 +154,6 @@ export const usePutUpPlayerMatch = (): UseMutationResult<
         };
       });
       await invalidateKeys(queryClient, [teamMatchKey, MATCH_KEYS.PUT_UP_CANDIDATES]);
-    },
-  });
-};
-
-export interface SubmitPlayerMatchResultVariables {
-  teamMatchId: string;
-  matchOrder: number;
-  input: SubmitPlayerMatchResultInput;
-}
-
-// The answer is the player match with its submitted flags, so the night refetches: the next
-// put-up waits on both teams' results.
-export const useSubmitPlayerMatchResult = (): UseMutationResult<
-  PlayerMatch,
-  ApiRequestError,
-  SubmitPlayerMatchResultVariables
-> => {
-  const queryClient = useQueryClient();
-
-  return useMutation<PlayerMatch, ApiRequestError, SubmitPlayerMatchResultVariables>({
-    mutationFn: ({ teamMatchId, matchOrder, input }) => {
-      return MatchesAPI.submitPlayerMatchResult(teamMatchId, matchOrder, input);
-    },
-    onSuccess: async (_, { teamMatchId }) => {
-      await invalidateKeys(queryClient, [
-        matchQueries.teamMatch(teamMatchId).queryKey,
-        [...MATCH_KEYS.ALL, 'submission', teamMatchId],
-      ]);
     },
   });
 };

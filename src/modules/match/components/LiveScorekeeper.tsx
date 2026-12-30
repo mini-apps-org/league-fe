@@ -1,16 +1,15 @@
-import { useTranslation } from 'react-i18next';
-
-import { Info } from '@/components/icons';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ErrorBanner } from '@/shared/components/ErrorBanner';
 
 import { useLiveScorekeeper } from '../hooks/useLiveScorekeeper';
 import type { MatchSide, PlayerMatch, TeamMatch } from '../services/match.type';
+import { useLocalMatchResults } from '../services/scorecard.hook';
 import type { MatchSetup } from '../utils/compute-match';
+import { getPlayDayBoard } from '../utils/play-day-board';
 import { getMatchNames, isSubmittedBySide } from '../utils/team-match';
 import { ScoreBetweenRacks } from './ScoreBetweenRacks';
 import { ScoreLiveControls } from './ScoreLiveControls';
+import type { ScoreNextStep } from './ScoreMatchDone';
 import { ScoreMatchDone } from './ScoreMatchDone';
 import { ScorePlayerCards } from './ScorePlayerCards';
 import { ScorePrelag } from './ScorePrelag';
@@ -23,7 +22,7 @@ interface LiveScorekeeperProps {
   playerMatch: PlayerMatch;
   setup: MatchSetup;
   viewerSide: MatchSide;
-  onSubmitted: () => void | Promise<void>;
+  nextStep: ScoreNextStep;
   onReset: () => void | Promise<void>;
 }
 
@@ -35,18 +34,17 @@ export const LiveScorekeeper = ({
   playerMatch,
   setup,
   viewerSide,
-  onSubmitted,
+  nextStep,
   onReset,
 }: LiveScorekeeperProps) => {
-  const { t } = useTranslation();
   const scorekeeper = useLiveScorekeeper({
     teamMatch,
     playerMatch,
     setup,
     viewerSide,
-    onSubmitted,
     onReset,
   });
+  const localResults = useLocalMatchResults(teamMatch);
   const names = getMatchNames(teamMatch, playerMatch);
 
   if (scorekeeper.status === 'ERROR') {
@@ -63,9 +61,16 @@ export const LiveScorekeeper = ({
     );
   }
 
-  const { state, control, isBusy, isSubmitting, appendEvent, confirmResult, resetMatch } =
-    scorekeeper;
+  const { state, control, isBusy, appendEvent, resetMatch } = scorekeeper;
   const panelProps = { state, setup, names: names.players, isBusy, onEvent: appendEvent };
+  // The drafts are read when the page opens; this match counts from its live state instead, so
+  // finishing it or editing a rack moves the team points at once.
+  const otherResults = localResults.filter((result) => result.order !== playerMatch.match_order);
+  const thisResult = state.phase === 'DONE' ? [{ order: playerMatch.match_order, state }] : [];
+  const { teamPoints } = getPlayDayBoard(teamMatch, [...otherResults, ...thisResult]);
+  // league-be refuses a reset once either team has sent the result (409014).
+  const canReset =
+    !isSubmittedBySide(playerMatch, 'HOME') && !isSubmittedBySide(playerMatch, 'AWAY');
 
   if (control.role === 'VIEWER') {
     return (
@@ -77,22 +82,14 @@ export const LiveScorekeeper = ({
           onRequest={control.requestTakeover}
           onCancelRequest={control.cancelTakeover}
         />
-        <ScorePlayerCards state={state} setup={setup} teamInfos={names} />
+        <ScorePlayerCards state={state} setup={setup} teamInfos={names} teamPoints={teamPoints} />
       </div>
     );
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <ScorePlayerCards state={state} setup={setup} teamInfos={names} />
-
-      {isSubmittedBySide(playerMatch, viewerSide) && (
-        <Alert>
-          <Info aria-hidden />
-          <AlertDescription>{t('liveScoring.resubmitNote')}</AlertDescription>
-        </Alert>
-      )}
-
+      <ScorePlayerCards state={state} setup={setup} teamInfos={names} teamPoints={teamPoints} />
       {state.phase === 'PRELAG' && (
         <ScorePrelag
           names={names.players}
@@ -112,11 +109,9 @@ export const LiveScorekeeper = ({
         />
       )}
       {state.phase === 'BETWEEN_RACKS' && <ScoreBetweenRacks {...panelProps} />}
-      {state.phase === 'DONE' && (
-        <ScoreMatchDone {...panelProps} isSubmitting={isSubmitting} onConfirm={confirmResult} />
-      )}
+      {state.phase === 'DONE' && <ScoreMatchDone {...panelProps} nextStep={nextStep} />}
 
-      {!isSubmittedBySide(playerMatch, 'HOME') && !isSubmittedBySide(playerMatch, 'AWAY') && (
+      {canReset && (
         <ScoreResetButton
           matchOrder={playerMatch.match_order}
           isBusy={isBusy}

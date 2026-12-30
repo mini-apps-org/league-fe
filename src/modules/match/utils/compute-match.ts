@@ -1,4 +1,4 @@
-import type { MatchSide, PlayerMatch } from '../services/match.type';
+import type { MatchSide } from '../services/match.type';
 import { getOtherSide } from './coin';
 import { editRack, getMatchPoints } from './edit-rack';
 import type { RackOutcome } from './rack-outcome';
@@ -17,7 +17,13 @@ export type ScoreEvent =
   // A finished rack fixed afterwards: its winner or how it ended.
   | { type: 'RACK_EDITED'; rackNo: number; winner: MatchSide; outcome: RackOutcome }
   // The team's sent result, to correct it: the first event of a correction's draft.
-  | { type: 'SENT_RESULT_LOADED'; lagWinner: MatchSide; racks: Rack[] }
+  // timeoutsUsed is missing from a draft saved before time-outs were sent.
+  | {
+      type: 'SENT_RESULT_LOADED';
+      lagWinner: MatchSide;
+      racks: Rack[];
+      timeoutsUsed?: PerSide<number>;
+    }
   | { type: 'UNDO' }
   | { type: 'MATCH_RESET' };
 
@@ -59,6 +65,8 @@ export interface MatchState {
   playerInnings: PerSide<number>;
   rackPlayerInnings: PerSide<number>;
   timeoutsLeft: PerSide<number>;
+  // Time-outs each player took in the whole match.
+  timeoutsUsed: PerSide<number>;
   racks: Rack[];
   winner: MatchSide | null;
   points: PerSide<number> | null;
@@ -99,6 +107,7 @@ const getInitialState = (setup: MatchSetup): MatchState => {
       HOME: getTimeoutsPerRack(setup.skillLevels.HOME),
       AWAY: getTimeoutsPerRack(setup.skillLevels.AWAY),
     },
+    timeoutsUsed: zeroPerSide(),
     racks: [],
     winner: null,
     points: null,
@@ -219,6 +228,7 @@ const applyEvent = (state: MatchState, setup: MatchSetup, event: ScoreEvent): Ma
       return {
         ...state,
         timeoutsLeft: { ...state.timeoutsLeft, [shooter]: state.timeoutsLeft[shooter] - 1 },
+        timeoutsUsed: addOne(state.timeoutsUsed, shooter),
       };
     }
 
@@ -276,23 +286,4 @@ export const computeMatch = (events: ScoreEvent[], setup: MatchSetup): MatchStat
   const lastEvent = effective.at(-1) ?? null;
 
   return { ...state, lastEvent: lastEvent && isUndoBarrier(lastEvent) ? null : lastEvent };
-};
-
-// The races and skill levels put up for the match; null for a row put up without them.
-export const getMatchSetup = (playerMatch: PlayerMatch): MatchSetup | null => {
-  const { home_race, away_race, home_skill_level, away_skill_level } = playerMatch;
-
-  if (
-    home_race === null ||
-    away_race === null ||
-    home_skill_level === null ||
-    away_skill_level === null
-  ) {
-    return null;
-  }
-
-  return {
-    races: { HOME: home_race, AWAY: away_race },
-    skillLevels: { HOME: home_skill_level, AWAY: away_skill_level },
-  };
 };

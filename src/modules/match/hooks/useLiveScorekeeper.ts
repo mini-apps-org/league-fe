@@ -2,10 +2,8 @@ import { useEffect, useEffectEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { ERROR_CODE } from '@/shared/types/errors';
-import { isApiError, messageFor } from '@/shared/utils/errors';
+import { messageFor } from '@/shared/utils/errors';
 
-import { useSubmitPlayerMatchResult } from '../services/match.hook';
 import type {
   MatchSide,
   PlayerMatch,
@@ -16,7 +14,7 @@ import { useResetPlayerMatch, useSubmissionPlayerMatch } from '../services/play-
 import type { MatchSetup, MatchState, ScoreEvent } from '../utils/compute-match';
 import { computeMatch } from '../utils/compute-match';
 import { getDraftKey, pruneDrafts } from '../utils/draft-store';
-import { getRacksFromSubmission, getSubmittedRacks } from '../utils/submission';
+import { getRacksFromSubmission } from '../utils/submission';
 import { getTeamIdBySide, isSubmittedBySide } from '../utils/team-match';
 import { useScoreDraft } from './useScoreDraft';
 import type { ScorekeeperControl } from './useScorekeeperControl';
@@ -27,7 +25,6 @@ interface LiveScorekeeperOptions {
   playerMatch: PlayerMatch;
   setup: MatchSetup;
   viewerSide: MatchSide;
-  onSubmitted: () => void | Promise<void>;
   onReset: () => void | Promise<void>;
 }
 
@@ -39,11 +36,9 @@ export type LiveScorekeeper =
       state: MatchState;
       // Who scores the match, and the take-over between teammates' phones.
       control: Extract<ScorekeeperControl, { status: 'READY' }>;
-      // A tap is being written or the result is being sent: the controls wait.
+      // A tap is being written: the controls wait.
       isBusy: boolean;
-      isSubmitting: boolean;
       appendEvent: (event: ScoreEvent) => Promise<void>;
-      confirmResult: () => Promise<void>;
       // Takes the match back to put-up on league-be, then drops this phone's draft.
       resetMatch: () => Promise<void>;
     };
@@ -59,18 +54,19 @@ const getSentResultEvent = (submission: SubmissionPlayerMatch | undefined): Scor
     type: 'SENT_RESULT_LOADED',
     lagWinner: submission.lag_winner_side,
     racks: getRacksFromSubmission(submission),
+    timeoutsUsed: { HOME: submission.home_timeouts, AWAY: submission.away_timeouts },
   };
 };
 
-// The scorekeeper's logic: the team's draft on this phone, replayed by computeMatch, a tap
-// written before the screen shows it, and Confirm sending the totals then clearing the draft.
-// The first tap on a match nobody scores claims it; Confirm sends the scorekeeper's version.
+// The scorekeeper's logic: the team's draft on this phone, replayed by computeMatch, and a tap
+// written before the screen shows it. Every rack, and the finished match, stay in IndexedDB;
+// nothing goes to league-be until the team submits its scorecard from the night. The first tap
+// on a match nobody scores claims it.
 export const useLiveScorekeeper = ({
   teamMatch,
   playerMatch,
   setup,
   viewerSide,
-  onSubmitted,
   onReset,
 }: LiveScorekeeperOptions): LiveScorekeeper => {
   const { t } = useTranslation();
@@ -92,7 +88,6 @@ export const useLiveScorekeeper = ({
     draftKey,
     draft,
   });
-  const submitResult = useSubmitPlayerMatchResult();
   const resetPlayerMatch = useResetPlayerMatch();
   const [isSaving, setIsSaving] = useState(false);
   // A correction starts from what the team sent, while this phone has no draft of its own.
@@ -122,7 +117,8 @@ export const useLiveScorekeeper = ({
 
   const sentResultEvent = getSentResultEvent(sentQuery.data);
   const prefillEvents = draft.events.length === 0 && sentResultEvent ? [sentResultEvent] : [];
-  const state = computeMatch([...prefillEvents, ...draft.events], setup);
+  const scoredEvents = [...prefillEvents, ...draft.events];
+  const state = computeMatch(scoredEvents, setup);
 
   const appendEvent = async (event: ScoreEvent) => {
     setIsSaving(true);
@@ -134,42 +130,9 @@ export const useLiveScorekeeper = ({
       await draft.appendEvent(...prefillEvents, event);
     } catch {
       toast.error(t('liveScoring.saveFailed'));
+      return;
     } finally {
       setIsSaving(false);
-    }
-  };
-
-  const confirmResult = async () => {
-    const scorekeeperVersion = await control.claim();
-    if (scorekeeperVersion === null) {
-      return;
-    }
-    try {
-      await submitResult.mutateAsync({
-        teamMatchId: teamMatch.id,
-        matchOrder: playerMatch.match_order,
-        input: {
-          home_games: state.games.HOME,
-          away_games: state.games.AWAY,
-          total_innings: state.matchInnings,
-          home_innings: state.playerInnings.HOME,
-          away_innings: state.playerInnings.AWAY,
-          home_def_shots: state.defensiveShots.HOME,
-          away_def_shots: state.defensiveShots.AWAY,
-          scorekeeper_version: scorekeeperVersion,
-          lag_winner_side: state.lagWinner,
-          racks: getSubmittedRacks(state.racks),
-        },
-      });
-      await draft.clearDraft();
-      toast.success(t('liveScoring.sent', { n: playerMatch.match_order }));
-      await onSubmitted();
-    } catch (err) {
-      toast.error(messageFor(err));
-      // A teammate took over: the poll turns this phone view-only, and its draft stays.
-      if (isApiError(err) && err.code === ERROR_CODE.SCOREKEEPER_VERSION_STALE) {
-        await control.refresh();
-      }
     }
   };
 
@@ -191,10 +154,8 @@ export const useLiveScorekeeper = ({
     status: 'READY',
     state,
     control,
-    isBusy: isSaving || submitResult.isPending || resetPlayerMatch.isPending || control.isBusy,
-    isSubmitting: submitResult.isPending,
+    isBusy: isSaving || resetPlayerMatch.isPending || control.isBusy,
     appendEvent,
-    confirmResult,
     resetMatch,
   };
 };

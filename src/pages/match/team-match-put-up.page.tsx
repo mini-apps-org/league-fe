@@ -112,18 +112,19 @@ export const TeamMatchPutUpPage = () => {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
+        <div className="flex items-center">
+          <Button asChild variant="ghost" size="sm" className="shrink-0">
+            <Link to={nightPath} aria-label={t('putUp.backToNight')}>
+              <ArrowLeft aria-hidden />
+            </Link>
+          </Button>
+          <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
+        </div>
         <p className="text-sm font-semibold text-primary">
           {t('putUp.teamFirst', { team: getTeamNameBySide(teamMatch, firstPutUpSide) })}
         </p>
       </div>
       <PutUpStage teamMatch={teamMatch} matchOrder={matchOrder} firstSide={firstPutUpSide} />
-      <Button asChild variant="outline" className="self-start">
-        <Link to={nightPath}>
-          <ArrowLeft aria-hidden />
-          {t('putUp.backToNight')}
-        </Link>
-      </Button>
     </div>
   );
 };
