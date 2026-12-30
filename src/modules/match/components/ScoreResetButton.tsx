@@ -33,8 +33,7 @@ export const ScoreResetButton = ({ matchOrder, isBusy, onReset }: ScoreResetButt
     <>
       <Button
         type="button"
-        variant="ghost"
-        className="self-center"
+        variant="destructive"
         disabled={isBusy}
         onClick={() => {
           setIsConfirmOpen(true);

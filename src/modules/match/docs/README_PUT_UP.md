@@ -11,26 +11,26 @@ put up on one phone, scored by each team on its own phone. The backend side is l
 3. [Coin flip: who puts up first](#3-coin-flip-who-puts-up-first)
 4. [Put-up: one phone, one lock](#4-put-up-one-phone-one-lock)
 5. [Who can be put up](#5-who-can-be-put-up)
-6. [Scoring and sending the result](#6-scoring-and-sending-the-result)
-7. [The gate: one match at a time](#7-the-gate-one-match-at-a-time)
+6. [Scoring and saving the result](#6-scoring-and-saving-the-result)
+7. [The gate: put up in order](#7-the-gate-put-up-in-order)
 8. [Endpoints](#8-endpoints)
 9. [Where the code lives](#9-where-the-code-lives)
 10. [When something goes wrong](#10-when-something-goes-wrong)
 
 ## 1. The loop
 
-A night has five player matches. Each one goes through the same three steps, and the next one
-cannot start until both teams have sent the previous one's result.
+A night has five player matches, put up in order. Each team scores every match on its own phone
+and never waits for the other team's result. The results stay on the phone until the end: once
+all five matches are entered, a player on the team submits the scorecard, which sends the five
+results and then the scorecard. The two teams meet only there.
 
 ```mermaid
 flowchart LR
     coin["Coin flip<br/>who puts up first"] --> putup
     putup["Put up Match N<br/>one phone, both players"] -- Confirm --> score
-    score["Score Match N<br/>each team on its own phone"] -- "Confirm result" --> wait
-    wait{"Both teams'<br/>results in?"} -- no --> waiting["Put-up for N + 1<br/>waits"]
-    waiting -. "polls every 2 s" .-> wait
-    wait -- "yes, N < 5" --> putup
-    wait -- "yes, N = 5" --> night["Night page"]
+    score["Score Match N<br/>each team on its own phone"] -- "race reached:<br/>saved on the phone" --> next
+    next{"N < 5?"} -- yes --> putup
+    next -- "no" --> night["Night page<br/>a player submits the scorecard"]
 ```
 
 Who puts up first alternates: the coin flip decides Match 1, then Matches 2 to 5 switch sides
@@ -83,7 +83,6 @@ stateDiagram-v2
     [*] --> Check
     Check --> PutUp: Match N is put up
     Check --> EarlierFirst: an earlier match is not put up
-    Check --> WaitResults: Match N - 1 lacks a team's result
     Check --> Picking: this phone holds the lock
     Check --> Locked: another phone holds the lock
     Check --> Start: nobody holds it
@@ -92,18 +91,16 @@ stateDiagram-v2
     Picking --> Start: Cancel put-up (release)
     Picking --> Scoring: Confirm put-up
     PutUp --> Scoring: Score Match N
-    WaitResults --> Check: both results in
     Scoring --> [*]
 ```
 
-| State               | This phone shows                                                                                                                  |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Put up              | The pairing (players, skill levels, races), then **Score Match N**, a wait for the other team's result, or **Put up Match N + 1** |
-| Earlier first       | "Put up Match k first", with a link                                                                                               |
-| Waiting for results | "Waiting for Match N − 1's results", and **Score Match N − 1** if this phone's team is the one missing                            |
-| Picking             | The two-step pick (below)                                                                                                         |
-| Locked              | "{name} is putting up"                                                                                                            |
-| Start               | **Start put-up**                                                                                                                  |
+| State         | This phone shows                                                                                                              |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Put up        | The pairing (players, skill levels, races), **Score Match N** while this phone's team has not sent it, **Put up Match N + 1** |
+| Earlier first | "Put up Match k first", with a link                                                                                           |
+| Picking       | The two-step pick (below)                                                                                                     |
+| Locked        | "{name} is putting up"                                                                                                        |
+| Start         | **Start put-up**                                                                                                              |
 
 ### The two-step pick
 
@@ -176,7 +173,7 @@ which players do not hold.
 - The phone disables played players (`isPutUpPlayable`); league-be checks both rules again on
   Confirm, so two phones can never get around them.
 
-## 6. Scoring and sending the result
+## 6. Scoring and saving the result
 
 After Confirm, the putting-up phone opens `/matches/:id/live/N`; other phones get there with
 **Score Match N**. Each team scores the same match on its own phone, for its own team
@@ -191,7 +188,8 @@ stateDiagram-v2
     LIVE --> BETWEEN_RACKS: rack won, race not reached
     BETWEEN_RACKS --> LIVE: start next rack
     LIVE --> DONE: rack won, race reached
-    DONE --> [*]: Confirm result
+    DONE --> DONE: fix a rack
+    DONE --> [*]: saved on the phone, entered on the night
 ```
 
 - Every tap is an event (`LAG_WON`, `TURN_OVER`, `DEFENSIVE_SHOT`, `TIMEOUT`, `RACK_WON`,
@@ -201,37 +199,30 @@ stateDiagram-v2
   player match was reset, and its old `scorekeeper:v1:…` drafts.
 - The screen is `computeMatch(events, setup)`: games, innings, defensive shots, time-outs,
   racks, winner and points.
-- **Confirm result** sends the totals to `PUT …/submission/player-matches/N`, deletes the
-  draft, and goes to put-up for Match N + 1 (the night page after Match 5).
+- There is no Confirm and no send. The tap that reaches the race is saved to the draft like any
+  other; the done panel says it is saved on this phone and offers **Put up Match N + 1** (the
+  night page after Match 5). Undo and rack edits change the draft only.
+- The night page reads this phone's drafts (`readLocalMatchResults`): a match whose draft
+  reaches the race is **Entered**, with its points. A match scored on another phone has no draft
+  here, so it stays Live on this one; submit from the phone that scored all five (a take-over
+  hands the draft over).
+- Once all five are entered, **Review and submit scorecard** opens a confirm drawer. Submit
+  sends each finished match to `PUT …/submission/player-matches/N` (claiming the scorekeeper
+  first, which keeps this phone's version), then `PUT …/submission`. A failure stops there and
+  shows in the drawer; submitting again overwrites what already went in.
 - Points: 3–0 on a shutout, 2–1 when the loser reached the hill (race − 1), 2–0 otherwise.
   league-be computes them again from the totals.
-- Sending again replaces the team's version until its submission locks.
+- Submitting again replaces the team's version until the other team submits.
 
-## 7. The gate: one match at a time
+## 7. The gate: put up in order
 
-Match N + 1 can be put up only once Match N is put up and **both** teams have sent its result.
+Match N + 1 can be put up once Match N is put up. Results play no part: each team scores Match
+N on its own phone, at its own pace, and neither team waits for the other's result. The two
+versions are compared only when both teams have submitted their scorecards, after all five
+matches.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant H as Home phone
-    participant API as league-be
-    participant W as Away phone
-    H->>API: PUT …/submission/player-matches/1
-    API-->>H: 200, is_home_result_submitted
-    H->>H: put-up for Match 2
-    Note over H: "Waiting for Match 1's results: Away"
-    W->>API: PUT …/submission/player-matches/1
-    API-->>W: 200, both submitted
-    W->>W: put-up for Match 2
-    H->>API: GET /team-matches/{id}
-    API-->>H: Match 1 both submitted
-    Note over H,W: Start put-up appears on both
-```
-
-The phone shows the gate from `is_home_result_submitted` / `is_away_result_submitted` on each player
-match (`getPutUpWait`). league-be holds the same rule: Confirm of Match N + 1 before both
-results is 409.
+The phone shows the gate with `getPutUpWait`. league-be holds the same rule: Confirm of Match
+N + 1 before Match N is put up is 409.
 
 ## 8. Endpoints
 
@@ -245,7 +236,7 @@ results is 409.
 | `PUT …/put-up-lock`                           | Start put-up, renewal                   | Claims or renews the 60 s lock                                                                           |
 | `PUT …/put-up-lock/release`                   | Cancel, leaving the page                | Releases the caller's lock                                                                               |
 | `PUT …/player-matches/{order}/put-up`         | Confirm put-up                          | Creates the player match with both players, races; releases the lock                                     |
-| `PUT …/submission/player-matches/{order}`     | Confirm result                          | The team's result into its submission                                                                    |
+| `PUT …/submission/player-matches/{order}`     | Submit scorecard, once per match        | The team's result into its submission                                                                    |
 | `GET …/submission/player-matches/{order}`     | Reopening a sent match                  | The team's sent version with lag and racks, to correct it from where it was sent                         |
 | `PUT …/player-matches/{order}/reset`          | Reset match (typed RESET)               | Takes the match back to put-up before any result is sent                                                 |
 | `PUT …/player-matches/{order}/forfeit`        | Record forfeit                          | Logs the match for the other side's pick, 2–0 points, both submissions                                   |
@@ -281,7 +272,7 @@ Every failed write shows a toast with `messageFor(err)`; see the conflicts below
 | Two phones confirm the same match       | One stands; the other gets 409 and shows the saved pairing                      |
 | A pick breaks the cap or already played | 409 on Confirm; both lists refetch                                              |
 | Next match before both results          | Put-up shows the wait; a forced Confirm is 409                                  |
-| The team's submission is locked         | Confirm result gets 409; the draft stays on the phone                           |
+| The team's submission is locked         | The submit gets 409; the drafts stay on the phone                               |
 | A tap cannot be written to IndexedDB    | A toast; the tap is not shown, so nothing on screen is unsaved                  |
 
 Every 409 from league-be is code `409001` today, so the toast says the generic conflict copy

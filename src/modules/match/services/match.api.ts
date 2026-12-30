@@ -17,6 +17,7 @@ import type {
   UpdateTakeoverRequestInput,
   UpsertReplayRequestInput,
 } from './match.type';
+import type { TeamMatchScorecards } from './scorecard.type';
 
 class BaseMatchesAPI extends BaseAPI {
   // 404001 for an unknown id or a deleted division; 400001 for a malformed id.
@@ -147,6 +148,26 @@ class BaseMatchesAPI extends BaseAPI {
     const { data } = await this.patch<ApiEnvelope<TakeoverRequest>>(
       `${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}/takeover-requests/${requestId}`,
       input,
+    );
+
+    return data;
+  }
+
+  // Both teams' scorecards of the night, as far as the caller may see them.
+  async fetchTeamMatchScorecards(teamMatchId: string): Promise<TeamMatchScorecards> {
+    const { data } = await this.get<ApiEnvelope<TeamMatchScorecards>>(
+      `${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}/submissions`,
+    );
+
+    return data;
+  }
+
+  // The captain submits the team's scorecard once all five player matches are in it (409001
+  // before, and once both captains have submitted); anyone else gets 403005. The second
+  // captain's submit locks both and moves the night to PENDING_VERIFICATION.
+  async submitTeamMatchScorecard(teamMatchId: string): Promise<TeamMatchScorecards> {
+    const { data } = await this.put<ApiEnvelope<TeamMatchScorecards>>(
+      `${MATCH_ENDPOINTS.TEAM_MATCHES}/${teamMatchId}/submission`,
     );
 
     return data;

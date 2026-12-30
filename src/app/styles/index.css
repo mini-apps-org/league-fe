@@ -93,6 +93,8 @@
   --animate-coin-shadow: coin-shadow 1.2s both;
   /* The take-over sheet's waiting bar (TakeoverSheet). */
   --animate-takeover-bar: takeover-bar 1.4s linear infinite;
+  /* The live dot on a play-day scoreboard card (PlayDayMatchCard). */
+  --animate-live-pulse: live-pulse 1.4s ease-out infinite;
 
   @keyframes coin-toss {
     0% {
@@ -131,6 +133,15 @@
     }
     to {
       transform: translateX(260%);
+    }
+  }
+
+  @keyframes live-pulse {
+    from {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 55%, transparent);
+    }
+    to {
+      box-shadow: 0 0 0 8px color-mix(in oklab, var(--primary) 0%, transparent);
     }
   }
 }

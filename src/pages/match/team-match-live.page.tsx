@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { generatePath, Link, useNavigate, useParams } from 'react-router';
 
-import { ArrowLeft, Search, TriangleAlert, Users } from '@/components/icons';
+import { ArrowLeft, CloudUpload, Search, TriangleAlert, Users } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useIsSuperAdmin } from '@/modules/auth';
-import type { MatchSide } from '@/modules/match';
+import type { MatchSide, ScoreNextStep, TeamMatch } from '@/modules/match';
 import {
   ForfeitResultCard,
   getMatchOrder,
@@ -28,8 +28,8 @@ const LAST_MATCH_ORDER = 5;
 // and never starts for a viewer on neither roster.
 const LIVE_POLL_MS = 3_000;
 
-// One team scores Match `order` rack by rack on its own phone and sends its result, then goes
-// back to put-up for the next match, which opens once both teams' results are in.
+// One team scores Match `order` rack by rack on its own phone. The result stays on the phone once
+// the race is reached; then the scorekeeper goes on to the next put-up, or the night after Match 5.
 export const TeamMatchLivePage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -51,17 +51,11 @@ export const TeamMatchLivePage = () => {
   });
   const putUpPath = getPutUpPath(teamMatchId, matchOrder);
   const nightPath = generatePath(ROUTES.TEAM_MATCH, { id: teamMatchId });
+  const isTeamMatchPending = teamMatchQuery.isPending;
+  const isTeamMatchError = teamMatchQuery.isError;
+  const isTeamMatchNotFound = isTeamMatchError && isMissingTeamMatch(teamMatchQuery.error);
 
-  const backToPutUp = (
-    <Button asChild variant="outline" className="self-start">
-      <Link to={putUpPath}>
-        <ArrowLeft aria-hidden />
-        {t('liveScoring.backToPutUp')}
-      </Link>
-    </Button>
-  );
-
-  if (teamMatchQuery.isPending) {
+  if (isTeamMatchPending) {
     return (
       <div className="mx-auto flex w-full max-w-md flex-col gap-4" aria-busy>
         <Skeleton className="h-12 w-48" />
@@ -71,7 +65,7 @@ export const TeamMatchLivePage = () => {
     );
   }
 
-  if (teamMatchQuery.isError && isMissingTeamMatch(teamMatchQuery.error)) {
+  if (isTeamMatchNotFound) {
     return (
       <div className="flex flex-col gap-5">
         <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
@@ -92,7 +86,7 @@ export const TeamMatchLivePage = () => {
     );
   }
 
-  if (teamMatchQuery.isError) {
+  if (isTeamMatchError) {
     return (
       <div className="flex flex-col gap-5">
         <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
@@ -117,64 +111,112 @@ export const TeamMatchLivePage = () => {
   }
 
   const teamMatch = teamMatchQuery.data;
-  const playerMatch = getPlayerMatch(teamMatch, matchOrder);
-  const setup = playerMatch === null ? null : getMatchSetup(playerMatch);
   // A SUPER_ADMIN on neither roster scores as home; league-be still takes the team from the
-  // caller's roster, so their Confirm is refused.
+  // caller's roster, so their result is refused.
   const viewerSide: MatchSide | null = teamMatch.viewer_side ?? (isSuperAdmin ? 'HOME' : null);
 
-  const handleSubmitted = async () => {
-    await navigate(
-      matchOrder < LAST_MATCH_ORDER ? getPutUpPath(teamMatchId, matchOrder + 1) : nightPath,
-    );
-  };
+  const nextStep =
+    matchOrder < LAST_MATCH_ORDER
+      ? {
+          path: getPutUpPath(teamMatchId, matchOrder + 1),
+          label: t('putUp.nextMatch', { n: matchOrder + 1 }),
+        }
+      : { path: nightPath, label: t('putUp.backToNight') };
 
   const handleReset = async () => {
     await navigate(putUpPath);
   };
 
-  let content = null;
+  return (
+    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
+      <div className="flex items-center">
+        <Button asChild variant="ghost" size="sm" className="shrink-0">
+          <Link to={putUpPath} aria-label={t('liveScoring.backToPutUp')}>
+            <ArrowLeft aria-hidden />
+          </Link>
+        </Button>
+        <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
+      </div>
+      <LiveMatchContent
+        teamMatch={teamMatch}
+        matchOrder={matchOrder}
+        viewerSide={viewerSide}
+        nextStep={nextStep}
+        onReset={handleReset}
+      />
+    </div>
+  );
+};
 
-  if (!playerMatch && teamMatch.last_reset?.match_order === matchOrder) {
-    content = <ScoreResetNotice teamMatch={teamMatch} lastReset={teamMatch.last_reset} />;
-  } else if (playerMatch && playerMatch.outcome !== 'PLAYED') {
-    content = <ForfeitResultCard teamMatch={teamMatch} playerMatch={playerMatch} />;
-  } else if (!playerMatch || !setup) {
-    content = (
+interface LiveMatchContentProps {
+  teamMatch: TeamMatch;
+  matchOrder: number;
+  viewerSide: MatchSide | null;
+  nextStep: ScoreNextStep;
+  onReset: () => Promise<void>;
+}
+
+// What Match `matchOrder` shows, first match wins: the reset notice, a forfeit's result, "not put
+// up yet", "not a player", "already submitted", then the scorekeeper itself.
+const LiveMatchContent = ({
+  teamMatch,
+  matchOrder,
+  viewerSide,
+  nextStep,
+  onReset,
+}: LiveMatchContentProps) => {
+  const { t } = useTranslation();
+  const playerMatch = getPlayerMatch(teamMatch, matchOrder);
+  const lastReset = teamMatch.last_reset;
+
+  if (!playerMatch && lastReset?.match_order === matchOrder) {
+    return <ScoreResetNotice teamMatch={teamMatch} lastReset={lastReset} />;
+  }
+
+  if (playerMatch && playerMatch.outcome !== 'PLAYED') {
+    return <ForfeitResultCard teamMatch={teamMatch} playerMatch={playerMatch} />;
+  }
+
+  const setup = playerMatch ? getMatchSetup(playerMatch) : null;
+  if (!playerMatch || !setup) {
+    return (
       <StateCard
         icon={Users}
         title={t('liveScoring.notPutUpTitle', { n: matchOrder })}
         body={t('liveScoring.notPutUpBody')}
       />
     );
-  } else if (viewerSide === null) {
-    content = (
+  }
+
+  if (!viewerSide) {
+    return (
       <StateCard
         icon={Users}
         title={t('liveScoring.notPlayerTitle')}
         body={t('liveScoring.notPlayerBody')}
       />
     );
-  } else {
-    content = (
-      <LiveScorekeeper
-        teamMatch={teamMatch}
-        playerMatch={playerMatch}
-        setup={setup}
-        viewerSide={viewerSide}
-        onSubmitted={handleSubmitted}
-        onReset={handleReset}
+  }
+
+  // Sent with the team's scorecard: the result can no longer change on this phone.
+  if (isSubmittedBySide(playerMatch, viewerSide)) {
+    return (
+      <StateCard
+        icon={CloudUpload}
+        title={t('liveScoring.submittedTitle', { n: matchOrder })}
+        body={t('liveScoring.submittedBody')}
       />
     );
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
-      </div>
-      {content}
-      {backToPutUp}
-    </div>
+    <LiveScorekeeper
+      teamMatch={teamMatch}
+      playerMatch={playerMatch}
+      setup={setup}
+      viewerSide={viewerSide}
+      nextStep={nextStep}
+      onReset={onReset}
+    />
   );
 };

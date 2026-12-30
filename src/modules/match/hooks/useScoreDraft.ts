@@ -7,7 +7,8 @@ export interface ScoreDraft {
   // null while the draft is being read from the phone.
   events: ScoreEvent[] | null;
   error: unknown;
-  appendEvent: (event: ScoreEvent) => Promise<void>;
+  // Several events go in one write: each call appends to the events of the render it came from.
+  appendEvent: (...added: ScoreEvent[]) => Promise<void>;
   // Writes a draft handed over by the previous scorekeeper in place of this phone's.
   replaceDraft: (events: ScoreEvent[]) => Promise<void>;
   clearDraft: () => Promise<void>;
@@ -42,12 +43,12 @@ export const useScoreDraft = (key: string): ScoreDraft => {
 
   const events = draft?.key === key ? draft.events : null;
 
-  const appendEvent = async (event: ScoreEvent) => {
+  const appendEvent = async (...added: ScoreEvent[]) => {
     if (!events) {
       return;
     }
 
-    const next = [...events, event];
+    const next = [...events, ...added];
     await writeDraft(key, next);
     setDraft({ key, events: next });
   };

@@ -88,11 +88,13 @@ export const isSubmittedByBothTeams = (playerMatch: PlayerMatch): boolean => {
   return playerMatch.is_home_result_submitted && playerMatch.is_away_result_submitted;
 };
 
-// Why Match `order` cannot be put up yet: an earlier match is not put up, or still waits for a
-// team's result. A night is put up one match at a time; league-be holds the same rule.
-export type PutUpWait =
-  | { reason: 'EARLIER_NOT_PUT_UP'; order: number }
-  | { reason: 'RESULTS_MISSING'; playerMatch: PlayerMatch };
+// Why Match `order` cannot be put up yet: an earlier match is not put up. A night is put up in
+// order, but never waits on results: each team scores and sends on its own phone. league-be
+// holds the same rule.
+export interface PutUpWait {
+  reason: 'EARLIER_NOT_PUT_UP';
+  order: number;
+}
 
 export const getPutUpWait = (teamMatch: TeamMatch, order: number): PutUpWait | null => {
   for (let earlierOrder = FIRST_MATCH_ORDER; earlierOrder < order; earlierOrder++) {
@@ -100,10 +102,6 @@ export const getPutUpWait = (teamMatch: TeamMatch, order: number): PutUpWait | n
 
     if (!playerMatch) {
       return { reason: 'EARLIER_NOT_PUT_UP', order: earlierOrder };
-    }
-
-    if (!isSubmittedByBothTeams(playerMatch)) {
-      return { reason: 'RESULTS_MISSING', playerMatch };
     }
   }
 
@@ -146,24 +144,6 @@ export const isNightLive = (teamMatch: TeamMatch): boolean => {
   const isOpen = teamMatch.status === 'SCHEDULED' || teamMatch.status === 'IN_PROGRESS';
 
   return teamMatch.put_up_locked_by !== null || (isOpen && getPutUpLinkOrder(teamMatch) !== null);
-};
-
-export type MatchLoopState = 'NOT_PUT_UP' | 'PUTTING_UP' | 'SCORING' | 'RESULTS_IN';
-
-// Where Match `order` is in the loop. Putting up is the next match while a phone holds the
-// lock.
-export const getMatchLoopState = (teamMatch: TeamMatch, order: number): MatchLoopState => {
-  const playerMatch = getPlayerMatch(teamMatch, order);
-
-  if (playerMatch) {
-    return isSubmittedByBothTeams(playerMatch) ? 'RESULTS_IN' : 'SCORING';
-  }
-
-  if (teamMatch.put_up_locked_by !== null && getNextPutUpOrder(teamMatch) === order) {
-    return 'PUTTING_UP';
-  }
-
-  return 'NOT_PUT_UP';
 };
 
 export const MATCH_ORDERS = [1, 2, 3, 4, 5] as const;

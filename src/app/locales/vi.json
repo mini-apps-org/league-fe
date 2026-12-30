@@ -1,16 +1,12 @@
 {
   "app": {
-    "name": "Billiard League",
-    "signedIn": "Bạn đã đăng nhập. Phiên làm việc nằm trong cookie và vẫn còn sau khi tải lại trang."
+    "name": "Billiard League"
   },
   "auth": {
     "title": "Đăng nhập",
-    "subtitle": "Đăng nhập để tiếp tục.",
-    "signInWithGoogle": "Đăng nhập với Google",
     "signOut": "Đăng xuất",
     "signingOut": "Đang đăng xuất…",
     "account": "Tài khoản",
-    "loading": "Đang tải…",
     "tagline": "Điều hành trận đồng đội ngay trên điện thoại.",
     "continueWithGoogle": "Tiếp tục với Google",
     "signingIn": "Đang mở Google…",
@@ -53,7 +49,6 @@
     "409006": "Yêu cầu nhận ghi điểm này đã kết thúc.",
     "409007": "Một người khác đang ra người.",
     "409008": "Quyền ra người của bạn đã hết hạn. Hãy bắt đầu ra người lại.",
-    "409009": "Kết quả trận trước chưa được gửi.",
     "409010": "Cơ thủ này làm đội vượt giới hạn tổng hạng.",
     "409011": "Cơ thủ này đã đánh trong trận đồng đội này, trong khi đội vẫn còn người chưa đánh.",
     "409012": "Kết quả của đội bạn đã khoá và không thể thay đổi.",
@@ -70,7 +65,6 @@
   "nav": {
     "schedule": "Lịch đấu",
     "standings": "Bảng xếp hạng",
-    "profile": "Hồ sơ",
     "players": "Người chơi",
     "sessions": "Mùa giải",
     "teams": "Các đội",
@@ -164,34 +158,17 @@
     }
   },
   "schedule": {
-    "title": "Lịch đấu",
-    "session": "Giải",
-    "selectSession": "Chọn giải",
-    "week": "Tuần {{n}}",
-    "weekShort": "T{{n}}",
-    "weeks": "Các tuần",
-    "emptyTitle": "Tuần này chưa có trận",
-    "emptyBody": "Hãy chọn tuần hoặc giải khác.",
-    "noSessionTitle": "Chưa có mùa giải",
-    "noSessionBody": "Quản trị viên cần tạo mùa giải và bảng đấu trước."
+    "title": "Lịch đấu"
   },
   "roster": {
     "title": "Đội hình",
-    "home": "Chủ nhà",
-    "away": "Khách",
-    "player": "Người chơi",
-    "skillLevel": "SL",
-    "startMatch": "Bắt đầu trận",
-    "addPaidMember": "Thêm thành viên đã đóng phí",
     "emptyTitle": "Đội này chưa có người chơi",
-    "emptyBody": "Đội trưởng có thể thêm thành viên đã đóng phí của bảng đấu.",
-    "caption": "Danh sách đội kèm trình độ, thành tích và điểm"
+    "emptyBody": "Đội trưởng có thể thêm thành viên đã đóng phí của bảng đấu."
   },
   "putUp": {
     "title": "Trận {{n}} / 5",
     "slUsed": "Tổng SL {{used}}/{{cap}}",
     "confirm": "Xác nhận",
-    "selectPlayer": "Chọn người chơi",
     "raceUnknown": "Số game cần thắng xác định khi cả hai đã ra người",
     "teamFirst": "{{team}} ra người trước",
     "notFlippedTitle": "Chưa tung đồng xu",
@@ -219,9 +196,6 @@
     "startBody": "Một máy ra người cho cả hai đội. Các máy khác chờ đến khi bạn xác nhận hoặc huỷ.",
     "start": "Bắt đầu ra người",
     "scoreMatch": "Ghi điểm trận {{n}}",
-    "waitingResults": "Đang chờ {{teams}} gửi kết quả trận {{n}}.",
-    "waitingResultsTitle": "Đang chờ kết quả trận {{n}}",
-    "waitingResultsBody": "Trận {{n}} được ra người khi cả hai đội đã gửi kết quả.",
     "overCap": "Vượt giới hạn",
     "replay": {
       "title": "Bạn chắc chắn ra cơ thủ này làm người đánh lại?",
@@ -254,13 +228,6 @@
     "decrease": "Giảm {{field}}",
     "increase": "Tăng {{field}}"
   },
-  "night": {
-    "summaryTitle": "Tổng kết trận đồng đội",
-    "submit": "Chốt trận đồng đội",
-    "confirmTitle": "Chốt trận đồng đội này?",
-    "confirmBody": "Sau khi chốt, đội trưởng không sửa được nữa. Quản trị viên vẫn có thể điều chỉnh.",
-    "submittedBy": "Chốt bởi {{name}}"
-  },
   "standings": {
     "title": "Bảng xếp hạng"
   },
@@ -275,16 +242,13 @@
   },
   "liveScoring": {
     "title": "Chấm điểm trực tiếp",
-    "teams": "{{home}} gặp {{away}}",
-    "scoringFor": "Ghi điểm cho {{team}}",
-    "resubmitNote": "Đội bạn đã gửi kết quả này. Gửi lại sẽ thay thế.",
-    "sent": "Đã gửi kết quả trận {{n}}",
     "backToPutUp": "Về trang ra người",
     "notPutUpTitle": "Trận {{n}} chưa ra người",
     "notPutUpBody": "Hãy ra người cho cả hai đội trước, rồi ghi điểm.",
     "notPlayerTitle": "Chỉ hai đội được ghi điểm",
     "notPlayerBody": "Bạn không thuộc đội nào trong trận này.",
-    "raceLine": "8-Ball · chạm {{home}} – {{away}}",
+    "submittedTitle": "Trận {{n}} đã nộp",
+    "submittedBody": "Đội bạn đã gửi kết quả này cùng bảng điểm, nên không thể chấm hay sửa ở đây nữa.",
     "saveFailed": "Không lưu được thao tác này trên máy. Hãy thử lại.",
     "playerCard": "{{name}}",
     "skillLevel": "SL{{sl}}",
@@ -303,9 +267,13 @@
     },
     "rackInnings_one": "{{count}} lượt cơ ván này",
     "rackInnings_other": "{{count}} lượt cơ ván này",
-    "matchInnings_one": "· {{count}} cả trận",
-    "matchInnings_other": "· {{count}} cả trận",
     "rackLine": "Ván {{n}} · {{breaker}} phá",
+    "inningTimer": {
+      "label": "Thời gian ở bàn lượt này",
+      "seconds_one": "{{count}} giây",
+      "seconds_other": "{{count}} giây",
+      "minutes": "{{minutes}}:{{seconds}}"
+    },
     "turnOver": "Hết lượt {{name}}",
     "nextUp": "Tiếp theo: {{name}}",
     "defShotsThisRack_one": "{{count}} cú phòng thủ",
@@ -365,14 +333,10 @@
       "title": "{{name}} thắng {{games}}–{{other}}",
       "points_one": "{{count}} điểm",
       "points_other": "{{count}} điểm",
-      "whyShutout": "Trắng: {{loser}} không thắng ván nào, nên {{winner}} được 3 điểm.",
-      "whyHill": "{{loser}} đạt {{games}}/{{race}}, nên cả hai đều có điểm.",
-      "whyPlain": "{{loser}} thắng {{games}} ván nhưng chưa tới ván chờ, nên 2–0.",
       "innings": "Lượt cơ",
       "defShots": "Cú phòng thủ",
       "accolades": "Thành tích",
-      "noAccolades": "Không có",
-      "confirm": "Xác nhận kết quả"
+      "noAccolades": "Không có"
     },
     "reset": {
       "action": "Đặt lại trận",
@@ -459,48 +423,66 @@
       "backToSchedule": "Về lịch thi đấu",
       "errorTitle": "Không tải được trận đội này",
       "errorBody": "Kiểm tra kết nối rồi thử lại.",
-      "matchesTitle": "Các trận",
       "matchN": "Trận {{n}}",
-      "race": "Chạm {{home}}–{{away}}",
-      "notPutUpYet": "Chưa ra người",
-      "score": "Chấm điểm",
-      "putUp": "Ra người",
-      "goToPutUpN": "Đến ra người · Trận {{n}}",
-      "colMatch": "Trận",
-      "colHomePlayer": "Cơ thủ đội nhà",
-      "colAwayPlayer": "Cơ thủ đội khách",
-      "colRace": "Chạm",
-      "colState": "Trạng thái",
-      "colActions": "Thao tác",
-      "state": {
-        "notPutUp": "Chưa ra người",
-        "puttingUp": "Đang ra người",
-        "scoring": "Đang chấm điểm",
-        "resultsIn": "Đã có kết quả"
+      "board": {
+        "matchesTitle": "Các trận tối nay",
+        "points_one": "{{count}} điểm",
+        "points_other": "{{count}} điểm",
+        "putsUpFirst": "{{team}} ra người trước",
+        "upNextHint": "Tiếp theo · chạm để ra người",
+        "afterMatch": "Sau trận {{n}}",
+        "footerOrder": "#{{n}}",
+        "defShots_one": "{{count}} cú phòng thủ",
+        "defShots_other": "{{count}} cú phòng thủ",
+        "timeouts_one": "{{count}} lần hội ý",
+        "timeouts_other": "{{count}} lần hội ý",
+        "lag": "LAG",
+        "footerInnings_one": "#{{n}} · {{count}} lượt cơ",
+        "footerInnings_other": "#{{n}} · {{count}} lượt cơ",
+        "status": {
+          "SUBMITTED": "Đã nộp",
+          "ENTERED": "Đã nhập",
+          "LIVE": "Đang đấu",
+          "UP_NEXT": "Tiếp theo",
+          "NOT_STARTED": "Chưa bắt đầu"
+        },
+        "cardPlayers": "Trận {{n}}: {{home}} gặp {{away}}, {{status}}",
+        "cardResult": "Trận {{n}}: {{home}} gặp {{away}}, {{homePoints}} - {{awayPoints}} điểm, {{status}}",
+        "cardPutUp": "Trận {{n}}: {{team}} ra người trước, {{status}}",
+        "reviewSubmit": "Xem lại và nộp bảng điểm",
+        "matchesLeft_one": "Còn {{count}} trận chưa nhập",
+        "matchesLeft_other": "Còn {{count}} trận chưa nhập",
+        "submitTitle": "Gửi bảng điểm của đội?",
+        "submitBody": "Năm kết quả lưu trên điện thoại này sẽ được gửi làm bảng điểm của đội. Khi cả hai đội đã gửi, hai bảng điểm được so sánh và không thể thay đổi nữa.",
+        "submitConfirm": "Gửi bảng điểm",
+        "submitDone": "Đã gửi bảng điểm"
       },
-      "submitted": "Đã gửi",
-      "forfeitBy": "{{team}} bỏ cuộc"
+      "final": {
+        "title": "Kết quả chung cuộc",
+        "published": "Công bố {{date}} · chỉ xem",
+        "vs": "vs",
+        "breakdownTitle": "Chi tiết từng trận",
+        "pointsEarned": "điểm",
+        "gamesShort": "GW/GMW",
+        "gamesFull": "Số ván thắng / số ván phải thắng",
+        "skillLevelShort": "SL",
+        "skillLevel": "Trình độ",
+        "lag": "LAG",
+        "forfeit": "Bỏ cuộc",
+        "subtotal": "Tạm tính",
+        "bonus": "Thưởng",
+        "bonusValue": "+{{n}}",
+        "total": "Tổng",
+        "teamTile_one": "{{team}}: {{count}} điểm",
+        "teamTile_other": "{{team}}: {{count}} điểm",
+        "teamTileWinner_one": "{{team}}: {{count}} điểm, thắng",
+        "teamTileWinner_other": "{{team}}: {{count}} điểm, thắng",
+        "rowLabel": "Trận {{n}}: {{home}} {{homePoints}} điểm, {{away}} {{awayPoints}} điểm"
+      }
     }
   },
   "admin": {
     "playersTitle": "Người chơi",
-    "search": "Tên hoặc mã thành viên",
-    "searchHint": "Nhập ít nhất hai ký tự.",
-    "clearSearch": "Xoá tìm kiếm",
-    "noResults": "Không tìm thấy người chơi nào.",
-    "team": "Đội",
-    "noTeam": "Chưa có đội",
-    "skillLevel": "Trình độ",
-    "racePreview": "với SL 5: cần {{now}} game (trước là {{before}})",
-    "reason": "Lý do",
-    "reasonHelp": "Bắt buộc. Sẽ hiển thị trong lịch sử của người chơi.",
-    "saveSkillLevel": "Lưu trình độ",
-    "transfer": "Chuyển đội",
-    "transferAction": "Chuyển",
-    "history": "Lịch sử",
-    "historyEmpty": "Chưa có thay đổi.",
-    "changedBy": "bởi {{name}}",
-    "appliesNextMatch": "Áp dụng từ trận kế tiếp. Các trận đã đấu giữ nguyên trình độ lúc đó.",
     "teamsTitle": "Các đội",
     "divisionsTitle": "Hạng đấu",
     "feesTitle": "Phí",
@@ -512,7 +494,6 @@
       "description": "Các mùa thi đấu của giải. Mở một mùa giải để quản lý các tuần và trận đấu đồng đội.",
       "new": "Tạo mùa giải",
       "searchPlaceholder": "Tìm mùa giải theo tên",
-      "clearFilters": "Xoá bộ lọc",
       "stats": {
         "active": "Mùa giải đang áp dụng",
         "noneActive": "Chưa có",
@@ -524,16 +505,9 @@
         "type": "Loại",
         "year": "Năm",
         "status": "Trạng thái",
-        "sort": "Sắp xếp",
         "allTypes": "Tất cả loại",
         "allYears": "Tất cả các năm",
         "allStatuses": "Tất cả trạng thái"
-      },
-      "chips": {
-        "label": "Bộ lọc đang dùng",
-        "name": "Tên: “{{q}}”",
-        "remove": "Bỏ bộ lọc {{label}}",
-        "clearAll": "Xoá tất cả"
       },
       "sort": {
         "-starts_on": "Bắt đầu gần nhất",
@@ -549,8 +523,7 @@
         "year": "Năm",
         "dates": "Thời gian",
         "status": "Trạng thái",
-        "active": "Đang áp dụng",
-        "actions": "Thao tác"
+        "active": "Đang áp dụng"
       },
       "type": {
         "SPRING": "Mùa xuân",
@@ -570,20 +543,9 @@
       "noWeeks": "Chưa xếp tuần nào",
       "editSession": "Sửa {{name}}",
       "deleteSession": "Xoá {{name}}",
-      "footer": {
-        "showing": "Hiển thị {{from}}–{{to}} trên {{total}} mùa giải",
-        "rowHint": "Bấm vào một dòng để mở các tuần",
-        "previousPage": "Trang trước",
-        "nextPage": "Trang sau",
-        "rowsPerPage": "Số dòng mỗi trang"
-      },
       "states": {
-        "errorTitle": "Không tải được danh sách mùa giải",
-        "retry": "Thử lại",
         "emptyTitle": "Chưa có mùa giải nào",
-        "emptyBody": "Tạo mùa giải đầu tiên, ví dụ Fall 2026, để bắt đầu xếp lịch các tuần và trận đấu đồng đội.",
-        "filteredTitle": "Không có mùa giải nào khớp bộ lọc",
-        "filteredBody": "Hãy thử tên khác, hoặc xoá bộ lọc để xem tất cả {{count}} mùa giải."
+        "emptyBody": "Tạo mùa giải đầu tiên, ví dụ Fall 2026, để bắt đầu xếp lịch các tuần và trận đấu đồng đội."
       },
       "form": {
         "createTitle": "Tạo mùa giải",
@@ -654,30 +616,16 @@
       "columns": {
         "team": "Đội",
         "captain": "Đội trưởng",
-        "created": "Ngày tạo",
-        "actions": "Thao tác"
+        "created": "Ngày tạo"
       },
-      "selectAll": "Chọn tất cả đội trên trang này",
-      "select": "Chọn {{name}}",
-      "actions": "Thao tác cho {{name}}",
-      "open": "Mở đội",
-      "showing": "Đang hiển thị {{shown}} / {{total}} đội",
-      "allLoaded_one": "Đã tải hết {{count}} đội",
-      "allLoaded_other": "Đã tải hết {{count}} đội",
       "emptyTitle": "Chưa có đội nào",
-      "emptyBody": "Tạo một đội trong bảng đấu gốc để bắt đầu lập danh sách và lịch thi đấu.",
-      "noMatchesTitle": "Không có đội phù hợp",
-      "noMatchesBody": "Thử tìm kiếm khác hoặc xoá bộ lọc.",
-      "errorTitle": "Không tải được danh sách đội",
-      "errorBody": "Máy chủ không phản hồi. Kiểm tra kết nối rồi thử lại."
+      "emptyBody": "Tạo một đội trong bảng đấu gốc để bắt đầu lập danh sách và lịch thi đấu."
     },
     "filters": {
       "search": "Tìm đội theo tên hoặc mã",
       "divisionId": "ID bảng đấu",
       "venueId": "ID địa điểm",
-      "invalidId": "Dán ID đầy đủ, ví dụ 7b1f0a52-2c6e-4d0a-9a3e-1f0c2b9d4e11.",
-      "sort": "Sắp xếp đội",
-      "clear": "Xoá bộ lọc"
+      "invalidId": "Dán ID đầy đủ, ví dụ 7b1f0a52-2c6e-4d0a-9a3e-1f0c2b9d4e11."
     },
     "sort": {
       "team_code": "Mã, A đến Z",
@@ -695,10 +643,6 @@
       "needed": "Cần đội trưởng"
     },
     "bulk": {
-      "region": "Các đội đã chọn",
-      "selected_one": "Đã chọn {{count}} đội",
-      "selected_other": "Đã chọn {{count}} đội",
-      "clear": "Bỏ chọn",
       "delete_one": "Xoá {{count}} đội",
       "delete_other": "Xoá {{count}} đội",
       "confirmTitle_one": "Xoá {{count}} đội?",
@@ -999,8 +943,6 @@
     },
     "form": {
       "fullName": "Họ tên",
-      "memberId": "Mã hội viên",
-      "memberIdHint": "Để trống cho đến khi giải cấp mã.",
       "skillLevel": "Trình độ",
       "skillLevelNote": "Thay đổi áp dụng từ trận kế tiếp của cơ thủ.",
       "skillLevelLocked": "Bạn không có quyền đổi trình độ.",
@@ -1286,8 +1228,7 @@
         "count_one": "{{count}} đội trong bảng đấu này",
         "count_other": "{{count}} đội trong bảng đấu này",
         "emptyTitle": "Chưa có đội nào",
-        "emptyBody": "Các đội của {{name}} sẽ hiện ở đây. Tạo đội đầu tiên để bắt đầu lập danh sách.",
-        "errorTitle": "Không tải được các đội của bảng đấu này"
+        "emptyBody": "Các đội của {{name}} sẽ hiện ở đây. Tạo đội đầu tiên để bắt đầu lập danh sách."
       },
       "notFoundTitle": "Không tìm thấy bảng đấu",
       "notFoundBody": "Có thể bảng đấu đã bị xoá, hoặc đường dẫn bị sai.",

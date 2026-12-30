@@ -1,4 +1,9 @@
-import type { MatchSide, SubmissionPlayerMatch, SubmittedRack } from '../services/match.type';
+import type {
+  MatchSide,
+  SubmissionPlayerMatch,
+  SubmitPlayerMatchResultInput,
+  SubmittedRack,
+} from '../services/match.type';
 import type { MatchSetup, MatchState, PerSide, Rack } from './compute-match';
 import { getMatchPoints } from './edit-rack';
 
@@ -61,7 +66,7 @@ const getRaceWinner = (games: PerSide<number>, setup: MatchSetup): MatchSide | n
 export const loadSentRacks = (
   state: MatchState,
   setup: MatchSetup,
-  sent: { lagWinner: MatchSide; racks: Rack[] },
+  sent: { lagWinner: MatchSide; racks: Rack[]; timeoutsUsed?: PerSide<number> },
 ): MatchState => {
   const lastRack = sent.racks.at(-1);
 
@@ -86,7 +91,28 @@ export const loadSentRacks = (
     matchInnings: sent.racks.reduce((total, rack) => total + rack.innings, 0),
     playerInnings: sumBySide(sent.racks, (rack) => rack.playerInnings),
     defensiveShots: sumBySide(sent.racks, (rack) => rack.defensiveShots),
+    timeoutsUsed: sent.timeoutsUsed ?? state.timeoutsUsed,
     winner,
     points: winner ? getMatchPoints(games, setup) : null,
+  };
+};
+
+// A finished match as league-be takes it into the team's submission, less the scorekeeper's
+// version, which is claimed when the scorecard is submitted.
+export const getPlayerMatchResultInput = (
+  state: MatchState,
+): Omit<SubmitPlayerMatchResultInput, 'scorekeeper_version'> => {
+  return {
+    home_games: state.games.HOME,
+    away_games: state.games.AWAY,
+    total_innings: state.matchInnings,
+    home_innings: state.playerInnings.HOME,
+    away_innings: state.playerInnings.AWAY,
+    home_def_shots: state.defensiveShots.HOME,
+    away_def_shots: state.defensiveShots.AWAY,
+    home_timeouts: state.timeoutsUsed.HOME,
+    away_timeouts: state.timeoutsUsed.AWAY,
+    lag_winner_side: state.lagWinner,
+    racks: getSubmittedRacks(state.racks),
   };
 };

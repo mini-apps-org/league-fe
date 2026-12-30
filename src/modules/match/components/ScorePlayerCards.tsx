@@ -156,32 +156,47 @@ interface ScorePlayerCardsProps {
   state: MatchState;
   setup: MatchSetup;
   teamInfos: TeamInfos;
+  // The night's team points so far, as the scoreboard counts them.
+  teamPoints: PerSide<number>;
 }
 
 interface ScoreTeamInformationProps {
   teams: PerSide<string>;
+  teamPoints: PerSide<number>;
 }
 
-export const ScoreTeamInformation = ({ teams }: ScoreTeamInformationProps) => {
+// The two team names over their player's card, the night's team points between them. A long
+// name is cut short; hover shows it whole.
+export const ScoreTeamInformation = ({ teams, teamPoints }: ScoreTeamInformationProps) => {
   return (
-    <>
-      <div className="flex items-center justify-between pb-1">
-        <p>{teams['HOME']}</p>
-        <span className="text-2xl">0 : 0</span>
-        <p>{teams['AWAY']}</p>
-      </div>
-    </>
+    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 pb-1">
+      <span className="truncate text-sm font-semibold" title={teams.HOME}>
+        {teams.HOME}
+      </span>
+      <span className="tabular text-2xl">
+        {teamPoints.HOME} : {teamPoints.AWAY}
+      </span>
+      <span className="truncate text-right text-sm font-semibold" title={teams.AWAY}>
+        {teams.AWAY}
+      </span>
+    </div>
   );
 };
+
 // Both players side by side. The shooter's card is the filled one while a rack is live.
-export const ScorePlayerCards = ({ state, setup, teamInfos }: ScorePlayerCardsProps) => {
+export const ScorePlayerCards = ({
+  state,
+  setup,
+  teamInfos,
+  teamPoints,
+}: ScorePlayerCardsProps) => {
   // The one place that decides who is shooting, so the fill and the white text agree.
   const shooterSide: MatchSide | null = state.phase === 'LIVE' ? state.shooter : null;
   const { teams, players } = teamInfos;
 
   return (
     <div>
-      <ScoreTeamInformation teams={teams} />
+      <ScoreTeamInformation teams={teams} teamPoints={teamPoints} />
       <div className="relative grid grid-cols-2 overflow-hidden rounded-card border border-line bg-card">
         <ShooterFill side={state.shooter} isVisible={!!shooterSide} />
         {MATCH_SIDES.map((side) => (

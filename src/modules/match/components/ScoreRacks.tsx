@@ -169,7 +169,8 @@ export const ScoreRacks = ({ state, setup, names, isBusy = false, onEvent }: Sco
             rack={rack}
             names={names}
             isBusy={isBusy}
-            onEdit={onEvent && setEditingRack}
+            // TODO vincent: Will put it back later
+            // onEdit={onEvent && setEditingRack}
           />
         ))}
       </ol>
