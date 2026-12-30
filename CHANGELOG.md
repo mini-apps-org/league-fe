@@ -5,6 +5,23 @@
 
 ## [TBD](https://github.com/mini-apps-org/league-fe/releases/tag/TBD) - 2026-12-XX
 
+- [#29](https://github.com/mini-apps-org/league-fe/pull/29)
+  - feat(match): the team match page shows a play-day scoreboard with a card per match: `players`, `status`, `points` and `innings`
+  - feat(match): submit the five results saved on the phone as the team's scorecard, then see the final result with a per-match breakdown
+  - feat(match): the live controls show how long the player has been at the table this turn
+  - fix(match): the first tap on a sent-result correction no longer drops the prefilled result
+  - chore(match): hide the rack edit for now
+
+- [#28](https://github.com/mini-apps-org/league-fe/pull/28)
+  - feat(match): put-up enforces the team's skill level cap and marks players who would go over it
+  - feat(match): put up a player a second time as a replay player, once they agree
+  - feat(match): record a forfeit when a team can't field a player, and credit the win to the other side
+  - feat(match): reset a match after the wrong player was put up; it goes back to put-up and the other team sees a notice
+  - feat(match): edit a scored rack, and correct a result already sent
+  - feat(match): show the 409 errors league-be sends for put-up locks, the SL cap, replays, forfeits and locked results
+  - fix(match): opening the scorekeeper deletes score drafts left by reset matches, and players off the roster no longer poll
+  - docs(i18n): call a night a "team match" and its day a "play day"
+
 - [#27](https://github.com/mini-apps-org/league-fe/pull/27)
   - feat(match): rework the night and scoring screen headers; the scoring screen shows both team names above the player cards
   - feat(match): count innings per player and send `home_innings` / `away_innings` with the result; `innings` becomes `total_innings`
