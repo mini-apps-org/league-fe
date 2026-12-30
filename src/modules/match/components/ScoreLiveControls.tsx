@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Timer } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 
 import type { MatchSide } from '../services/match.type';
@@ -14,19 +15,60 @@ interface RackStatusProps {
   names: PerSide<string>;
 }
 
-// Innings this rack and in the match, then which rack it is and who broke.
+const TICK_MS = 1000;
+const SECONDS_PER_MINUTE = 60;
+
+// Counts up from 0 while the shooter is at the table. Remount it (a new key) to start again.
+const InningTimer = () => {
+  const { t } = useTranslation();
+  const [startedAtMs] = useState(() => Date.now());
+  const [nowMs, setNowMs] = useState(startedAtMs);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, TICK_MS);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  const elapsedSeconds = Math.floor((nowMs - startedAtMs) / TICK_MS);
+  const minutes = Math.floor(elapsedSeconds / SECONDS_PER_MINUTE);
+  const seconds = elapsedSeconds % SECONDS_PER_MINUTE;
+
+  return (
+    <span
+      role="timer"
+      aria-label={t('liveScoring.inningTimer.label')}
+      className="inline-flex shrink-0 items-center gap-1 text-muted-foreground"
+    >
+      <Timer aria-hidden="true" className="size-3.5" />
+      {minutes === 0
+        ? t('liveScoring.inningTimer.seconds', { count: seconds })
+        : t('liveScoring.inningTimer.minutes', {
+            minutes,
+            seconds: String(seconds).padStart(2, '0'),
+          })}
+    </span>
+  );
+};
+
+// Innings this rack and how long the shooter has been at the table, then which rack it is and
+// who broke.
 const RackStatus = ({ state, names }: RackStatusProps) => {
   const { t } = useTranslation();
+  // Changes on every visit to the table: a new rack, a new inning, or the other player up.
+  const visitKey = `${state.racks.length}:${state.rackInnings}:${state.shooter}`;
 
   return (
     <div className="tabular flex flex-col gap-0.5 text-[13px]">
-      <p>
+      <p className="flex items-center justify-between gap-2">
         <span className="font-semibold">
           {t('liveScoring.rackInnings', { count: state.rackInnings })}
-        </span>{' '}
-        <span className="text-muted-foreground">
-          {t('liveScoring.matchInnings', { count: state.matchInnings })}
         </span>
+        <InningTimer key={visitKey} />
       </p>
       <p className="text-xs text-muted-foreground">
         {t('liveScoring.rackLine', { n: state.racks.length + 1, breaker: names[state.breaker] })}

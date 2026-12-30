@@ -40,6 +40,7 @@ export {
   SearchX,
   Shield,
   Sun,
+  Timer,
   Trash2,
   TriangleAlert,
   Trophy,

@@ -274,9 +274,13 @@
     },
     "rackInnings_one": "{{count}} lượt cơ ván này",
     "rackInnings_other": "{{count}} lượt cơ ván này",
-    "matchInnings_one": "· {{count}} cả trận",
-    "matchInnings_other": "· {{count}} cả trận",
     "rackLine": "Ván {{n}} · {{breaker}} phá",
+    "inningTimer": {
+      "label": "Thời gian ở bàn lượt này",
+      "seconds_one": "{{count}} giây",
+      "seconds_other": "{{count}} giây",
+      "minutes": "{{minutes}}:{{seconds}}"
+    },
     "turnOver": "Hết lượt {{name}}",
     "nextUp": "Tiếp theo: {{name}}",
     "defShotsThisRack_one": "{{count}} cú phòng thủ",

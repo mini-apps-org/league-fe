@@ -274,9 +274,13 @@
     },
     "rackInnings_one": "{{count}} inning this rack",
     "rackInnings_other": "{{count}} innings this rack",
-    "matchInnings_one": "· {{count}} in match",
-    "matchInnings_other": "· {{count}} in match",
     "rackLine": "Rack {{n}} · {{breaker}} broke",
+    "inningTimer": {
+      "label": "Time at the table this turn",
+      "seconds_one": "{{count}} sec",
+      "seconds_other": "{{count}} sec",
+      "minutes": "{{minutes}}:{{seconds}}"
+    },
     "turnOver": "{{name}}’s turn over",
     "nextUp": "Next up: {{name}}",
     "defShotsThisRack_one": "{{count}} defensive shot",
