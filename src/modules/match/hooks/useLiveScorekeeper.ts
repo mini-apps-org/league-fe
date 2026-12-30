@@ -131,10 +131,7 @@ export const useLiveScorekeeper = ({
         return;
       }
       // The first tap on a correction keeps the sent result under it.
-      for (const prefillEvent of prefillEvents) {
-        await draft.appendEvent(prefillEvent);
-      }
-      await draft.appendEvent(event);
+      await draft.appendEvent(...prefillEvents, event);
     } catch {
       toast.error(t('liveScoring.saveFailed'));
     } finally {
