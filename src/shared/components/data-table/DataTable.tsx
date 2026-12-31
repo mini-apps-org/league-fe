@@ -95,7 +95,7 @@ export const DataTable = <T,>({
   return (
     <div className="flex flex-col gap-3">
       {selection !== undefined && <BulkActionBar actions={selection.bulkActions} />}
-      <div className="relative overflow-hidden rounded-card border border-line bg-card">
+      <div className="relative overflow-hidden rounded-card border border-border bg-card">
         <div
           aria-hidden
           className={cn(

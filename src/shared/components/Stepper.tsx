@@ -55,7 +55,7 @@ export const Stepper = ({ label, value, max, onChange }: StepperProps) => {
           onChange={(event) => {
             handleChange(Number(event.target.value));
           }}
-          className="tabular w-8 [appearance:textfield] bg-transparent text-center text-2xl font-bold [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="tabular w-8 [appearance:textfield] bg-transparent text-center text-title [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         {max !== undefined && (
           <span className="text-sm text-muted-foreground">{t('result.ofRace', { race: max })}</span>

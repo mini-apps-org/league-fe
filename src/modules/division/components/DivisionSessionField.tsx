@@ -20,7 +20,7 @@ export const DivisionSessionField = ({ sessionId, sessionName }: DivisionSession
   return (
     <Field>
       <FieldTitle>{t('divisions.form.session')}</FieldTitle>
-      <p className="rounded-lg border border-line bg-muted px-3 py-2 text-sm">
+      <p className="rounded-lg border border-border bg-muted px-3 py-2 text-sm">
         {dates === ''
           ? sessionName
           : t('divisions.form.sessionWithDates', { session: sessionName, dates })}

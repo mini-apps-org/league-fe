@@ -54,7 +54,7 @@ export const LagDrawer = ({ names, teamNames, skillLevels, onStart, onClose }: L
             aria-label={names[side]}
             className={cn(
               'flex min-h-14 cursor-pointer items-center gap-3 rounded-card border px-3.5 py-2',
-              lagWinner === side ? 'border-primary bg-primary-soft' : 'border-line',
+              lagWinner === side ? 'border-primary bg-primary-soft' : 'border-border',
             )}
           >
             <input

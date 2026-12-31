@@ -24,7 +24,7 @@ const SessionCountBadge = () => {
   }
 
   return (
-    <SidebarMenuBadge className="bg-highlight-soft text-highlight-foreground">
+    <SidebarMenuBadge className="bg-highlight-soft text-highlight-soft-foreground">
       {data.length}
     </SidebarMenuBadge>
   );

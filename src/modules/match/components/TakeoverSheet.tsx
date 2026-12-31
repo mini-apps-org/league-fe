@@ -57,7 +57,7 @@ export const TakeoverSheet = ({
         <DrawerHeader className="items-center gap-2 px-5 pt-5 text-center md:text-center">
           <span
             aria-hidden
-            className="flex size-11 items-center justify-center rounded-card bg-primary-soft text-primary"
+            className="flex size-11 items-center justify-center rounded-card bg-primary-soft text-primary-soft-foreground"
           >
             <ArrowRightLeft className="size-5.5" />
           </span>
@@ -69,7 +69,7 @@ export const TakeoverSheet = ({
           <span className="inline-flex h-5.5 items-center rounded-md bg-muted px-2 text-xs font-medium text-muted-foreground">
             {t('liveScoring.takeover.scoringNow', { name: holderName })}
           </span>
-          <DrawerDescription className="text-[15px] text-muted-foreground">
+          <DrawerDescription className="text-body-lg text-muted-foreground">
             {isRequesting
               ? t('liveScoring.takeover.requestingBody', { name: holderName })
               : t('liveScoring.takeover.askBody', { name: holderName })}

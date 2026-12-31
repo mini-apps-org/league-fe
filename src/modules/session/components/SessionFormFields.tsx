@@ -54,7 +54,7 @@ export const SessionFormFields = ({ otherActiveSessionName }: SessionFormFieldsP
   };
 
   const required = (
-    <span aria-hidden className="text-destructive">
+    <span aria-hidden className="text-destructive-text">
       *
     </span>
   );
@@ -213,7 +213,7 @@ export const SessionFormFields = ({ otherActiveSessionName }: SessionFormFieldsP
                 <FieldDescription>
                   {t('admin.sessions.form.isActiveHelp')}
                   {field.value && otherActiveSessionName !== undefined && (
-                    <span className="font-medium text-highlight-foreground">
+                    <span className="font-medium text-warning-text">
                       {' '}
                       {t('admin.sessions.form.replacesActive', { name: otherActiveSessionName })}
                     </span>

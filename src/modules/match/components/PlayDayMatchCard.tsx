@@ -19,9 +19,9 @@ import { getMatchNames, getTeamNameBySide } from '../utils/team-match';
 
 // Live is the match in play; Submitted, sent with the team's scorecard, reads as done.
 const STATUS_TEXT: Record<PlayDayCardStatus, string> = {
-  SUBMITTED: 'text-success',
+  SUBMITTED: 'text-success-text',
   ENTERED: 'text-muted-foreground',
-  LIVE: 'text-primary',
+  LIVE: 'text-primary-soft-foreground',
   UP_NEXT: 'text-muted-foreground',
   NOT_STARTED: 'text-muted-foreground',
 };
@@ -48,7 +48,7 @@ interface CardStatProps {
 const CardStat = ({ icon: Icon, count, label }: CardStatProps) => {
   return (
     <span className="inline-flex items-center gap-1" title={label}>
-      <Icon className="size-[15px] text-muted-foreground" aria-hidden />
+      <Icon className="size-3.75 text-muted-foreground" aria-hidden />
       <span className="sr-only">{label}</span>
       <span aria-hidden>{count}</span>
     </span>
@@ -69,7 +69,7 @@ const PlayerStats = ({ side, stats }: PlayerStatsProps) => {
   return (
     <span
       className={cn(
-        'flex items-center gap-2.5 text-[13px] font-medium tabular-nums',
+        'flex items-center gap-2.5 text-body-sm font-medium tabular-nums',
         side === 'AWAY' && 'flex-row-reverse',
       )}
     >
@@ -84,7 +84,7 @@ const PlayerStats = ({ side, stats }: PlayerStatsProps) => {
         label={t('match.night.board.timeouts', { count: timeouts })}
       />
       {stats.lagWinner === side && (
-        <span className="inline-flex h-[22px] items-center rounded-md bg-primary-soft px-[7px] text-[11px] font-bold tracking-wide text-primary">
+        <span className="inline-flex h-5.5 items-center rounded-md bg-primary-soft px-1.75 text-micro font-bold tracking-wide text-primary-soft-foreground">
           {t('match.night.board.lag')}
         </span>
       )}
@@ -114,7 +114,7 @@ const PlayerSide = ({ name, side, points, stats }: PlayerSideProps) => {
         isAway ? 'items-end text-right' : 'items-start',
       )}
     >
-      <span className="text-base leading-tight font-semibold">
+      <span className="text-body-lg font-semibold">
         {first}
         <br />
         {last}
@@ -123,7 +123,7 @@ const PlayerSide = ({ name, side, points, stats }: PlayerSideProps) => {
         <span
           className={cn(
             'text-sm tabular-nums',
-            isWinner ? 'font-bold text-primary' : 'font-medium text-muted-foreground',
+            isWinner ? 'font-bold text-primary-text' : 'font-medium text-muted-foreground',
           )}
         >
           {t('match.night.board.points', { count: ownPoints })}
@@ -144,8 +144,8 @@ interface CardShellProps {
 // A link when the card has somewhere to go; otherwise a labelled group.
 const CardShell = ({ card, label, children }: CardShellProps) => {
   const className = cn(
-    'block overflow-hidden rounded-[14px] border bg-card text-card-foreground',
-    card.status === 'LIVE' ? 'border-primary ring-1 ring-primary' : 'border-line',
+    'block overflow-hidden rounded-[0.875rem] border bg-card text-card-foreground',
+    card.status === 'LIVE' ? 'border-primary ring-1 ring-primary' : 'border-border',
   );
 
   if (!card.path) {
@@ -212,23 +212,23 @@ export const PlayDayMatchCard = ({ card, teamMatch }: PlayDayMatchCardProps) => 
         </div>
       ) : (
         <div className="flex items-center gap-3 px-3.5 py-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-card bg-primary-soft text-primary">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-card bg-primary-soft text-primary-soft-foreground">
             <UserPlus aria-hidden className="size-5" />
           </span>
           <span className="flex grow flex-col leading-snug">
             <span className="font-semibold">
               {t('match.night.board.putsUpFirst', { team: putUpTeam })}
             </span>
-            {putUpHint && <span className="text-[13px] text-muted-foreground">{putUpHint}</span>}
+            {putUpHint && <span className="text-body-sm text-muted-foreground">{putUpHint}</span>}
           </span>
-          {card.path && <ChevronRight aria-hidden className="size-[18px] text-muted-foreground" />}
+          {card.path && <ChevronRight aria-hidden className="size-4.5 text-muted-foreground" />}
         </div>
       )}
 
       <div
         className={cn(
-          'flex min-h-[42px] items-center justify-between gap-2 border-t border-line px-3.5 py-2 text-[13px] tabular-nums',
-          status === 'LIVE' ? 'bg-primary-soft' : 'bg-sunken',
+          'flex min-h-10.5 items-center justify-between gap-2 border-t border-border px-3.5 py-2 text-body-sm tabular-nums',
+          status === 'LIVE' ? 'bg-primary-soft' : 'bg-muted',
         )}
       >
         <span className="font-semibold">
@@ -243,8 +243,8 @@ export const PlayDayMatchCard = ({ card, teamMatch }: PlayDayMatchCardProps) => 
               className="size-2 rounded-full bg-primary motion-safe:animate-live-pulse"
             />
           )}
-          {status === 'SUBMITTED' && <CloudUpload aria-hidden className="size-[15px]" />}
-          {status === 'ENTERED' && <CircleCheck aria-hidden className="size-[15px]" />}
+          {status === 'SUBMITTED' && <CloudUpload aria-hidden className="size-3.75" />}
+          {status === 'ENTERED' && <CircleCheck aria-hidden className="size-3.75" />}
           {statusLabel}
         </span>
       </div>

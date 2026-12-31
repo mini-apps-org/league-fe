@@ -1,0 +1,180 @@
+/* The semantic contract (README_DESIGN_SYSTEM.md §4, §5): every token points at a scale step
+   or at another token, never at a value. There is no .dark block: dark mode swaps the scales in
+   scales.css and this mapping follows. */
+
+:root {
+  /* Neutral: surface, text, border (§4.1) */
+  --background: var(--neutral-1);
+  --card: var(--surface-card);
+  --popover: var(--card);
+  --sidebar: var(--neutral-2);
+  --muted: var(--neutral-3);
+  --secondary: var(--muted);
+  --accent: var(--neutral-4);
+  --border: var(--neutral-6);
+  --input: var(--neutral-8);
+  --muted-foreground: var(--neutral-11);
+  --foreground: var(--neutral-12);
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --scrim: var(--scrim-color);
+
+  /* primary → brand scale (§4.2) */
+  --primary: var(--brand-9);
+  --primary-hover: var(--brand-10);
+  --primary-foreground: var(--brand-contrast);
+  --primary-soft: var(--brand-3);
+  --primary-soft-hover: var(--brand-4);
+  --primary-soft-foreground: var(--brand-11);
+  --primary-border: var(--brand-6);
+  --primary-text: var(--brand-11);
+
+  /* highlight → highlight scale (§4.2) */
+  --highlight: var(--highlight-9);
+  --highlight-hover: var(--highlight-10);
+  --highlight-foreground: var(--highlight-contrast);
+  --highlight-soft: var(--highlight-3);
+  --highlight-soft-hover: var(--highlight-4);
+  --highlight-soft-foreground: var(--highlight-11);
+  --highlight-border: var(--highlight-6);
+  --highlight-text: var(--highlight-11);
+
+  /* success → success scale (§4.2) */
+  --success: var(--success-9);
+  --success-hover: var(--success-10);
+  --success-foreground: var(--success-contrast);
+  --success-soft: var(--success-3);
+  --success-soft-hover: var(--success-4);
+  --success-soft-foreground: var(--success-11);
+  --success-border: var(--success-6);
+  --success-text: var(--success-11);
+
+  /* warning → warning scale (§4.2) */
+  --warning: var(--warning-9);
+  --warning-hover: var(--warning-10);
+  --warning-foreground: var(--warning-contrast);
+  --warning-soft: var(--warning-3);
+  --warning-soft-hover: var(--warning-4);
+  --warning-soft-foreground: var(--warning-11);
+  --warning-border: var(--warning-6);
+  --warning-text: var(--warning-11);
+
+  /* destructive → danger scale (§4.2) */
+  --destructive: var(--danger-9);
+  --destructive-hover: var(--danger-10);
+  --destructive-foreground: var(--danger-contrast);
+  --destructive-soft: var(--danger-3);
+  --destructive-soft-hover: var(--danger-4);
+  --destructive-soft-foreground: var(--danger-11);
+  --destructive-border: var(--danger-6);
+  --destructive-text: var(--danger-11);
+
+  /* info → info scale (§4.2) */
+  --info: var(--info-9);
+  --info-hover: var(--info-10);
+  --info-foreground: var(--info-contrast);
+  --info-soft: var(--info-3);
+  --info-soft-hover: var(--info-4);
+  --info-soft-foreground: var(--info-11);
+  --info-border: var(--info-6);
+  --info-text: var(--info-11);
+
+  /* Focus (§4.3) */
+  --ring: var(--brand-8);
+
+  /* Component tokens (§5) */
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--primary-soft);
+  --sidebar-accent-foreground: var(--primary-soft-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --chart-1: var(--primary);
+  --chart-2: var(--highlight);
+  --chart-3: var(--success);
+  --chart-4: var(--info);
+  --chart-5: var(--destructive);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-sidebar: var(--sidebar);
+  --color-muted: var(--muted);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-foreground: var(--foreground);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-scrim: var(--scrim);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-hover: var(--primary-soft-hover);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-primary-border: var(--primary-border);
+  --color-primary-text: var(--primary-text);
+  --color-highlight: var(--highlight);
+  --color-highlight-hover: var(--highlight-hover);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-highlight-soft-hover: var(--highlight-soft-hover);
+  --color-highlight-soft-foreground: var(--highlight-soft-foreground);
+  --color-highlight-border: var(--highlight-border);
+  --color-highlight-text: var(--highlight-text);
+  --color-success: var(--success);
+  --color-success-hover: var(--success-hover);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-hover: var(--success-soft-hover);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-success-border: var(--success-border);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-hover: var(--warning-hover);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-hover: var(--warning-soft-hover);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-warning-border: var(--warning-border);
+  --color-warning-text: var(--warning-text);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-soft-hover: var(--destructive-soft-hover);
+  --color-destructive-soft-foreground: var(--destructive-soft-foreground);
+  --color-destructive-border: var(--destructive-border);
+  --color-destructive-text: var(--destructive-text);
+  --color-info: var(--info);
+  --color-info-hover: var(--info-hover);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-info-soft-hover: var(--info-soft-hover);
+  --color-info-soft-foreground: var(--info-soft-foreground);
+  --color-info-border: var(--info-border);
+  --color-info-text: var(--info-text);
+  --color-ring: var(--ring);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}

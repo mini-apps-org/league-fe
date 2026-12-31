@@ -18,23 +18,23 @@ const SideTile = ({ side, result }: SideTileProps) => {
     <div
       className={cn(
         'flex min-h-28 min-w-0 flex-col gap-1 rounded-card px-2.5 py-2',
-        isWinner ? 'bg-primary text-primary-foreground' : 'bg-line text-foreground',
+        isWinner ? 'bg-primary text-primary-foreground' : 'bg-border text-foreground',
       )}
     >
       <div className={cn('flex items-start gap-1.5', isAway && 'flex-row-reverse')}>
         <span
           className={cn(
-            'flex min-w-0 grow flex-col gap-[3px]',
+            'flex min-w-0 grow flex-col gap-0.75',
             isAway ? 'items-end text-right' : 'items-start',
           )}
         >
-          <span className="text-[13px] leading-tight font-bold">
+          <span className="text-body-sm font-bold">
             {result.playerName ?? t('match.night.final.forfeit')}
           </span>
           {result.isLagWinner && (
             <span
               className={cn(
-                'inline-flex h-4 items-center rounded-sm px-[5px] text-[10px] font-bold tracking-[0.04em]',
+                'inline-flex h-4 items-center rounded-sm px-1.25 text-micro font-bold',
                 isWinner ? 'bg-primary-foreground/25' : 'bg-card text-muted-foreground',
               )}
             >
@@ -51,17 +51,15 @@ const SideTile = ({ side, result }: SideTileProps) => {
             )}
           >
             <span className="text-xs font-bold">{result.skillLevel}</span>
-            <span className="text-[7px] font-semibold">
+            <span className="text-micro leading-none font-semibold">
               {t('match.night.final.skillLevelShort')}
             </span>
           </span>
         )}
       </div>
       <span className="grow" />
-      <span className="self-center text-[34px] leading-none font-bold tabular-nums">
-        {result.points}
-      </span>
-      <span className="self-center text-[10px] font-medium opacity-85">
+      <span className="self-center text-title-lg tabular-nums">{result.points}</span>
+      <span className="self-center text-micro opacity-85">
         {t('match.night.final.pointsEarned')}
       </span>
     </div>
@@ -70,7 +68,7 @@ const SideTile = ({ side, result }: SideTileProps) => {
 
 const GamesOfRace = ({ result }: { result: FinalResultSide }) => {
   return (
-    <span className={result.hasReachedRace ? 'text-primary' : 'text-muted-foreground'}>
+    <span className={result.hasReachedRace ? 'text-primary-text' : 'text-muted-foreground'}>
       {result.games}/{result.race ?? '–'}
     </span>
   );
@@ -97,11 +95,11 @@ export const FinalResultRow = ({ row }: FinalResultRowProps) => {
         away: away.playerName ?? forfeitLabel,
         awayPoints: away.points,
       })}
-      className="grid grid-cols-[minmax(0,1fr)_76px_minmax(0,1fr)] items-stretch gap-2"
+      className="grid grid-cols-[minmax(0,1fr)_4.75rem_minmax(0,1fr)] items-stretch gap-2"
     >
       <SideTile side="HOME" result={home} />
       <div className="flex flex-col items-center justify-center gap-0.5 text-center tabular-nums">
-        <span className="text-[13px] font-semibold">
+        <span className="text-body-sm font-semibold">
           {t('match.night.matchN', { n: row.order })}
         </span>
         <span className="text-xs font-bold whitespace-nowrap">
@@ -111,7 +109,7 @@ export const FinalResultRow = ({ row }: FinalResultRowProps) => {
         </span>
         <abbr
           title={t('match.night.final.gamesFull')}
-          className="text-[10px] text-muted-foreground no-underline"
+          className="text-micro text-muted-foreground no-underline"
         >
           {t('match.night.final.gamesShort')}
         </abbr>

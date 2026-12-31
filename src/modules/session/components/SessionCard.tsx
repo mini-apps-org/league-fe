@@ -30,7 +30,7 @@ export const SessionCard = ({ session }: SessionCardProps) => {
           ? t('admin.sessions.weeksScheduled', { count: session.week_count })
           : t('admin.sessions.noWeeks')}
         {session.is_active && (
-          <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-primary-text">
             <span aria-hidden className="size-2 rounded-full bg-primary" />
             {t('admin.sessions.active')}
           </span>

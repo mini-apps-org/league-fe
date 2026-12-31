@@ -84,7 +84,7 @@ export const AppHeader = () => {
 
   return (
     <header className="sticky top-0 z-30 border-b bg-background pt-[env(safe-area-inset-top)]">
-      <div className="flex h-16 items-center gap-3 px-4 lg:px-6">
+      <div className="flex h-header items-center gap-3 px-4 lg:px-6">
         {hasSidebar ? (
           <>
             <NavDrawer />

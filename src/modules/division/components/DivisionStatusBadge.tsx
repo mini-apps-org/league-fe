@@ -8,7 +8,7 @@ import type { DivisionStatus } from '../services/division.type';
 const STATUS_TONE: Record<DivisionStatus, StatusTone> = {
   DRAFT: 'neutral',
   OPEN: 'progress',
-  IN_PLAY: 'primary',
+  IN_PLAY: 'active',
   COMPLETED: 'done',
 };
 

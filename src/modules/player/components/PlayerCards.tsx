@@ -18,7 +18,7 @@ export const PlayerCards = ({ players }: PlayerListProps) => {
       {players.map((player) => (
         <li
           key={player.id}
-          className="flex items-start gap-3 rounded-card border border-line bg-card p-3"
+          className="flex items-start gap-3 rounded-card border border-border bg-card p-3"
         >
           <PlayerAvatar player={player} />
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">

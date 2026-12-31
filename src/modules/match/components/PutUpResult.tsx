@@ -29,9 +29,9 @@ export const PutUpResult = ({ teamMatch, playerMatch }: PutUpResultProps) => {
   return (
     <section
       aria-labelledby="put-up-result-title"
-      className="flex flex-col gap-3 rounded-sheet border border-line bg-card p-4"
+      className="flex flex-col gap-3 rounded-sheet border border-border bg-card p-4"
     >
-      <h2 id="put-up-result-title" className="text-[17px] font-semibold">
+      <h2 id="put-up-result-title" className="text-heading">
         {t('putUp.doneTitle', { n: playerMatch.match_order })}
       </h2>
       <ul className="flex flex-col gap-2">

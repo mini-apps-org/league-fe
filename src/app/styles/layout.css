@@ -1,0 +1,45 @@
+/* Radius (README_DESIGN_SYSTEM.md §8), layout tokens (§7.3) and density
+   (README_SPACING_TYPOGRAPHY.md §5). In rem; the pixels match the old px values. Elevation
+   (§9) is part of the standard but not adopted by league yet. */
+
+:root {
+  --radius: 0.5rem;
+}
+
+/* Compact density for a region: every spacing utility is calc(var(--spacing) * n), so this
+   shrinks padding, gaps and control heights inside it. Desktop data views only, never on
+   touch-first screens. Type roles don't change. */
+[data-density='compact'] {
+  --spacing: 0.2rem;
+}
+
+@theme {
+  /* Page side padding: px-gutter lg:px-gutter-lg */
+  --spacing-gutter: 1rem;
+  --spacing-gutter-lg: 1.5rem;
+  /* Top bar height: h-header */
+  --spacing-header: 4rem;
+  /* Minimum tap target: size-touch, min-h-touch */
+  --spacing-touch: 2.75rem;
+  /* App content width and long-form column: max-w-content, max-w-reading */
+  --container-content: 70rem;
+  --container-reading: 42rem;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --radius-chip: calc(infinity * 1rem);
+  --radius-tile: var(--radius);
+  --radius-card: calc(var(--radius) * 1.5);
+  --radius-sheet: calc(var(--radius) * 2);
+
+  /* iOS home-indicator inset: pb-safe-b */
+  --spacing-safe-b: env(safe-area-inset-bottom);
+}

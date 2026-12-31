@@ -41,6 +41,13 @@ const AXIOS_IMPORT = {
   message: "All requests go through a module's services/*.api.ts.",
 };
 
+// The theme runtime is reached through src/shared/design-system (useDesignSystem), never
+// directly. src/components/ui/sonner.tsx is stock shadcn and globally ignored.
+const NEXT_THEMES_IMPORT = {
+  name: 'next-themes',
+  message: "Use useDesignSystem() from '@/shared/design-system'.",
+};
+
 // Files inside a module import each other by relative path; everything else goes through the
 // module's index.ts.
 const MODULE_BOUNDARY = {
@@ -122,15 +129,39 @@ export default defineConfig([
   {
     files: ['src/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: [MODULE_BOUNDARY] }],
+      'no-restricted-imports': [
+        'error',
+        { paths: [NEXT_THEMES_IMPORT], patterns: [MODULE_BOUNDARY] },
+      ],
     },
   },
   {
     files: ['src/**/*.{ts,tsx}'],
     // Flat config replaces a rule's options per block, so this repeats the module boundary.
-    ignores: ['src/shared/configs/axios.ts', 'src/shared/services/**'],
+    ignores: [
+      'src/shared/configs/axios.ts',
+      'src/shared/services/**',
+      'src/shared/design-system/**',
+    ],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { paths: [AXIOS_IMPORT, NEXT_THEMES_IMPORT], patterns: [MODULE_BOUNDARY] },
+      ],
+    },
+  },
+  {
+    files: ['src/shared/design-system/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': ['error', { paths: [AXIOS_IMPORT], patterns: [MODULE_BOUNDARY] }],
+    },
+  },
+  {
+    // The style guide (make ui) is a developer tool that never ships: its labels are token
+    // names, not user-facing copy.
+    files: ['src/styleguide/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': ['error', ...CODE_SELECTORS],
     },
   },
 ]);

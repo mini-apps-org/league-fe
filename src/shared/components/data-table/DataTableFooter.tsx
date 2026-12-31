@@ -41,7 +41,7 @@ export const DataTableFooter = <T,>({ tableRows }: DataTableFooterProps<T>) => {
   const { nextCursor, isRefetching } = tableRows;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-2.5 text-sm text-muted-foreground">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-2.5 text-sm text-muted-foreground">
       <p aria-live="polite" className="tabular">
         {summary}
       </p>

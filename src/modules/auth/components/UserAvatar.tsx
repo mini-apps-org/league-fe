@@ -12,7 +12,7 @@ export const UserAvatar = ({ user, className }: UserAvatarProps) => {
   return (
     <Avatar className={className}>
       <AvatarImage src={user?.avatarUrl || undefined} alt="" />
-      <AvatarFallback className="bg-chip text-[13px] font-semibold text-foreground">
+      <AvatarFallback className="bg-muted text-body-sm font-semibold text-foreground">
         {getInitials(user?.name)}
       </AvatarFallback>
     </Avatar>

@@ -28,7 +28,7 @@ export const DivisionTeams = ({ division, onCreateTeam }: DivisionTeamsProps) =>
   return (
     <section className="flex flex-col gap-4" aria-labelledby="division-teams-title">
       <div className="flex flex-col gap-1">
-        <h2 id="division-teams-title" className="text-lg font-semibold">
+        <h2 id="division-teams-title" className="text-heading">
           {t('divisions.detail.teams.title')}
         </h2>
         <p className="text-sm text-muted-foreground">{getTeamCount()}</p>

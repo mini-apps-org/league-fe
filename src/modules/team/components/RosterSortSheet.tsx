@@ -39,7 +39,7 @@ export const RosterSortSheet = ({ sort, total, onApply, onClose }: RosterSortShe
         {ROSTER_SORTS.map((option) => (
           <label
             key={option}
-            className="flex min-h-11 items-center gap-3 rounded-card border border-line px-3 text-sm has-[:checked]:border-primary has-[:checked]:font-semibold"
+            className="flex min-h-touch items-center gap-3 rounded-card border border-border px-3 text-sm has-[:checked]:border-primary has-[:checked]:font-semibold"
           >
             <input
               type="radio"

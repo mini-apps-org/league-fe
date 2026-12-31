@@ -17,7 +17,7 @@ const RIM_DEPTHS = [
 ];
 
 const FACE_CLASS =
-  'absolute inset-0 flex items-center justify-center rounded-full border-6 border-highlight-foreground/20 bg-highlight text-[44px] font-bold text-highlight-foreground shadow-[inset_0_0_0_4px] shadow-highlight-soft backface-hidden dark:text-background';
+  'absolute inset-0 flex items-center justify-center rounded-full border-6 border-highlight-foreground/20 bg-highlight text-[2.75rem] font-bold text-highlight-foreground shadow-[inset_0_0_0_4px] shadow-highlight-soft backface-hidden dark:text-background';
 
 interface TossCoinProps {
   face: CoinFace;

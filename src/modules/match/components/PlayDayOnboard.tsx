@@ -14,7 +14,7 @@ export const PlayDayOnboard = ({ teamMatch, isPending, onContinue }: PlayDayOnbo
   const { t } = useTranslation();
   return (
     <>
-      <div className="flex flex-col gap-2 rounded-sheet border border-line bg-card p-3.5">
+      <div className="flex flex-col gap-2 rounded-sheet border border-border bg-card p-3.5">
         <p className="flex items-center gap-2.5">
           <span className="w-12 text-xs text-muted-foreground">{t('match.night.home')}</span>
           <span className="font-semibold">{teamMatch.home_team_name}</span>

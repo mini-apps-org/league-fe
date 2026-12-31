@@ -18,7 +18,7 @@ export const RosterCards = ({ players, ...actions }: RosterListProps) => {
       {players.map((player) => (
         <li
           key={player.roster_id}
-          className="flex items-start gap-3 rounded-card border border-line bg-card p-3"
+          className="flex items-start gap-3 rounded-card border border-border bg-card p-3"
         >
           <PlayerAvatar player={player} />
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">

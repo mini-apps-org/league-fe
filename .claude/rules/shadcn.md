@@ -3,7 +3,7 @@ paths:
   - 'src/components/**'
   - 'src/**/components/**'
   - 'src/pages/**'
-  - 'src/app/styles/index.css'
+  - 'src/app/styles/**'
   - 'components.json'
 ---
 
@@ -11,12 +11,14 @@ paths:
 
 These override the shared rules in `~/.claude/rules` where they conflict.
 
-Style is `radix-nova` on Tailwind 4, with no `tailwind.config.ts`. Tokens live in `src/app/styles/index.css`.
+Style is `radix-nova` on Tailwind 4, with no `tailwind.config.ts`. Tokens live in `src/app/styles/`:
+colour values in `scales.css`, semantic tokens in `contract.css` (`src/docs/README_DESIGN_SYSTEM.md`
+§15).
 
 ## Ownership
 
 - `src/components/ui/` is stock shadcn (radix-nova), exactly as the CLI generates it. Only the
-  colours are ours, through the tokens in `src/app/styles/index.css` (`:root` and `.dark`).
+  colours are ours, through the semantic tokens in `src/app/styles/contract.css`.
 - No custom variants, sizes or class changes inside the primitives, with three exceptions. After
   `pnpm exec shadcn add <component> --overwrite` on one of these files, re-apply them:
   - The design's controls are 36px, so the default height is `h-9` instead of radix-nova's `h-8`
@@ -45,9 +47,10 @@ Style is `radix-nova` on Tailwind 4, with no `tailwind.config.ts`. Tokens live i
 
 ## Styling
 
-- `[lint]` No hex colours in class strings. Use the semantic tokens (`bg-card`, `bg-sunken`,
-  `text-foreground`, `text-text-2`, `border-line`, `bg-primary`, `text-warn`). If no token fits,
-  add one to `src/app/styles/index.css` for both themes.
+- `[lint]` No hex colours in class strings. Use the semantic tokens (`bg-card`, `bg-muted`,
+  `text-foreground`, `border-border`, `bg-primary`, `bg-warning-soft text-warning-soft-foreground`)
+  from `src/docs/README_DESIGN_SYSTEM.md` §4. If no token fits, add one to
+  `src/app/styles/contract.css` (a new colour value goes in `scales.css`, for both themes).
 - Tailwind utilities over inline `style`. Safe-area padding works as an arbitrary value:
   `pb-[max(1rem,env(safe-area-inset-bottom))]`.
 - Hover styles stay behind `@media (hover: hover)`, which Tailwind 4's `hover:` already does.

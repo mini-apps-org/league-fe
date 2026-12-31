@@ -203,13 +203,13 @@ export const PutUpFlow = ({ teamMatch, matchOrder, firstSide }: PutUpFlowProps) 
         <p className="text-xs font-medium text-muted-foreground">
           {t('putUp.step', { n: step === 'FIRST' ? 1 : 2 })}
         </p>
-        <h2 className="text-[17px] font-semibold">
+        <h2 className="text-heading">
           {step === 'FIRST'
             ? t('putUp.firstPicks', { team: getTeamNameBySide(teamMatch, firstSide) })
             : t('putUp.secondPicks', { team: getTeamNameBySide(teamMatch, secondSide) })}
         </h2>
         {forfeitingSide && (
-          <p className="text-sm text-destructive">
+          <p className="text-sm text-destructive-text">
             {t('putUp.forfeit.pickWinner', {
               team: getTeamNameBySide(teamMatch, forfeitingSide),
               n: matchOrder,

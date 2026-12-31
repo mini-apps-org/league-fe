@@ -19,7 +19,7 @@ export const GoogleSignInButton = () => {
         setIsLeaving(true);
       }}
       aria-disabled={isLeaving}
-      className="flex h-14 w-full items-center justify-center gap-3 rounded-[14px] border border-input-line bg-card text-base font-medium text-foreground"
+      className="flex h-14 w-full items-center justify-center gap-3 rounded-[0.875rem] border border-input bg-card text-body-lg font-medium text-foreground"
     >
       {isLeaving ? (
         <LoaderCircle className="size-5 animate-spin" aria-hidden />

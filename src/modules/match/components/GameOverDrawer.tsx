@@ -34,10 +34,10 @@ const OutcomeTag = ({ outcome }: OutcomeTagProps) => {
   return (
     <span
       className={cn(
-        'inline-flex h-5 shrink-0 items-center rounded-md px-1.5 text-[11px] font-bold tracking-wide',
+        'inline-flex h-5 shrink-0 items-center rounded-md px-1.5 text-micro font-bold tracking-wide',
         isShooterWinOutcome(outcome)
-          ? 'bg-primary-soft text-primary'
-          : 'bg-destructive-soft text-destructive',
+          ? 'bg-primary-soft text-primary-soft-foreground'
+          : 'bg-destructive-soft text-destructive-soft-foreground',
       )}
     >
       {tag}
@@ -70,7 +70,7 @@ const OutcomeOption = ({
     <label
       className={cn(
         'flex min-h-14 items-center gap-3 rounded-card border px-3.5 py-2',
-        isSelected ? 'border-primary bg-primary-soft' : 'border-line',
+        isSelected ? 'border-primary bg-primary-soft' : 'border-border',
         isDisabled ? 'cursor-not-allowed bg-muted text-muted-foreground' : 'cursor-pointer',
       )}
     >
@@ -133,7 +133,7 @@ const RackPreviewNote = ({ state, setup, names, outcome }: RackPreviewNoteProps)
   return (
     <p
       role="status"
-      className="mt-1.5 rounded-card border border-highlight bg-highlight-soft px-3 py-2.5 text-[13px]"
+      className="mt-1.5 rounded-card border border-warning-border bg-warning-soft px-3 py-2.5 text-body-sm text-warning-soft-foreground"
     >
       {getMessage()}
     </p>
@@ -197,7 +197,7 @@ export const GameOverDrawer = ({ state, setup, names, onSave, onClose }: GameOve
       <div className="flex flex-col gap-2">
         {groups.map((group) => (
           <fieldset key={group.winner} className="flex min-w-0 flex-col gap-2">
-            <legend className="mt-2 mb-2 text-[13px] font-semibold text-muted-foreground">
+            <legend className="mt-2 mb-2 text-body-sm font-semibold text-muted-foreground">
               {t('liveScoring.gameOverSheet.winsRack', { name: names[group.winner] })}
             </legend>
             {group.outcomes.map((option) => (

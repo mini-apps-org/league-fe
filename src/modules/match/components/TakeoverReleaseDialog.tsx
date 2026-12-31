@@ -54,7 +54,7 @@ export const TakeoverReleaseDialog = ({
       <DialogContent
         role="alertdialog"
         showCloseButton={false}
-        className="max-w-[calc(100%-40px)] justify-items-center gap-2.5 text-center sm:max-w-sm"
+        className="max-w-[calc(100%-2.5rem)] justify-items-center gap-2.5 text-center sm:max-w-sm"
         onEscapeKeyDown={(event) => {
           event.preventDefault();
         }}
@@ -64,7 +64,7 @@ export const TakeoverReleaseDialog = ({
       >
         <CountdownRing secondsLeft={secondsLeft} totalSeconds={ANSWER_SECONDS} />
         <DialogTitle>{t('liveScoring.takeover.releaseTitle', { name })}</DialogTitle>
-        <DialogDescription className="text-[15px] text-muted-foreground">
+        <DialogDescription className="text-body-lg text-muted-foreground">
           {t('liveScoring.takeover.releaseBody', { name })}
         </DialogDescription>
         <div className="mt-1.5 grid w-full grid-cols-2 gap-2">

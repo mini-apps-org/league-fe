@@ -47,7 +47,7 @@ export const RosterSection = ({
 
   return (
     <section className="flex flex-col gap-4" aria-labelledby="roster-heading">
-      <h3 id="roster-heading" className="text-lg font-semibold">
+      <h3 id="roster-heading" className="text-heading">
         {t('teams.roster.title')}
       </h3>
       <RosterConfirmationBanner

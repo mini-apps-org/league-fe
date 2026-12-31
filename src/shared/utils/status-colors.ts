@@ -1,5 +1,8 @@
-// A division in play is blue, so it reads apart from one still open for teams.
-export type StatusTone = 'neutral' | 'progress' | 'primary' | 'done' | 'danger';
+// Status tones per README_DESIGN_SYSTEM.md §4.4. A division in play is `active` (blue), so it
+// reads apart from one still open for teams (`progress`).
+export const STATUS_TONES = ['neutral', 'info', 'progress', 'active', 'done', 'danger'] as const;
+
+export type StatusTone = (typeof STATUS_TONES)[number];
 
 export interface StatusToneStyle {
   variant: 'outline' | 'secondary';
@@ -13,24 +16,29 @@ export const STATUS_TONE_STYLE: Record<StatusTone, StatusToneStyle> = {
     className: 'border-input text-muted-foreground',
     dotClassName: 'bg-current',
   },
+  info: {
+    variant: 'secondary',
+    className: 'bg-info-soft text-info-soft-foreground',
+    dotClassName: 'bg-current',
+  },
   progress: {
     variant: 'secondary',
-    className: 'bg-highlight-soft text-highlight-foreground',
-    dotClassName: 'bg-highlight ring-3 ring-highlight/25',
+    className: 'bg-warning-soft text-warning-soft-foreground',
+    dotClassName: 'bg-warning ring-3 ring-warning/25',
   },
-  primary: {
+  active: {
     variant: 'secondary',
-    className: 'bg-primary-soft text-primary',
+    className: 'bg-primary-soft text-primary-soft-foreground',
     dotClassName: 'bg-current',
   },
   done: {
     variant: 'secondary',
-    className: 'bg-success-soft text-success',
+    className: 'bg-success-soft text-success-soft-foreground',
     dotClassName: 'bg-current',
   },
   danger: {
     variant: 'secondary',
-    className: 'bg-destructive-soft text-destructive',
+    className: 'bg-destructive-soft text-destructive-soft-foreground',
     dotClassName: 'bg-current',
   },
 };
