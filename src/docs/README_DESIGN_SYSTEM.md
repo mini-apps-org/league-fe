@@ -10,6 +10,11 @@ Companion documents:
   and how seeds become scales.
 - [README_THEME_DISTRIBUTION.md](README_THEME_DISTRIBUTION.md): shipping the system as a package
   and configuring it per project.
+- [README_DESIGN_SYSTEM_USAGE.md](README_DESIGN_SYSTEM_USAGE.md): the working guide: which
+  token to pick for each element, status badges, replacing raw sizes, and the PR checklist.
+- [README_SPACING_TYPOGRAPHY.md](README_SPACING_TYPOGRAPHY.md): applying the spacing and type
+  tokens of §6 and §7: which step goes where, control sizes, page layout, type hierarchy and
+  overflow.
 
 ## Contents
 
@@ -27,7 +32,9 @@ Companion documents:
 12. [Using tokens](#12-using-tokens)
 13. [Adding or changing a token](#13-adding-or-changing-a-token)
 14. [Project checklist](#14-project-checklist)
-15. [Not covered yet](#15-not-covered-yet)
+15. [League theme](#15-league-theme)
+16. [Theme in React and the style guide](#16-theme-in-react-and-the-style-guide)
+17. [Not covered yet](#17-not-covered-yet)
 
 ## 1. Two projects, one system
 
@@ -504,10 +511,17 @@ Rules:
 
 - The roles sit **beside** Tailwind's `text-xs` … `text-4xl`. Stock shadcn components use
   `text-sm` and `text-xs`; redefining those would restyle every primitive.
-- One role per element. Don't add `font-bold` to `text-title`; if the weight is wrong, the role
+- One role per element. Heading roles (`display`, `title-lg`, `title`, `title-sm`, `heading`)
+  carry their own weight: don't add `font-bold` to `text-title`; if the weight is wrong, the role
   is wrong.
+- Body roles (`body-lg`, `body`, `body-sm`, `caption`, `micro`) may take one `font-*` from §6.2
+  for emphasis (`text-body-sm font-semibold` for a label). They never take `leading-*`: line
+  height follows the role.
 - `body` is set on `<body>`, so plain text needs no class.
 - Text below 0.75rem (`micro`) is metadata only, never a sentence.
+
+How roles combine on a screen, map to HTML elements and handle overflow: see
+[README_SPACING_TYPOGRAPHY.md](README_SPACING_TYPOGRAPHY.md) §7–§12.
 
 ### 6.4 Numbers
 
@@ -534,21 +548,26 @@ compact admin tool, a touch-first app), not to fix one screen.
 
 Use only these multipliers. Anything else needs a reason in review.
 
-| Step | Size (default base) | Use for                             |
-| ---- | ------------------- | ----------------------------------- |
-| 0.5  | 0.125rem (2px)      | Hairline offsets                    |
-| 1    | 0.25rem (4px)       | Icon ↔ label, tight inline gap      |
-| 1.5  | 0.375rem (6px)      | Badge padding, chip gap             |
-| 2    | 0.5rem (8px)        | Gap inside a control, list item gap |
-| 3    | 0.75rem (12px)      | Toolbar gap, field gap, row padding |
-| 4    | 1rem (16px)         | Card padding, mobile page gutter    |
-| 5    | 1.25rem (20px)      | Gap between groups on mobile        |
-| 6    | 1.5rem (24px)       | Desktop gutter, section gap         |
-| 8    | 2rem (32px)         | Large section gap, desktop page top |
-| 12   | 3rem (48px)         | Page bottom                         |
-| 16   | 4rem (64px)         | Hero spacing, desktop page bottom   |
+| Step | Size (default base) | Use for                                                  |
+| ---- | ------------------- | -------------------------------------------------------- |
+| 0.5  | 0.125rem (2px)      | Hairline offsets                                         |
+| 1    | 0.25rem (4px)       | Icon ↔ label, tight inline gap                           |
+| 1.5  | 0.375rem (6px)      | Badge padding, chip gap                                  |
+| 2    | 0.5rem (8px)        | Gap inside a control, list item gap                      |
+| 3    | 0.75rem (12px)      | Toolbar gap, inline field gap (filter bars), row padding |
+| 4    | 1rem (16px)         | Card padding, mobile page gutter                         |
+| 5    | 1.25rem (20px)      | Gap between groups on mobile                             |
+| 6    | 1.5rem (24px)       | Desktop gutter, section gap                              |
+| 8    | 2rem (32px)         | Large section gap, desktop page top                      |
+| 12   | 3rem (48px)         | Page bottom                                              |
+| 16   | 4rem (64px)         | Hero spacing, desktop page bottom                        |
 
 Rhythm: inside a component use 1–3; between components 3–6; between page sections 6–16.
+Stacked form fields use 6, not 3, so each field reads as one group (label ↔ control is 2).
+
+Which step goes where: see
+[README_SPACING_TYPOGRAPHY.md §1.3](README_SPACING_TYPOGRAPHY.md#13-the-relationship-ladder-contract).
+Compact density for a region (`data-density="compact"`, `--spacing: 0.2rem`) is in its §5.
 
 ### 7.3 Layout tokens
 
@@ -572,6 +591,10 @@ The tap target stays at least 2.75rem (44px) square whatever the base unit. That
 system's bar: WCAG 2.2 requires 24×24 at AA (2.5.8) and asks 44×44 at AAA (2.5.5). shadcn's
 sidebar widths are constants in its component; set them through the `style` prop of
 `SidebarProvider`, not by editing the file.
+
+Control heights have no token: they come from shadcn's `size` variants, recorded in
+[README_SPACING_TYPOGRAPHY.md §2.1](README_SPACING_TYPOGRAPHY.md#21-heights-contract-names-default-values).
+Add `--spacing-control-sm/md/lg` only if a project needs heights other than shadcn's.
 
 ## 8. Radius
 
@@ -737,6 +760,9 @@ notes the exception next to its measured ratio.
 | `shadow-md` on a floating panel                | `shadow-[0_8px_30px_rgba(0,0,0,.12)]`   | Elevation has four levels              |
 | `bg-scrim`                                     | `bg-black/50`                           | The scrim differs per theme            |
 | Restyle a shadcn component at its call site    | Edit `components/ui/*.tsx`              | Those files stay as the CLI wrote them |
+| `flex flex-col gap-6` on the form              | `mb-6` on each field                    | The parent owns the space              |
+| `text-title sm:text-title-lg`                  | `text-[1.5rem] sm:text-[1.875rem]`      | Swap the role, don't write a size      |
+| `max-w-content px-gutter lg:px-gutter-lg`      | `max-w-280 px-4 lg:px-6`                | Page shell values are named            |
 
 The test for any colour class: _would it still be right in Project B?_ If it names a hue, it
 wouldn't.
@@ -772,10 +798,151 @@ What a new project (A, B, or C) sets before its first screen:
 - [ ] Contrast check passing for every pair in §11, with the ratios and any §11.3 exception
       recorded.
 - [ ] A `status → tone` table (§4.4) for the product's own record states.
+- [ ] If the product ships Vietnamese (or another script with stacked marks): the style guide
+      shows the test string of README_SPACING_TYPOGRAPHY.md §12 in every role.
 - [ ] Only if the defaults don't fit: `surface.card`, `scrim`, `neutralTint`, fonts, type role
       overrides, `spacing.base`, layout tokens, `radius.base`, shadow colour and strength.
 
-## 15. Not covered yet
+## 15. League theme
+
+This app's own values: what §14 asks each project to record. League uses **literal scales**
+written into its CSS, not the package and `ds` CLI of
+[README_THEME_DISTRIBUTION.md](README_THEME_DISTRIBUTION.md). The files:
+
+| File                            | Holds                                                                                                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/styles/scales.css`     | The seven scales, light (`:root`) and dark (`.dark`), plus `--surface-card` and `--scrim-color`. The only colour values in the app |
+| `src/app/styles/contract.css`   | §4 and §5: semantic, role and component tokens, `@theme inline`; the deprecated aliases                                            |
+| `src/app/styles/typography.css` | §6.3 type roles in `@theme`                                                                                                        |
+| `src/app/styles/layout.css`     | §8 radius, §7.3 layout tokens, compact density (`[data-density='compact']`)                                                        |
+| `src/app/styles/index.css`      | Imports, fonts, animations, base layer                                                                                             |
+
+The §7.3 layout tokens are defined with their default values, and the page shell already uses
+the same numbers (`app.layout.tsx`: `max-w-280 px-4 lg:px-6` is `max-w-content px-gutter
+lg:px-gutter-lg`). Adopting §7 and [README_SPACING_TYPOGRAPHY.md](README_SPACING_TYPOGRAPHY.md)
+goes in this order: move that `<main>` onto the tokens, then replace hand-picked gaps screen by
+screen. Elevation (§9) is not adopted yet: Tailwind's shadows stand. The installed shadcn
+components use `shadow-sm`, `shadow-md` and `shadow-lg`.
+
+### 15.1 Seeds
+
+| Scale       | Seed      | Source                                                         |
+| ----------- | --------- | -------------------------------------------------------------- |
+| `neutral`   | `#5a6272` | The muted text of the Sessions Redesign                        |
+| `brand`     | `#2563eb` | Primary blue                                                   |
+| `highlight` | `#fec514` | Brand yellow                                                   |
+| `success`   | `#16a34a` | Green                                                          |
+| `warning`   | `#fec514` | Same yellow as `highlight`, so progress badges keep their look |
+| `danger`    | `#bd271e` | Red                                                            |
+| `info`      | `#0369a1` | Sky; no screen uses `info` yet                                 |
+
+### 15.2 Scale values
+
+**Bold** values are pinned: the palette's hexes before the scales existed (master @12d11f4),
+placed on the step that does their job. The other steps were filled once in OKLCH from the seed:
+between two pinned steps, lightness, chroma and hue are interpolated; elsewhere they follow
+fixed lightness targets, and step 8 is darkened (light) or lightened (dark) until it meets 3:1 on
+the page. To change a colour, change these values in `scales.css` and here together, then check
+§11 in the style guide (`make ui`).
+
+| Scale       | Theme | 1             | 2             | 3             | 4         | 5         | 6             | 7         | 8             | 9             | 10            | 11            | 12            | contrast      |
+| ----------- | ----- | ------------- | ------------- | ------------- | --------- | --------- | ------------- | --------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| `neutral`   | light | **`#ffffff`** | **`#fafbfd`** | **`#f5f7fa`** | `#eff2f7` | `#e9edf5` | **`#e3e8f2`** | `#d7dde9` | **`#cbd3e1`** | `#788091`     | `#848c9d`     | **`#5a6272`** | **`#1a1c21`** | `#101623`     |
+| `neutral`   | dark  | **`#101318`** | **`#171b22`** | **`#1f242d`** | `#232832` | `#262c36` | **`#2a303b`** | `#313844` | **`#39404d`** | `#7e8697`     | `#8a92a3`     | **`#9aa3b2`** | **`#e8ebf0`** | `#101623`     |
+| `brand`     | light | `#fdfdfe`     | `#f8fafe`     | **`#eff6ff`** | `#e1ecff` | `#d5e4fe` | `#c6dafe`     | `#adc9fe` | `#5f91f7`     | **`#2563eb`** | **`#1d4ed8`** | `#2659c9`     | `#07215a`     | **`#ffffff`** |
+| `brand`     | dark  | `#0d0f13`     | `#12161e`     | **`#15233f`** | `#192743` | `#192c52` | `#1d3465`     | `#203f82` | `#2e5cbe`     | **`#60a5fa`** | **`#93c5fd`** | `#a6c4ff`     | `#e2ecfe`     | **`#0b1530`** |
+| `highlight` | light | `#fffdfa`     | `#fefaf0`     | **`#fff6d6`** | `#f8eaca` | `#f4e1b7` | `#eed7a3`     | `#e3c580` | `#b78f1f`     | **`#fec514`** | `#ffd674`     | **`#5c4500`** | `#322401`     | **`#5c4500`** |
+| `highlight` | dark  | `#110f0c`     | `#19160f`     | **`#3a3010`** | `#3f3318` | `#463610` | `#4d3902`     | `#564001` | `#7a5d02`     | **`#fec514`** | `#ffd674`     | **`#fedf7a`** | `#ffe9b8`     | **`#5c4500`** |
+| `success`   | light | `#fafffb`     | `#f4fdf5`     | **`#f0fdf4`** | `#d8f4dc` | `#c9eecf` | `#b9e7c0`     | `#9edaa8` | `#51a664`     | **`#16a34a`** | `#2db056`     | `#007832`     | `#013010`     | `#001d07`     |
+| `success`   | dark  | `#0d100e`     | `#121813`     | **`#0f2a1a`** | `#172d1b` | `#16361d` | `#174121`     | `#155126` | `#117032`     | **`#4ade80`** | `#6fe98c`     | `#7bde90`     | `#c4fccd`     | `#001d07`     |
+| `warning`   | light | `#fffdfa`     | `#fefaf0`     | **`#fff6d6`** | `#f8eaca` | `#f4e1b7` | `#eed7a3`     | `#e3c580` | `#b78f1f`     | **`#fec514`** | `#ffd674`     | **`#5c4500`** | `#322401`     | **`#5c4500`** |
+| `warning`   | dark  | `#110f0c`     | `#19160f`     | **`#3a3010`** | `#3f3318` | `#463610` | `#4d3902`     | `#564001` | `#7a5d02`     | **`#fec514`** | `#ffd674`     | **`#fedf7a`** | `#ffe9b8`     | **`#5c4500`** |
+| `danger`    | light | `#fefdfd`     | `#fff8f7`     | **`#fbedec`** | `#fee5e0` | `#ffd9d3` | `#ffcbc2`     | `#ffb3a7` | `#e27365`     | **`#bd271e`** | `#ab0c09`     | `#ab3228`     | `#4a0c07`     | `#ffffff`     |
+| `danger`    | dark  | `#130e0e`     | `#1c1412`     | **`#3a1c1a`** | `#3e201b` | `#49201b` | `#58241e`     | `#712921` | `#a73f34`     | **`#f2796f`** | `#fe8878`     | `#ffab9e`     | `#ffe4e0`     | `#2c0805`     |
+| `info`      | light | `#fdfdfe`     | `#f6fbff`     | `#eaf5ff`     | `#daeeff` | `#cde7fc` | `#bddef8`     | `#a4cff1` | `#619ac6`     | **`#0369a1`** | `#025a8b`     | `#236998`     | `#052941`     | `#ffffff`     |
+| `info`      | dark  | `#0e1011`     | `#12171a`     | `#151f28`     | `#182733` | `#1b3041` | `#1e3a4e`     | `#214764` | `#2c668f`     | `#54a6e2`     | `#61b3ef`     | `#8bccfe`     | `#dbeefe`     | `#00182a`     |
+
+**Contrast colour rule:** white when it reaches 4.5:1 on step 9, else a dark step of the same hue.
+Pinned exceptions: `brand` dark uses `#0b1530`, `highlight`/`warning` use `#5c4500` in both
+themes.
+
+### 15.3 Forced shifts
+
+The contract moved these from their pre-scale colours. Everything else looks as before.
+
+| What                                           | Before (light / dark)                     | Now (light / dark)                       | Why                                            |
+| ---------------------------------------------- | ----------------------------------------- | ---------------------------------------- | ---------------------------------------------- |
+| `ring` (focus)                                 | `primary`                                 | `brand-8` `#5f91f7` / `#2e5cbe`          | §4.3: step 8 is the focus step                 |
+| `sidebar-ring` (sidebar focus)                 | `primary`                                 | `ring` = `brand-8` `#5f91f7` / `#2e5cbe` | §5: points at `ring`                           |
+| `accent` (menu / select hover)                 | `muted` `#f5f7fa` / `#1f242d`             | `neutral-4` `#eff2f7` / `#232832`        | §4.1: hover is one step above muted            |
+| `sidebar-accent-foreground`                    | `primary`                                 | `brand-11` `#2659c9` / `#a6c4ff`         | §5: text on soft is step 11                    |
+| Dark `sidebar`                                 | `#13171d`                                 | `neutral-2` `#171b22` (same as card)     | Card and sidebar share step 2 in dark          |
+| Status badge text (`done`, `active`, `danger`) | step 9 (`text-success` …)                 | step 11 (`x-soft-foreground`)            | §4.4                                           |
+| `chart-3` … `chart-5`                          | destructive, foreground, muted-foreground | success, info, destructive               | §5; no chart on any screen yet                 |
+| TossCoin face border, dark                     | `#fedf7a` / 20%                           | `#5c4500` / 20%                          | `highlight-foreground` now means text on solid |
+| Type sizes moved to roles                      | 17 / 15 / 22px                            | 18 / 16 / 20px; line height per role     | §6.3; see plan-4 of the design-system plan     |
+
+The desktop login aside moved from `bg-accent` to `bg-muted` so it keeps its look.
+
+### 15.4 Deviations from the standard
+
+| Deviation             | Detail                                                                                                                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Literal scrim         | `--scrim-color` is `rgb(16 19 24 / 0.45)` light (the old dark page colour, not `neutral-12`) and `rgb(0 0 0 / 0.6)` dark                                                                                                        |
+| Body line height      | `body` takes the `body` role's size (0.875rem) but keeps `line-height: 1.5`, not 1.25rem                                                                                                                                        |
+| Sonner variable names | `ui/sonner.tsx` sets `--success-text`, `--warning-border`, … on the toaster for `richColors`. Inside a toast they shadow the role tokens of the same name. Never write `'--success-text': 'var(--success-text)'`: it is a cycle |
+| Glyphs in a shape     | AppMark, the TossCoin face (`text-[2.75rem]`), avatar initials and the LAG tile (`text-[0.8125rem]`), and the final score (`text-[1.625rem]`) keep arbitrary `rem` sizes                                                        |
+
+### 15.5 Contrast exceptions (§11)
+
+Every §11 pair passes in both themes except:
+
+| Pair                                   | Theme       | Ratio      | Note                                                                      |
+| -------------------------------------- | ----------- | ---------- | ------------------------------------------------------------------------- |
+| `input` on `background`                | light, dark | 1.51, 1.79 | The pinned input edge predates the contract; raising it is its own change |
+| `highlight`, `warning` on `background` | light       | 1.59       | §11.3 light hue: yellow marks carry an `x-border` edge or use `x-text`    |
+
+The style guide (`make ui`) measures every role pair live.
+
+### 15.6 Status tones
+
+`src/shared/utils/status-colors.ts` holds the tone styles; each badge maps its record states:
+
+| Record   | `neutral` | `progress` | `active` | `done`    | `danger` |
+| -------- | --------- | ---------- | -------- | --------- | -------- |
+| Division | Draft     | Open       | In play  | Completed | —        |
+
+Session states map in `SessionStatusBadge.tsx`. `info` has no record state yet.
+
+## 16. Theme in React and the style guide
+
+`src/shared/design-system/` is the theme runtime. Nothing else imports `next-themes` (lint
+enforces it; stock `ui/sonner.tsx` is the one exception).
+
+```tsx
+// src/app/providers/app.provider.tsx
+<DesignSystemProvider>{children}</DesignSystemProvider>
+
+// Any component
+const { mode, resolvedMode, setMode } = useDesignSystem();
+// mode: 'system' | 'light' | 'dark'; resolvedMode: 'light' | 'dark' | undefined (before mount)
+
+// A component that can't call hooks
+export const ThemeLabel = withDesignSystem(({ designSystem }: { designSystem: DesignSystemValue }) => …);
+```
+
+`useDesignSystem()` throws outside the provider. The module also exports the name unions
+`TypeRole`, `ColorRole` and `SemanticColor` (with `TYPE_ROLES`, `COLOR_ROLES`, `NEUTRAL_COLORS`)
+for code that lists tokens. Build class names from a literal map, never `` `text-${role}` ``:
+Tailwind only generates classes it finds written out.
+
+**Style guide.** `make ui` (or `pnpm ui`) serves `src/styleguide/` on http://localhost:5175:
+every scale step, the neutral tokens, each role in solid, soft and text form with its §11 ratios
+measured live, the type roles, weights, radii and status tones, with the theme toggle. It is a
+separate Vite config (`vite.ui.config.ts`, entry `ui.html`) and is not part of `pnpm build`.
+Check it after any token change, in light and dark.
+
+## 17. Not covered yet
 
 Candidates for the next version of the standard:
 
@@ -786,6 +953,12 @@ Candidates for the next version of the standard:
 - **Higher contrast on request** (`@media (prefers-contrast: more)`). A third scale set, or a
   contract variant that moves text to step 12 and borders to step 8, meeting AAA (7:1) where
   §11 asks for AA.
+- **An `overline` type role** (uppercase, wider tracking), with a rule for scripts with stacked
+  marks: Vietnamese capitals crowd into the line above (README_SPACING_TYPOGRAPHY.md §12).
+- **Type roles in `cn`.** `cn` doesn't know the roles, so `text-heading` beside a stock title's
+  `text-base font-medium leading-none` keeps all of them. Registering the `@theme` file with
+  `cn`'s Vite plugin would let a role replace `text-base` and `leading-*` (the weight still
+  needs care).
 - Motion (durations, easings, `prefers-reduced-motion`), z-index layers, breakpoints beyond
   Tailwind's defaults, icon sizes and stroke, and data-visualisation palettes beyond five
   series.

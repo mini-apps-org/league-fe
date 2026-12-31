@@ -10,6 +10,8 @@ what modules and shared export.
 league-fe/
 ├── plans/                              Dated feature plans: YYYYMMDD-name/plan-N-*.md
 ├── public/                             PWA manifest, icons, sw.js
+├── Makefile                            make ui: the design-system style guide
+├── ui.html, vite.ui.config.ts          The style guide's entry and dev server (port 5175)
 └── src/
     ├── main.tsx                        Vite entry: renders <App/>, registers the service worker
     │
@@ -22,7 +24,10 @@ league-fe/
     │   │   ├── en.json
     │   │   └── vi.json
     │   └── styles/
-    │       └── index.css               Design tokens (see README_DESIGN_SYSTEM.md)
+    │       ├── index.css               Imports, fonts, animations, base layer
+    │       ├── scales.css              The colour scales: the only colour values
+    │       ├── contract.css            Semantic, role and component tokens
+    │       └── typography.css, layout.css   Type roles; radius, layout tokens, density
     │
     ├── components/                     Design primitives, no app logic
     │   ├── ui/                         Stock shadcn from the CLI — never hand-edited
@@ -63,12 +68,16 @@ league-fe/
     │   └── audit/ auth/ division/ errors/ fee/ legal/ match/
     │       player/ profile/ schedule/ session/ standings/
     │
+    ├── styleguide/                     Dev-only style guide (make ui), never built
+    │
     └── shared/                         Domain-free code used by several modules or pages
         ├── components/                 PageTitle, EmptyState, ResponsiveDrawer, app shell parts…
         ├── hooks/                      useMobile, useDebouncedCallback, usePageTitle, …
         ├── utils/                      errors, csrf, format, paging, sort, navigate, status-colors
         ├── constants/
         │   └── index.ts                ROLE, ROUTES, NAV_SECTIONS — import from here
+        ├── design-system/              Theme runtime: DesignSystemProvider, useDesignSystem,
+        │                               withDesignSystem, token name unions
         ├── configs/
         │   ├── axios.ts                The axios instance
         │   ├── query-client.ts
@@ -91,7 +100,7 @@ The same structure as a lookup table.
 | Path                         | Holds                                                                                                                                       |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/main.tsx`               | Vite entry: renders `<App/>`, registers the service worker                                                                                  |
-| `src/app/`                   | `App.tsx`, `providers/app.provider.tsx`, `locales/` (en, vi), `styles/index.css`                                                            |
+| `src/app/`                   | `App.tsx`, `providers/app.provider.tsx`, `locales/` (en, vi), `styles/` (`index.css` plus the token files)                                  |
 | `src/components/ui/`         | Stock shadcn from the CLI. Only the colours are customised, through `index.css` tokens                                                      |
 | `src/components/icons/`      | Every icon, re-exported from lucide, plus custom marks                                                                                      |
 | `src/docs/`                  | Docs about the codebase itself: design system, conventions, rules, structure, process. `README_<TOPIC>.md`                                  |
@@ -100,6 +109,8 @@ The same structure as a lookup table.
 | `src/shared/components/`     | Domain-free UI used by several modules or pages                                                                                             |
 | `src/shared/hooks/`          | Domain-free hooks (`useMobile`, `useDebouncedCallback`, `usePageTitle`, …)                                                                  |
 | `src/shared/utils/`          | Pure helpers: errors, csrf, format, paging, sort, navigate, status-colors                                                                   |
+| `src/shared/design-system/`  | `DesignSystemProvider` (wraps next-themes), `useDesignSystem`, `withDesignSystem`, `TypeRole` / `SemanticColor` unions                      |
+| `src/styleguide/`            | The style guide served by `make ui` (`vite.ui.config.ts`, `ui.html`). Dev only, not in `pnpm build`                                         |
 | `src/shared/constants/`      | `ROLE`, `ROUTES`, `NAV_SECTIONS`. Import from `@/shared/constants`                                                                          |
 | `src/shared/configs/`        | Library setup: axios instance, query client, i18n (`index.ts`, `i18next.d.ts`)                                                              |
 | `src/shared/services/`       | `api.base.ts` (`BaseAPI`), `api.constant.ts` (the shared `/api/v1` prefix, `API_BASE`), `storage.*.ts` (`IndexedDBStorage`, `LocalStorage`) |
@@ -137,7 +148,7 @@ The rules behind the arrows:
 | `axios` is imported only by `shared/configs/axios.ts` and `shared/services/`                                                                                       | `[lint]` `no-restricted-imports`                   |
 | Requests go through a module's `services/<domain>.api.ts`, never from a component                                                                                  | Review                                             |
 | `components/ui/` is CLI output; restyle through `index.css` tokens or at the call site                                                                             | Review; the folder is ignored by lint              |
-| `app/` is imported only by `main.tsx`. Exception: `shared/configs/i18n` loads `app/locales/*.json`                                                                 | Review                                             |
+| `app/` is imported only by `main.tsx`. Exceptions: `shared/configs/i18n` loads `app/locales/*.json`; `styleguide/main.tsx` loads `app/styles/index.css`            | Review                                             |
 | `shared/` holds no domain logic. Exception: the app-shell parts (`AppHeader`, `AppNav`, `AppSidebar`, `AccountMenu`) read the signed-in user from `@/modules/auth` | Review                                             |
 
 ## Module anatomy
