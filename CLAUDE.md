@@ -7,7 +7,8 @@ http://localhost:9200 (`VITE_API_URL`).
 ## Commands
 
 `pnpm dev` (port 5174, strict) · `make ui` (design-system style guide, port 5175) · `pnpm lint` ·
-`pnpm typecheck` · `pnpm test` · `pnpm format:check` · `pnpm build`
+`pnpm typecheck` · `pnpm test` · `pnpm format:check` · `pnpm build`. The Makefile also has
+`make dev`, `make build` and `make format`, which run the pnpm scripts of the same name.
 
 Before calling work done, run what CI runs: `pnpm format:check`, `pnpm lint` (zero warnings),
 `pnpm typecheck`, `pnpm test`. Write new tests only when the user asks for them. `pnpm build` needs

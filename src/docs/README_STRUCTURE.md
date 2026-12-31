@@ -10,7 +10,7 @@ what modules and shared export.
 league-fe/
 ├── plans/                              Dated feature plans: YYYYMMDD-name/plan-N-*.md
 ├── public/                             PWA manifest, icons, sw.js
-├── Makefile                            make ui: the design-system style guide
+├── Makefile                            make ui (the style guide), dev, build, format
 ├── ui.html, vite.ui.config.ts          The style guide's entry and dev server (port 5175)
 └── src/
     ├── main.tsx                        Vite entry: renders <App/>, registers the service worker
