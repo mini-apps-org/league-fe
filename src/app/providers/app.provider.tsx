@@ -1,8 +1,8 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { ThemeProvider } from 'next-themes';
 import type { ReactNode } from 'react';
 
 import { queryClient } from '@/shared/configs/query-client';
+import { DesignSystemProvider } from '@/shared/design-system';
 
 interface AppProviderProps {
   children: ReactNode;
@@ -10,8 +10,8 @@ interface AppProviderProps {
 
 export const AppProvider = ({ children }: AppProviderProps) => {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <DesignSystemProvider>
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    </ThemeProvider>
+    </DesignSystemProvider>
   );
 };
