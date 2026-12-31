@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "ui": "vite --config vite.ui.config.ts",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",

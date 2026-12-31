@@ -156,4 +156,12 @@ export default defineConfig([
       'no-restricted-imports': ['error', { paths: [AXIOS_IMPORT], patterns: [MODULE_BOUNDARY] }],
     },
   },
+  {
+    // The style guide (make ui) is a developer tool that never ships: its labels are token
+    // names, not user-facing copy.
+    files: ['src/styleguide/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': ['error', ...CODE_SELECTORS],
+    },
+  },
 ]);
