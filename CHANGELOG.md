@@ -3,7 +3,16 @@
 - feat(match): update logic count innings
 - docs: move domain docs into module docs folders
 
-## [TBD](https://github.com/mini-apps-org/league-fe/releases/tag/TBD) - 2026-12-XX
+## [TBD](https://github.com/mini-apps-org/league-fe/releases/tag/TBD) - 2027-01-XX
+
+- [#30](https://github.com/mini-apps-org/league-fe/pull/30)
+  - chore(github): update the PR template
+  - docs(design-system): drop the removed colour aliases and the sonner TODO
+  - docs(design-system): document the token files, theme runtime and usage
+  - feat(styleguide): add the `make ui` style guide
+  - refactor(design-system): move call sites to semantic colours and type roles
+  - feat(design-system): add the theme runtime `useDesignSystem()` over `next-themes`
+  - feat(design-system): split the tokens into `scales`, `contract`, `typography` and `layout` files
 
 - [#29](https://github.com/mini-apps-org/league-fe/pull/29)
   - feat(match): the team match page shows a play-day scoreboard with a card per match: `players`, `status`, `points` and `innings`
