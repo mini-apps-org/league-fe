@@ -3,7 +3,7 @@ paths:
   - 'src/components/**'
   - 'src/**/components/**'
   - 'src/pages/**'
-  - 'src/app/styles/index.css'
+  - 'src/app/styles/**'
   - 'components.json'
 ---
 
@@ -11,12 +11,14 @@ paths:
 
 These override the shared rules in `~/.claude/rules` where they conflict.
 
-Style is `radix-nova` on Tailwind 4, with no `tailwind.config.ts`. Tokens live in `src/app/styles/index.css`.
+Style is `radix-nova` on Tailwind 4, with no `tailwind.config.ts`. Tokens live in `src/app/styles/`:
+colour values in `scales.css`, semantic tokens in `contract.css` (`src/docs/README_DESIGN_SYSTEM.md`
+§15).
 
 ## Ownership
 
 - `src/components/ui/` is stock shadcn (radix-nova), exactly as the CLI generates it. Only the
-  colours are ours, through the tokens in `src/app/styles/index.css` (`:root` and `.dark`).
+  colours are ours, through the semantic tokens in `src/app/styles/contract.css`.
 - No custom variants, sizes or class changes inside the primitives, with three exceptions. After
   `pnpm exec shadcn add <component> --overwrite` on one of these files, re-apply them:
   - The design's controls are 36px, so the default height is `h-9` instead of radix-nova's `h-8`

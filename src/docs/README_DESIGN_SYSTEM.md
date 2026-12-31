@@ -812,7 +812,7 @@ written into its CSS, not the package and `ds` CLI of
 | File                            | Holds                                                                                                                              |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `src/app/styles/scales.css`     | The seven scales, light (`:root`) and dark (`.dark`), plus `--surface-card` and `--scrim-color`. The only colour values in the app |
-| `src/app/styles/contract.css`   | §4 and §5: semantic, role and component tokens, `@theme inline`; the deprecated aliases                                            |
+| `src/app/styles/contract.css`   | §4 and §5: semantic, role and component tokens, `@theme inline`                                                                    |
 | `src/app/styles/typography.css` | §6.3 type roles in `@theme`                                                                                                        |
 | `src/app/styles/layout.css`     | §8 radius, §7.3 layout tokens, compact density (`[data-density='compact']`)                                                        |
 | `src/app/styles/index.css`      | Imports, fonts, animations, base layer                                                                                             |

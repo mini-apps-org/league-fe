@@ -8,7 +8,6 @@ import {
   Loader2Icon,
 } from 'lucide-react';
 
-// TODO vincent: Will move into the custom hook later
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = 'system' } = useTheme();
 

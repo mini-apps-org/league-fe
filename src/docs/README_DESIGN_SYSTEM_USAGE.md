@@ -109,8 +109,9 @@ own `status → tone` table, not a new tone.
 
 ### 2.4 Legacy names
 
-`chip`, `sunken`, `ok`, `warn`, `line` and `input-line` still resolve, as aliases in
-`contract.css`, until their callers are rebuilt. Don't use them in new code:
+`chip`, `sunken`, `ok`, `warn`, `line` and `input-line` were removed from `contract.css` once
+their last caller moved, so a class such as `border-line` now renders nothing. When porting
+older code, use:
 
 | Legacy              | Use instead                                            |
 | ------------------- | ------------------------------------------------------ |
