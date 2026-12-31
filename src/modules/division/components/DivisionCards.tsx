@@ -24,7 +24,7 @@ export const DivisionCards = ({ divisions }: DivisionCardsProps) => {
         return (
           <li
             key={division.id}
-            className="flex flex-col gap-2 rounded-card border border-line bg-card p-3"
+            className="flex flex-col gap-2 rounded-card border border-border bg-card p-3"
           >
             <span className="flex items-start justify-between gap-2">
               <Link to={getDivisionPath(division.id)} className="min-w-0 font-medium">

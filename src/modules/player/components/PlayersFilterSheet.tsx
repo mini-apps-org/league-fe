@@ -40,7 +40,7 @@ const CLEARED_VALUES: SheetValues = {
 };
 
 const OPTION_CLASS =
-  'flex min-h-11 items-center gap-3 rounded-card border border-line px-3 text-sm has-[:checked]:border-primary has-[:checked]:font-semibold';
+  'flex min-h-touch items-center gap-3 rounded-card border border-border px-3 text-sm has-[:checked]:border-primary has-[:checked]:font-semibold';
 
 // The phone's filter-and-sort sheet: Filters and Sort both open it, sort first. Nothing
 // applies until Show players, so one tap writes one URL.

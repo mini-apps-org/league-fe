@@ -102,7 +102,7 @@ export const SessionsList = ({
       header: t('admin.sessions.columns.active'),
       cell: (session) =>
         session.is_active ? (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-text">
             <span aria-hidden className="size-2 rounded-full bg-primary" />
             {t('admin.sessions.active')}
           </span>

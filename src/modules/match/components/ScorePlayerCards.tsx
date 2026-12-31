@@ -12,9 +12,9 @@ import { getPlayerBadges } from '../utils/player-badges';
 const MATCH_SIDES: MatchSide[] = ['HOME', 'AWAY'];
 
 const BADGE_STYLE: Record<PlayerBadge, string> = {
-  LAG: 'bg-primary-soft text-primary',
+  LAG: 'bg-primary-soft text-primary-soft-foreground',
   BREAK: 'bg-card text-muted-foreground',
-  HILL: 'bg-highlight-soft text-highlight-foreground',
+  HILL: 'bg-highlight-soft text-highlight-soft-foreground',
   WINNER: 'bg-primary text-primary-foreground',
 };
 
@@ -51,7 +51,7 @@ const PlayerBadgeChip = ({ badge, isShooter }: PlayerBadgeChipProps) => {
   return (
     <span
       className={cn(
-        'inline-flex h-5 items-center rounded-md px-1.5 text-[11px] font-bold tracking-wide transition-colors duration-300 motion-reduce:transition-none',
+        'inline-flex h-5 items-center rounded-md px-1.5 text-micro font-bold tracking-wide transition-colors duration-300 motion-reduce:transition-none',
         isShooter ? 'bg-primary-foreground/20 text-primary-foreground' : BADGE_STYLE[badge],
       )}
     >
@@ -86,20 +86,20 @@ const PlayerCard = ({ side, state, setup, name, isShooter }: PlayerCardProps) =>
         'transition-colors duration-300 ease-out **:transition-colors **:duration-300 **:ease-out',
         'motion-reduce:transition-none motion-reduce:**:transition-none',
         isShooter && 'text-primary-foreground',
-        isAway && 'items-end border-l border-line text-right',
+        isAway && 'items-end border-l border-border text-right',
       )}
     >
-      <span className="text-[17px] leading-tight font-semibold">{name}</span>
+      <span className="text-heading">{name}</span>
       <span className={cn('tabular text-xs', subtleText)}>
         {t('liveScoring.skillLevel', { sl: setup.skillLevels[side] })}
       </span>
-      <span className="tabular text-[22px] leading-tight font-bold">
+      <span className="tabular text-title-sm">
         {state.games[side]}
-        <span className={cn('text-[13px] font-medium', subtleText)}>
+        <span className={cn('text-body-sm font-medium', subtleText)}>
           {t('liveScoring.ofRaceGames', { race: setup.races[side] })}
         </span>
       </span>
-      <span className={cn('tabular flex gap-3 text-[13px]', subtleText)}>
+      <span className={cn('tabular flex gap-3 text-body-sm', subtleText)}>
         <PlayerStat
           icon={ArrowLeftRight}
           count={state.playerInnings[side]}
@@ -173,7 +173,7 @@ export const ScoreTeamInformation = ({ teams, teamPoints }: ScoreTeamInformation
       <span className="truncate text-sm font-semibold" title={teams.HOME}>
         {teams.HOME}
       </span>
-      <span className="tabular text-2xl">
+      <span className="tabular text-title">
         {teamPoints.HOME} : {teamPoints.AWAY}
       </span>
       <span className="truncate text-right text-sm font-semibold" title={teams.AWAY}>
@@ -197,7 +197,7 @@ export const ScorePlayerCards = ({
   return (
     <div>
       <ScoreTeamInformation teams={teams} teamPoints={teamPoints} />
-      <div className="relative grid grid-cols-2 overflow-hidden rounded-card border border-line bg-card">
+      <div className="relative grid grid-cols-2 overflow-hidden rounded-card border border-border bg-card">
         <ShooterFill side={state.shooter} isVisible={!!shooterSide} />
         {MATCH_SIDES.map((side) => (
           <PlayerCard

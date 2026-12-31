@@ -39,7 +39,7 @@ export const AppSidebar = () => {
       collapsible="none"
       className="sticky top-0 hidden h-dvh shrink-0 border-r border-sidebar-border lg:flex"
     >
-      <SidebarHeader className="h-16 flex-row items-center gap-2.5 border-b border-sidebar-border px-4 py-0">
+      <SidebarHeader className="h-header flex-row items-center gap-2.5 border-b border-sidebar-border px-4 py-0">
         <Link to={ROUTES.HOME} aria-label={t('app.name')} className="shrink-0 rounded-lg">
           <HeaderMark />
         </Link>

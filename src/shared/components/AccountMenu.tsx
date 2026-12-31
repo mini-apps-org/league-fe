@@ -15,7 +15,7 @@ import { useLogout, useMe } from '@/modules/auth';
 import { type Locale, setLocale } from '@/shared/configs/i18n';
 import { ROUTES } from '@/shared/constants';
 
-const ITEM_CLASS = 'min-h-11 rounded-[10px] px-3 text-[15px] font-medium';
+const ITEM_CLASS = 'min-h-touch rounded-[0.625rem] px-3 text-body-lg font-medium';
 
 export const AccountMenu = () => {
   const { t, i18n } = useTranslation();
@@ -28,15 +28,20 @@ export const AccountMenu = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-lg" className="size-11" aria-label={t('auth.account')}>
+        <Button
+          variant="ghost"
+          size="icon-lg"
+          className="size-touch"
+          aria-label={t('auth.account')}
+        >
           <UserAvatar user={user} className="size-8" />
         </Button>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" className="w-66 rounded-card p-2">
         <DropdownMenuLabel className="flex flex-col gap-0.5 px-3 pt-2.5 pb-3 font-normal">
-          <span className="truncate text-[15px] font-semibold text-foreground">{user?.name}</span>
-          <span className="truncate text-[13px] text-muted-foreground">{user?.email}</span>
+          <span className="truncate text-body-lg font-semibold text-foreground">{user?.name}</span>
+          <span className="truncate text-body-sm text-muted-foreground">{user?.email}</span>
         </DropdownMenuLabel>
 
         <DropdownMenuSeparator className="mx-0 mt-0 mb-2" />

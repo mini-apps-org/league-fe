@@ -23,8 +23,8 @@ export const LegalPageLayout = ({ title, body }: LegalPageLayoutProps) => {
         </Link>
       </Button>
 
-      <h1 className="text-xl font-semibold">{title}</h1>
-      <p className="text-text-2">{body}</p>
+      <h1 className="text-title-sm">{title}</h1>
+      <p className="text-foreground">{body}</p>
     </main>
   );
 };

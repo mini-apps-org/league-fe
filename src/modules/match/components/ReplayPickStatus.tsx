@@ -29,7 +29,7 @@ export const ReplayPickStatus = ({ replayRequests }: ReplayPickStatusProps) => {
             key={request.id}
             className={cn(
               'flex items-center gap-2',
-              isAgreed ? 'text-success' : 'text-destructive',
+              isAgreed ? 'text-success-text' : 'text-destructive-text',
             )}
           >
             {isAgreed ? (

@@ -30,7 +30,7 @@ export const ScoreViewOnly = ({
     <>
       <div
         role="status"
-        className="flex items-center gap-2 rounded-card border border-highlight bg-highlight-soft px-4 py-2.5 text-[13px] text-highlight-foreground"
+        className="flex items-center gap-2 rounded-card border border-warning-border bg-warning-soft px-4 py-2.5 text-body-sm text-warning-soft-foreground"
       >
         <Eye aria-hidden className="size-4 shrink-0" />
         <span>

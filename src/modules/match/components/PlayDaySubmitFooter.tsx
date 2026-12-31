@@ -86,7 +86,7 @@ export const PlayDaySubmitFooter = ({
         </Button>
       )}
       {hint && (
-        <span id={HINT_ID} className="text-center text-[13px] text-muted-foreground">
+        <span id={HINT_ID} className="text-center text-body-sm text-muted-foreground">
           {hint}
         </span>
       )}

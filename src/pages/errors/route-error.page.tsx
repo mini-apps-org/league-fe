@@ -31,7 +31,7 @@ export const RouteErrorPage = () => {
       body={t('routeError.body')}
       action={
         <Button
-          className="h-14 px-8 text-base"
+          className="h-14 px-8 text-body-lg"
           onClick={() => {
             window.location.reload();
           }}

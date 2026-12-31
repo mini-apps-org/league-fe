@@ -43,7 +43,7 @@ export const IdFilterInput = ({ label, initialValue, disabled, onApply }: IdFilt
         }}
       />
       {isInvalid && (
-        <p id={hintId} className="text-xs text-destructive">
+        <p id={hintId} className="text-xs text-destructive-text">
           {t('teams.filters.invalidId')}
         </p>
       )}

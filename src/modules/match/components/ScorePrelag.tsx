@@ -27,14 +27,14 @@ export const ScorePrelag = ({
 
   return (
     <>
-      <div className="flex flex-col items-center gap-1.5 rounded-sheet border border-line bg-card px-5 py-7 text-center">
+      <div className="flex flex-col items-center gap-1.5 rounded-sheet border border-border bg-card px-5 py-7 text-center">
         <span
           aria-hidden
-          className="mb-1.5 flex size-12 items-center justify-center rounded-card bg-highlight-soft text-[13px] font-bold tracking-wide text-highlight-foreground"
+          className="mb-1.5 flex size-12 items-center justify-center rounded-card bg-highlight-soft text-body-sm font-bold tracking-wide text-highlight-soft-foreground"
         >
           {t('liveScoring.badge.LAG')}
         </span>
-        <h2 className="text-[17px] font-semibold">{t('liveScoring.prelag.title')}</h2>
+        <h2 className="text-heading">{t('liveScoring.prelag.title')}</h2>
         <p className="text-muted-foreground">{t('liveScoring.prelag.body')}</p>
       </div>
       <Button

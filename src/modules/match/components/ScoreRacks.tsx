@@ -14,7 +14,7 @@ const HillHillChip = () => {
   const { t } = useTranslation();
 
   return (
-    <span className="inline-flex h-5.5 items-center gap-1.5 rounded-md bg-highlight-soft px-2 text-xs font-semibold text-highlight-foreground">
+    <span className="inline-flex h-5.5 items-center gap-1.5 rounded-md bg-highlight-soft px-2 text-xs font-semibold text-highlight-soft-foreground">
       <span aria-hidden className="size-1.5 rounded-full bg-highlight" />
       {t('liveScoring.racks.hillHill')}
     </span>
@@ -29,7 +29,7 @@ const RackNumber = ({ no }: RackNumberProps) => {
   const { t } = useTranslation();
 
   return (
-    <span className="tabular flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-[13px] font-semibold text-muted-foreground">
+    <span className="tabular flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-body-sm font-semibold text-muted-foreground">
       <span className="sr-only">{t('liveScoring.racks.rack')} </span>
       {no}
     </span>
@@ -83,7 +83,7 @@ const RackStats = ({ rack }: RackStatsProps) => {
   return (
     <span className="flex shrink-0 flex-col items-end gap-1">
       {tag !== null && (
-        <span className="inline-flex h-5 items-center rounded-md bg-primary-soft px-1.5 text-[11px] font-bold tracking-wide text-primary">
+        <span className="inline-flex h-5 items-center rounded-md bg-primary-soft px-1.5 text-micro font-bold tracking-wide text-primary-soft-foreground">
           {tag}
         </span>
       )}
@@ -111,7 +111,7 @@ const RackRow = ({ rack, names, isBusy, onEdit }: RackRowProps) => {
 
   if (!onEdit) {
     return (
-      <li className="flex items-center gap-3 rounded-card border border-line bg-card px-3 py-2.5">
+      <li className="flex items-center gap-3 rounded-card border border-border bg-card px-3 py-2.5">
         <RackNumber no={rack.no} />
         <RackSummary rack={rack} names={names} />
         <RackStats rack={rack} />
@@ -125,7 +125,7 @@ const RackRow = ({ rack, names, isBusy, onEdit }: RackRowProps) => {
         type="button"
         aria-label={t('liveScoring.editRack.open', { n: rack.no })}
         disabled={isBusy}
-        className="flex w-full items-center gap-3 rounded-card border border-line bg-card px-3 py-2.5 text-left hover:bg-accent disabled:opacity-60"
+        className="flex w-full items-center gap-3 rounded-card border border-border bg-card px-3 py-2.5 text-left hover:bg-accent disabled:opacity-60"
         onClick={() => {
           onEdit(rack);
         }}
@@ -157,7 +157,7 @@ export const ScoreRacks = ({ state, setup, names, isBusy = false, onEvent }: Sco
   return (
     <section aria-labelledby="score-racks" className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="score-racks" className="text-[15px] font-semibold">
+        <h2 id="score-racks" className="text-body-lg font-semibold">
           {t('liveScoring.racks.count', { count: state.racks.length, innings: state.matchInnings })}
         </h2>
         {isHillHill && <HillHillChip />}

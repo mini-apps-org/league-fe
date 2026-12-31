@@ -54,20 +54,22 @@ export const ForfeitResultCard = ({ teamMatch, playerMatch }: ForfeitResultCardP
       aria-labelledby="forfeit-result-title"
       className={cn(
         'flex flex-col gap-2.5 rounded-sheet border bg-card p-4',
-        isLoss ? 'border-destructive/40' : 'border-primary/40',
+        isLoss ? 'border-destructive-border' : 'border-primary-border',
       )}
     >
       <h2
         id="forfeit-result-title"
         className={cn(
           'self-start rounded-md px-2 py-0.5 text-xs font-semibold',
-          isLoss ? 'bg-destructive-soft text-destructive' : 'bg-primary-soft text-primary',
+          isLoss
+            ? 'bg-destructive-soft text-destructive-soft-foreground'
+            : 'bg-primary-soft text-primary-soft-foreground',
         )}
       >
         {t(getChipKey(viewerSide, isLoss), { n: playerMatch.match_order })}
       </h2>
       {viewerPoints !== null && (
-        <p className="text-2xl font-bold">
+        <p className="text-title">
           {viewerPoints === 0
             ? t('putUp.forfeit.zeroPoints')
             : t('putUp.forfeit.points', { count: viewerPoints })}
@@ -82,7 +84,7 @@ export const ForfeitResultCard = ({ teamMatch, playerMatch }: ForfeitResultCardP
             })}
       </p>
       {nightPoints && (
-        <div className="flex flex-col gap-1 border-t border-line pt-2.5">
+        <div className="flex flex-col gap-1 border-t border-border pt-2.5">
           <span className="text-xs font-medium text-muted-foreground">
             {t('putUp.forfeit.nightSoFar')}
           </span>

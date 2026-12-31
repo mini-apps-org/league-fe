@@ -18,7 +18,7 @@ export const PlayerAvatar = ({ player }: PlayerAvatarProps) => {
         'flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
         player.is_captain === true
           ? 'bg-primary text-primary-foreground'
-          : 'bg-primary-soft text-primary',
+          : 'bg-primary-soft text-primary-soft-foreground',
       )}
     >
       {getInitials(player.full_name)}

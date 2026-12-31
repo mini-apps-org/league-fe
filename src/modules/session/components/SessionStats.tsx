@@ -17,11 +17,20 @@ const StatCard = ({ label, value, isHighlighted = false }: StatCardProps) => {
         isHighlighted && 'col-span-2 border-primary bg-primary-soft md:col-span-1',
       )}
     >
-      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+      <span
+        className={cn(
+          'text-xs font-medium',
+          isHighlighted ? 'text-primary-soft-foreground' : 'text-muted-foreground',
+        )}
+      >
+        {label}
+      </span>
       <span
         className={cn(
           'truncate font-semibold',
-          isHighlighted ? 'mt-1.5 text-base text-primary' : 'tabular mt-0.5 text-[22px]',
+          isHighlighted
+            ? 'mt-1.5 text-body-lg text-primary-soft-foreground'
+            : 'tabular mt-0.5 text-title-sm',
         )}
       >
         {value}

@@ -97,18 +97,6 @@
   --chart-3: var(--success);
   --chart-4: var(--info);
   --chart-5: var(--destructive);
-
-  /* Deprecated aliases (§ Deprecated): drop each as its last caller moves. */
-  --sunken: var(--muted); /* deprecated: use muted */
-  --sel-row: var(--primary-soft); /* deprecated: use primary-soft */
-  --chip: var(--muted); /* deprecated: use muted */
-  --text-2: var(--foreground); /* deprecated: use foreground */
-  --ok: var(--success); /* deprecated: use success */
-  --ok-soft: var(--success-soft); /* deprecated: use success-soft */
-  --warn: var(--highlight-soft-foreground); /* deprecated: use highlight-soft-foreground */
-  --warn-soft: var(--highlight-soft); /* deprecated: use highlight-soft */
-  --line: var(--border); /* deprecated: use border */
-  --input-line: var(--input); /* deprecated: use input */
 }
 
 @theme inline {
@@ -189,14 +177,4 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --color-sunken: var(--sunken);
-  --color-sel-row: var(--sel-row);
-  --color-chip: var(--chip);
-  --color-text-2: var(--text-2);
-  --color-ok: var(--ok);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn: var(--warn);
-  --color-warn-soft: var(--warn-soft);
-  --color-line: var(--line);
-  --color-input-line: var(--input-line);
 }

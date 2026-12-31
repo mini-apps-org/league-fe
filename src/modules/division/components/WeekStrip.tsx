@@ -11,12 +11,12 @@ import { PLAY_DAYS } from '../utils/division-filters';
 import { type DivisionNight, getDivisionNights, getWeekSummary } from '../utils/division-nights';
 import { getDivisionPath } from '../utils/division-paths';
 
-// Yellow is open for teams and blue is in play, as the canvas has them; the rest stay plain.
+// Yellow (warning) is open for teams and blue is in play, as the canvas has them; the rest stay plain.
 const CHIP_CLASS: Record<DivisionStatus, string> = {
-  DRAFT: 'border-line bg-card text-foreground',
-  OPEN: 'border-highlight bg-highlight-soft text-highlight-foreground',
-  IN_PLAY: 'border-primary/40 bg-primary-soft text-primary',
-  COMPLETED: 'border-line bg-card text-muted-foreground',
+  DRAFT: 'border-border bg-card text-foreground',
+  OPEN: 'border-warning bg-warning-soft text-warning-soft-foreground',
+  IN_PLAY: 'border-primary-border bg-primary-soft text-primary-soft-foreground',
+  COMPLETED: 'border-border bg-card text-muted-foreground',
 };
 
 interface DivisionChipProps {
@@ -62,7 +62,7 @@ const NightColumns = ({ nights }: NightsProps) => {
             {getNightLabel(night.playDay)}
           </span>
           {night.divisions.length === 0 ? (
-            <span className="rounded-md border border-dashed border-line px-2 py-1.5 text-xs text-muted-foreground">
+            <span className="rounded-md border border-dashed border-border px-2 py-1.5 text-xs text-muted-foreground">
               {t('divisions.strip.noDivision')}
             </span>
           ) : (
@@ -107,7 +107,7 @@ const CompactNights = ({ divisions }: WeekStripProps) => {
           key={playDay}
           className={cn(
             'flex flex-col items-center rounded-md border py-1.5 text-xs',
-            count > 0 ? 'border-primary/40 bg-primary-soft' : 'border-line',
+            count > 0 ? 'border-primary-border bg-primary-soft' : 'border-border',
           )}
         >
           <span className="text-muted-foreground">{t(`common.weekdayShort.${playDay}`)}</span>
@@ -134,7 +134,7 @@ export const WeekStrip = ({ divisions }: WeekStripProps) => {
   return (
     <section
       aria-labelledby={titleId}
-      className="flex flex-col gap-3 rounded-card border border-line bg-card p-4"
+      className="flex flex-col gap-3 rounded-card border border-border bg-card p-4"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 id={titleId} className="text-sm font-semibold">

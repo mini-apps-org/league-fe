@@ -35,7 +35,7 @@ const EditOption = ({ name, label, detail, isSelected, isDisabled, onSelect }: E
       htmlFor={inputId}
       className={cn(
         'flex min-h-14 items-center gap-3 rounded-card border px-3.5 py-2',
-        isSelected ? 'border-primary bg-primary-soft' : 'border-line',
+        isSelected ? 'border-primary bg-primary-soft' : 'border-border',
         isDisabled ? 'cursor-not-allowed bg-muted text-muted-foreground' : 'cursor-pointer',
       )}
     >
@@ -130,7 +130,7 @@ export const EditRackDrawer = ({
     >
       <div className="flex flex-col gap-2">
         <fieldset className="flex min-w-0 flex-col gap-2">
-          <legend className="mb-2 text-[13px] font-semibold text-muted-foreground">
+          <legend className="mb-2 text-body-sm font-semibold text-muted-foreground">
             {t('liveScoring.editRack.winnerLegend')}
           </legend>
           {MATCH_SIDES.map((side) => (
@@ -147,7 +147,7 @@ export const EditRackDrawer = ({
           ))}
         </fieldset>
         <fieldset className="flex min-w-0 flex-col gap-2">
-          <legend className="mt-2 mb-2 text-[13px] font-semibold text-muted-foreground">
+          <legend className="mt-2 mb-2 text-body-sm font-semibold text-muted-foreground">
             {t('liveScoring.editRack.outcomeLegend')}
           </legend>
           {ALL_OUTCOMES.map((option) => {
@@ -175,7 +175,7 @@ export const EditRackDrawer = ({
         {preview && isChanged && (
           <p
             role="status"
-            className="mt-1.5 rounded-card border border-highlight bg-highlight-soft px-3 py-2.5 text-[13px]"
+            className="mt-1.5 rounded-card border border-warning-border bg-warning-soft px-3 py-2.5 text-body-sm text-warning-soft-foreground"
           >
             {t('liveScoring.editRack.recalc', {
               home: names.HOME,

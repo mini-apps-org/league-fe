@@ -12,7 +12,7 @@ interface SettingProps {
 
 const Setting = ({ label, children }: SettingProps) => {
   return (
-    <div className="flex min-w-0 flex-col gap-1 rounded-card border border-line bg-card p-3">
+    <div className="flex min-w-0 flex-col gap-1 rounded-card border border-border bg-card p-3">
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="tabular text-sm font-medium">{children}</dd>
     </div>

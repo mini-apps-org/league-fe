@@ -142,6 +142,7 @@ The full token reference (tiers, typography scale, semantic tokens) is
 Tokens live in `src/app/styles/index.css` (`:root` and `.dark`), taken from the
 [Sessions Redesign](https://claude.ai/artifact/H5CEqSxUJhtAB8d9Q3Msio): blue `primary`, yellow
 `highlight`, Be Vietnam Pro, 8px radius. No colours outside that list. shadcn's `accent` is the
-neutral hover surface, so brand yellow is `highlight`. The legacy names (`ok`, `warn`, `chip`,
-`sunken`, `line`) alias the new palette until their callers are rebuilt. Status badges take
-their colours from `src/shared/utils/status-colors.ts`.
+neutral hover surface, so brand yellow is `highlight`; a status that needs attention is
+`warning`, not `highlight`. Text on `x-soft` is `x-soft-foreground`, and coloured text on a
+neutral surface is `x-text` (`x` itself is for fills, icons and dots). Status badges take their
+colours from `src/shared/utils/status-colors.ts`.

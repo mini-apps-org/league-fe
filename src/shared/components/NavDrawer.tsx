@@ -24,7 +24,7 @@ export const NavDrawer = () => {
         <Button
           variant="ghost"
           size="icon-lg"
-          className="-ml-2.5 size-11 lg:hidden"
+          className="-ml-2.5 size-touch lg:hidden"
           aria-label={t('nav.openMenu')}
         >
           <Menu className="size-5.5" aria-hidden />
@@ -35,7 +35,7 @@ export const NavDrawer = () => {
         <div className="flex items-center gap-2.5 px-2 pt-1 pb-4">
           <HeaderMark />
           <div className="flex flex-col">
-            <DrawerTitle className="text-[15px] font-semibold">{t('app.name')}</DrawerTitle>
+            <DrawerTitle className="text-body-lg font-semibold">{t('app.name')}</DrawerTitle>
             <DrawerDescription className="text-xs text-muted-foreground">
               {t('nav.adminConsole')}
             </DrawerDescription>

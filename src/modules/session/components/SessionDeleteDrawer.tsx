@@ -40,8 +40,8 @@ const DeleteSessionBody = ({ session, onDeleted }: DeleteSessionBodyProps) => {
         )}
 
         {session.is_active && (
-          <Alert className="border-highlight/55 bg-highlight-soft">
-            <TriangleAlert className="text-highlight-foreground" aria-hidden />
+          <Alert className="border-warning-border bg-warning-soft text-warning-soft-foreground *:data-[slot=alert-description]:text-warning-soft-foreground">
+            <TriangleAlert className="text-warning-soft-foreground" aria-hidden />
             <AlertTitle>{t('admin.sessions.deleteConfirm.activeTitle')}</AlertTitle>
             <AlertDescription>{t('admin.sessions.deleteConfirm.activeBody')}</AlertDescription>
           </Alert>

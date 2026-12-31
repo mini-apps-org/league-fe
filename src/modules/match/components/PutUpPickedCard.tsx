@@ -16,7 +16,7 @@ export const PutUpPickedCard = ({ teamName, candidate, onChange }: PutUpPickedCa
   const { t } = useTranslation();
 
   return (
-    <div className="flex items-center gap-3 rounded-card border border-line bg-card px-3.5 py-2.5">
+    <div className="flex items-center gap-3 rounded-card border border-border bg-card px-3.5 py-2.5">
       <SkillLevelSquare skillLevel={candidate.skill_level} />
       <span className="flex min-w-0 flex-1 flex-col gap-px">
         <span className="text-xs text-muted-foreground">

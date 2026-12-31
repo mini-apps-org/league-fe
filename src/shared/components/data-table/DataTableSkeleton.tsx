@@ -23,7 +23,7 @@ export const DataTableSkeleton = ({ view, columnCount }: DataTableSkeletonProps)
     return (
       <ul aria-busy className="grid gap-3 p-3 sm:grid-cols-2 xl:grid-cols-3">
         {SKELETON_ROWS.map((row) => (
-          <li key={row} className="flex flex-col gap-2 rounded-card border border-line p-4">
+          <li key={row} className="flex flex-col gap-2 rounded-card border border-border p-4">
             <Skeleton className="h-4 w-2/3" />
             <Skeleton className="h-3 w-1/3" />
           </li>

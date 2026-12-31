@@ -32,13 +32,13 @@ export const PlayDayScoreboard = ({ teamMatch }: PlayDayScoreboardProps) => {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2.5 rounded-sheet border border-line bg-card px-4 py-3 tabular-nums">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2.5 rounded-sheet border border-border bg-card px-4 py-3 tabular-nums">
         <span className="flex min-w-0 flex-col leading-tight">
           <span className="text-xs text-muted-foreground">{t('match.night.home')}</span>
           <span className="text-sm font-semibold">{teamMatch.home_team_name}</span>
         </span>
         <span className="flex flex-col items-center leading-none">
-          <span className="text-[26px] font-bold whitespace-nowrap">
+          <span className="tabular text-title whitespace-nowrap">
             {board.teamPoints.HOME} – {board.teamPoints.AWAY}
           </span>
         </span>
@@ -50,7 +50,7 @@ export const PlayDayScoreboard = ({ teamMatch }: PlayDayScoreboardProps) => {
 
       <section aria-labelledby="night-matches-title" className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between">
-          <h2 id="night-matches-title" className="text-[15px] font-semibold">
+          <h2 id="night-matches-title" className="text-body-lg font-semibold">
             {t('match.night.board.matchesTitle')}
           </h2>
         </div>

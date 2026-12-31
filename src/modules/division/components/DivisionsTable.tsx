@@ -73,7 +73,7 @@ export const DivisionsTable = ({
   };
 
   return (
-    <div className="rounded-card border border-line bg-card">
+    <div className="rounded-card border border-border bg-card">
       <Table>
         <TableHeader>
           <TableRow>

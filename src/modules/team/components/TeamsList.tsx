@@ -153,12 +153,12 @@ export const TeamsList = ({ fixedDivisionId, empty }: TeamsListProps) => {
       sortKey: 'name',
       cell: (team) => (
         <span className="flex items-center gap-3">
-          <span className="tabular rounded-chip bg-sunken px-2 py-0.5 text-xs">
+          <span className="tabular rounded-chip bg-muted px-2 py-0.5 text-xs">
             {team.team_code}
           </span>
           <Link
             to={getTeamPath(team.id)}
-            className="font-medium text-foreground hover:text-primary hover:underline"
+            className="font-medium text-foreground hover:text-primary-text hover:underline"
           >
             {team.name}
           </Link>

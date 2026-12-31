@@ -63,7 +63,7 @@ const RackStatus = ({ state, names }: RackStatusProps) => {
   const visitKey = `${state.racks.length}:${state.rackInnings}:${state.shooter}`;
 
   return (
-    <div className="tabular flex flex-col gap-0.5 text-[13px]">
+    <div className="tabular flex flex-col gap-0.5 text-body-sm">
       <p className="flex items-center justify-between gap-2">
         <span className="font-semibold">
           {t('liveScoring.rackInnings', { count: state.rackInnings })}
@@ -98,7 +98,7 @@ const TurnOverButton = ({ shooter, names, isSaving, onEvent }: TurnOverButtonPro
         await onEvent({ type: 'TURN_OVER' });
       }}
     >
-      <span className="text-base font-semibold">
+      <span className="text-body-lg font-semibold">
         {t('liveScoring.turnOver', { name: names[shooter] })}
       </span>
       <span className="text-xs font-normal">

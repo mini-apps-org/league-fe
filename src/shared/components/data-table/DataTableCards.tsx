@@ -38,7 +38,7 @@ export const DataTableCards = <T,>({
             key={rowId}
             data-state={selection.selectedIds.has(rowId) ? 'selected' : undefined}
             className={cn(
-              'flex items-start gap-3 rounded-card border border-line bg-card p-4 data-[state=selected]:border-primary',
+              'flex items-start gap-3 rounded-card border border-border bg-card p-4 data-[state=selected]:border-primary',
               href !== undefined && 'cursor-pointer',
             )}
             onClick={async (event) => {

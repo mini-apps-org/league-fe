@@ -32,7 +32,7 @@ export const SameNightNote = ({ division }: SameNightNoteProps) => {
   return (
     <p
       role="note"
-      className="flex items-start gap-2 rounded-card bg-highlight-soft p-3 text-sm text-highlight-foreground"
+      className="flex items-start gap-2 rounded-card bg-warning-soft p-3 text-sm text-warning-soft-foreground"
     >
       <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
       <span>

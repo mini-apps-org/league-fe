@@ -30,8 +30,8 @@ export const CountdownRing = ({ secondsLeft, totalSeconds }: CountdownRingProps)
         aria-hidden
         className="absolute inset-0 flex flex-col items-center justify-center leading-tight"
       >
-        <span className="text-2xl font-bold tabular-nums">{secondsLeft}</span>
-        <span className="text-[11px] text-muted-foreground">
+        <span className="text-title tabular-nums">{secondsLeft}</span>
+        <span className="text-micro text-muted-foreground">
           {t('liveScoring.takeover.seconds')}
         </span>
       </span>

@@ -34,7 +34,7 @@ export const RosterConfirmationBanner = ({
 
   if (confirmedAt !== null) {
     return (
-      <p className="flex items-start gap-2 rounded-card border border-line bg-card p-3 text-sm">
+      <p className="flex items-start gap-2 rounded-card border border-border bg-card p-3 text-sm">
         <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
         {t('teams.confirmRoster.confirmed', { date: formatDate(confirmedAt) })}
       </p>
@@ -42,7 +42,7 @@ export const RosterConfirmationBanner = ({
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-highlight-soft p-3 text-sm text-highlight-foreground">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-warning-soft p-3 text-sm text-warning-soft-foreground">
       <p className="flex items-start gap-2">
         <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
         {isRosterEmpty ? t('teams.confirmRoster.emptyNote') : t('teams.confirmRoster.notConfirmed')}

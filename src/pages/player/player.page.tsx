@@ -30,9 +30,9 @@ interface StatCardProps {
 
 const StatCard = ({ label, value }: StatCardProps) => {
   return (
-    <div className="flex flex-col gap-1 rounded-card border border-line bg-card p-4">
+    <div className="flex flex-col gap-1 rounded-card border border-border bg-card p-4">
       <span className="text-xs font-medium text-muted-foreground">{label}</span>
-      <span className="tabular text-lg font-semibold">{value}</span>
+      <span className="tabular text-heading">{value}</span>
     </div>
   );
 };
@@ -116,7 +116,7 @@ export const PlayerPage = () => {
       <PageTitle>{t('players.detail.title')}</PageTitle>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-2">
-          <h2 className="text-2xl font-bold">{player.full_name}</h2>
+          <h2 className="text-title">{player.full_name}</h2>
           <span className="flex flex-wrap items-center gap-2 text-sm">
             <SkillLevelSquare skillLevel={player.skill_level} />
             <FeeBadge isPaid={player.is_paid} />

@@ -16,21 +16,18 @@ export const StatusScreen = ({ mark, title, body, action }: StatusScreenProps) =
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <header className="border-b border-line bg-card pt-[env(safe-area-inset-top)]">
-        <div className="flex h-14 items-center gap-2.5 pr-1.5 pl-4 lg:h-16 lg:px-6">
+      <header className="border-b border-border bg-card pt-[env(safe-area-inset-top)]">
+        <div className="flex h-14 items-center gap-2.5 pr-1.5 pl-4 lg:h-header lg:px-6">
           <HeaderMark tone="ink" />
-          <span className="flex-1 truncate text-[17px] font-semibold">{t('app.name')}</span>
+          <span className="flex-1 truncate text-heading">{t('app.name')}</span>
           <ThemeToggle />
         </div>
       </header>
       <main className="flex flex-1 flex-col items-center justify-center gap-2 px-8 pb-20 text-center">
-        <span
-          aria-hidden
-          className="mb-2 text-[56px] leading-none font-bold text-muted-foreground tabular-nums"
-        >
+        <span aria-hidden className="mb-2 text-display text-muted-foreground tabular-nums">
           {mark}
         </span>
-        <h1 className="text-[22px] font-bold">{title}</h1>
+        <h1 className="text-title-sm">{title}</h1>
         <p className="mb-4 max-w-sm text-muted-foreground">{body}</p>
         {action}
       </main>

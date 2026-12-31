@@ -59,7 +59,7 @@ export const PutUpPlayerList = ({
 
   if (candidates.length === 0) {
     return (
-      <div className="flex flex-col gap-1 rounded-card border border-line p-4">
+      <div className="flex flex-col gap-1 rounded-card border border-border p-4">
         <p className="font-medium">{t('roster.emptyTitle')}</p>
         <p className="text-sm text-muted-foreground">{t('roster.emptyBody')}</p>
       </div>
@@ -75,19 +75,19 @@ export const PutUpPlayerList = ({
           <AlertDescription>{t('putUp.shortBody')}</AlertDescription>
         </Alert>
       )}
-      <p className="tabular self-end text-[13px] text-muted-foreground">
+      <p className="tabular self-end text-body-sm text-muted-foreground">
         {t('putUp.slUsed', {
           used: candidatesData.skill_level_used,
           cap: candidatesData.skill_level_cap,
         })}
       </p>
-      <ul className="overflow-hidden rounded-card border border-line">
+      <ul className="overflow-hidden rounded-card border border-border">
         {candidates.map((candidate) => {
           const isSelected = candidate.player_id === selectedPlayerId;
           const isOverCap = isOverSkillLevelCap(candidate, candidatesData);
 
           return (
-            <li key={candidate.player_id} className="border-b border-line last:border-b-0">
+            <li key={candidate.player_id} className="border-b border-border last:border-b-0">
               <button
                 type="button"
                 aria-pressed={isSelected}
@@ -103,7 +103,7 @@ export const PutUpPlayerList = ({
                 <SkillLevelSquare skillLevel={candidate.skill_level} />
                 <span className="flex min-w-0 flex-1 flex-col gap-px">
                   <span className="truncate font-medium">{candidate.full_name}</span>
-                  <span className="tabular text-[13px] text-muted-foreground">
+                  <span className="tabular text-body-sm text-muted-foreground">
                     {candidate.member_id}
                   </span>
                 </span>
@@ -119,7 +119,9 @@ export const PutUpPlayerList = ({
                     })}
                   </Badge>
                 )}
-                {isSelected && <Check className="size-5 shrink-0 text-primary" aria-hidden />}
+                {isSelected && (
+                  <Check className="size-5 shrink-0 text-primary-soft-foreground" aria-hidden />
+                )}
               </button>
             </li>
           );

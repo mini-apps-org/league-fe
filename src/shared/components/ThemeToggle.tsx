@@ -20,7 +20,7 @@ export const ThemeToggle = () => {
     <Button
       variant="ghost"
       size="icon-lg"
-      className="size-11"
+      className="size-touch"
       aria-label={`${t('common.theme.toggle')}: ${t(`common.theme.${mode}`)}`}
       onClick={() => {
         setMode(getNextMode(mode));

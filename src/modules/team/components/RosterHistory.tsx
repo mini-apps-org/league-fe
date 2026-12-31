@@ -80,8 +80,8 @@ const RosterEventItem = ({ event }: RosterEventItemProps) => {
   };
 
   return (
-    <li className="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sunken">
+    <li className="flex items-start gap-3 border-b border-border py-3 last:border-b-0">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted">
         <Icon className="size-4" aria-hidden />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -145,7 +145,7 @@ export const RosterHistory = ({ teamId, divisionId }: RosterHistoryProps) => {
           await historyQuery.fetchNextPage();
         }}
       >
-        <ol className="rounded-card border border-line bg-card px-4">
+        <ol className="rounded-card border border-border bg-card px-4">
           {events.map((event) => (
             <RosterEventItem key={event.id} event={event} />
           ))}

@@ -120,7 +120,7 @@ export const TeamMatchPutUpPage = () => {
           </Button>
           <PageTitle>{t('putUp.title', { n: matchOrder })}</PageTitle>
         </div>
-        <p className="text-sm font-semibold text-primary">
+        <p className="text-sm font-semibold text-primary-text">
           {t('putUp.teamFirst', { team: getTeamNameBySide(teamMatch, firstPutUpSide) })}
         </p>
       </div>

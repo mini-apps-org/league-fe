@@ -42,7 +42,7 @@ export const PlayerTeamsSection = ({
   return (
     <div className="grid gap-5 lg:grid-cols-2">
       <section className="flex flex-col gap-3" aria-labelledby="player-active-teams">
-        <h3 id="player-active-teams" className="text-lg font-semibold">
+        <h3 id="player-active-teams" className="text-heading">
           {t('players.detail.activeTeams')}
         </h3>
         {activeTeams.length === 0 ? (
@@ -52,7 +52,7 @@ export const PlayerTeamsSection = ({
             {activeTeams.map((team) => (
               <li
                 key={`${team.division_id}-${team.team_id}`}
-                className="flex flex-col gap-2 rounded-card border border-line bg-card p-3"
+                className="flex flex-col gap-2 rounded-card border border-border bg-card p-3"
               >
                 <span className="flex items-start justify-between gap-2">
                   <TeamHeading team={team} />
@@ -76,7 +76,7 @@ export const PlayerTeamsSection = ({
         )}
       </section>
       <section className="flex flex-col gap-3" aria-labelledby="player-past-stints">
-        <h3 id="player-past-stints" className="text-lg font-semibold">
+        <h3 id="player-past-stints" className="text-heading">
           {t('players.detail.pastStints')}
         </h3>
         {pastStints.length === 0 ? (
@@ -86,7 +86,7 @@ export const PlayerTeamsSection = ({
             {pastStints.map((stint) => (
               <li
                 key={`${stint.division_id}-${stint.team_id}-${stint.joined_at}`}
-                className="flex flex-col gap-1 rounded-card border border-line bg-card p-3"
+                className="flex flex-col gap-1 rounded-card border border-border bg-card p-3"
               >
                 <TeamHeading team={stint} />
                 <span className="text-xs text-muted-foreground">

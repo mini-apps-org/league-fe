@@ -45,9 +45,10 @@ Style is `radix-nova` on Tailwind 4, with no `tailwind.config.ts`. Tokens live i
 
 ## Styling
 
-- `[lint]` No hex colours in class strings. Use the semantic tokens (`bg-card`, `bg-sunken`,
-  `text-foreground`, `text-text-2`, `border-line`, `bg-primary`, `text-warn`). If no token fits,
-  add one to `src/app/styles/index.css` for both themes.
+- `[lint]` No hex colours in class strings. Use the semantic tokens (`bg-card`, `bg-muted`,
+  `text-foreground`, `border-border`, `bg-primary`, `bg-warning-soft text-warning-soft-foreground`)
+  from `src/docs/README_DESIGN_SYSTEM.md` §4. If no token fits, add one to
+  `src/app/styles/contract.css` (a new colour value goes in `scales.css`, for both themes).
 - Tailwind utilities over inline `style`. Safe-area padding works as an arbitrary value:
   `pb-[max(1rem,env(safe-area-inset-bottom))]`.
 - Hover styles stay behind `@media (hover: hover)`, which Tailwind 4's `hover:` already does.

@@ -77,10 +77,10 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
     <div className="flex flex-col gap-4">
       <section
         aria-labelledby="coin-flip-title"
-        className="flex flex-col gap-3 rounded-sheet border border-line bg-card p-4"
+        className="flex flex-col gap-3 rounded-sheet border border-border bg-card p-4"
       >
         <div className="flex flex-col gap-0.5 text-center">
-          <h2 id="coin-flip-title" className="text-[17px] font-semibold">
+          <h2 id="coin-flip-title" className="text-heading">
             {!winner
               ? t('match.coin.title')
               : t('match.coin.wonToss', {
@@ -88,7 +88,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
                   team: getTeamNameBySide(winner),
                 })}
           </h2>
-          <p className="text-[13px] text-muted-foreground">
+          <p className="text-body-sm text-muted-foreground">
             {!winner
               ? t('match.coin.callHint', { team: awayName })
               : t('match.coin.called', {
@@ -121,7 +121,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
               <ToggleGroupItem
                 key={coinFace}
                 value={coinFace}
-                className="font-semibold data-[state=on]:border-primary data-[state=on]:bg-primary-soft data-[state=on]:text-primary"
+                className="font-semibold data-[state=on]:border-primary data-[state=on]:bg-primary-soft data-[state=on]:text-primary-soft-foreground"
               >
                 {getFaceLabel(coinFace)}
               </ToggleGroupItem>
@@ -138,7 +138,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
                   key={side}
                   className={cn(
                     'flex min-h-14 cursor-pointer items-center gap-3 rounded-card border px-3.5 py-2',
-                    firstPutUp === side ? 'border-primary bg-primary-soft' : 'border-line',
+                    firstPutUp === side ? 'border-primary bg-primary-soft' : 'border-border',
                   )}
                 >
                   <input
@@ -159,7 +159,7 @@ export const CoinFlip = ({ homeName, awayName, isSaving = false, onContinue }: C
                 </label>
               ))}
             </fieldset>
-            <p className="text-[13px] text-muted-foreground">{t('match.coin.alternateNote')}</p>
+            <p className="text-body-sm text-muted-foreground">{t('match.coin.alternateNote')}</p>
           </>
         )}
       </section>
