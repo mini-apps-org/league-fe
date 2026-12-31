@@ -1,0 +1,214 @@
+/* League's colour scales: the only per-project colour values (README_DESIGN_SYSTEM.md §3 and
+   "League theme"). Today's palette hexes are pinned to their steps; the other steps were filled
+   once in OKLCH from the seeds. Call sites never read these: they read the semantic tokens in
+   contract.css. No @theme registration, so no utility reaches a step. */
+
+:root {
+  color-scheme: light;
+
+  --neutral-1: #ffffff;
+  --neutral-2: #fafbfd;
+  --neutral-3: #f5f7fa;
+  --neutral-4: #eff2f7;
+  --neutral-5: #e9edf5;
+  --neutral-6: #e3e8f2;
+  --neutral-7: #d7dde9;
+  --neutral-8: #cbd3e1;
+  --neutral-9: #788091;
+  --neutral-10: #848c9d;
+  --neutral-11: #5a6272;
+  --neutral-12: #1a1c21;
+  --neutral-contrast: #101623;
+
+  --brand-1: #fdfdfe;
+  --brand-2: #f8fafe;
+  --brand-3: #eff6ff;
+  --brand-4: #e1ecff;
+  --brand-5: #d5e4fe;
+  --brand-6: #c6dafe;
+  --brand-7: #adc9fe;
+  --brand-8: #5f91f7;
+  --brand-9: #2563eb;
+  --brand-10: #1d4ed8;
+  --brand-11: #2659c9;
+  --brand-12: #07215a;
+  --brand-contrast: #ffffff;
+
+  --highlight-1: #fffdfa;
+  --highlight-2: #fefaf0;
+  --highlight-3: #fff6d6;
+  --highlight-4: #f8eaca;
+  --highlight-5: #f4e1b7;
+  --highlight-6: #eed7a3;
+  --highlight-7: #e3c580;
+  --highlight-8: #b78f1f;
+  --highlight-9: #fec514;
+  --highlight-10: #ffd674;
+  --highlight-11: #5c4500;
+  --highlight-12: #322401;
+  --highlight-contrast: #5c4500;
+
+  --success-1: #fafffb;
+  --success-2: #f4fdf5;
+  --success-3: #f0fdf4;
+  --success-4: #d8f4dc;
+  --success-5: #c9eecf;
+  --success-6: #b9e7c0;
+  --success-7: #9edaa8;
+  --success-8: #51a664;
+  --success-9: #16a34a;
+  --success-10: #2db056;
+  --success-11: #007832;
+  --success-12: #013010;
+  --success-contrast: #001d07;
+
+  --warning-1: #fffdfa;
+  --warning-2: #fefaf0;
+  --warning-3: #fff6d6;
+  --warning-4: #f8eaca;
+  --warning-5: #f4e1b7;
+  --warning-6: #eed7a3;
+  --warning-7: #e3c580;
+  --warning-8: #b78f1f;
+  --warning-9: #fec514;
+  --warning-10: #ffd674;
+  --warning-11: #5c4500;
+  --warning-12: #322401;
+  --warning-contrast: #5c4500;
+
+  --danger-1: #fefdfd;
+  --danger-2: #fff8f7;
+  --danger-3: #fbedec;
+  --danger-4: #fee5e0;
+  --danger-5: #ffd9d3;
+  --danger-6: #ffcbc2;
+  --danger-7: #ffb3a7;
+  --danger-8: #e27365;
+  --danger-9: #bd271e;
+  --danger-10: #ab0c09;
+  --danger-11: #ab3228;
+  --danger-12: #4a0c07;
+  --danger-contrast: #ffffff;
+
+  --info-1: #fdfdfe;
+  --info-2: #f6fbff;
+  --info-3: #eaf5ff;
+  --info-4: #daeeff;
+  --info-5: #cde7fc;
+  --info-6: #bddef8;
+  --info-7: #a4cff1;
+  --info-8: #619ac6;
+  --info-9: #0369a1;
+  --info-10: #025a8b;
+  --info-11: #236998;
+  --info-12: #052941;
+  --info-contrast: #ffffff;
+
+  --surface-card: var(--neutral-1);
+  --scrim-color: rgb(16 19 24 / 0.45);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --neutral-1: #101318;
+  --neutral-2: #171b22;
+  --neutral-3: #1f242d;
+  --neutral-4: #232832;
+  --neutral-5: #262c36;
+  --neutral-6: #2a303b;
+  --neutral-7: #313844;
+  --neutral-8: #39404d;
+  --neutral-9: #7e8697;
+  --neutral-10: #8a92a3;
+  --neutral-11: #9aa3b2;
+  --neutral-12: #e8ebf0;
+  --neutral-contrast: #101623;
+
+  --brand-1: #0d0f13;
+  --brand-2: #12161e;
+  --brand-3: #15233f;
+  --brand-4: #192743;
+  --brand-5: #192c52;
+  --brand-6: #1d3465;
+  --brand-7: #203f82;
+  --brand-8: #2e5cbe;
+  --brand-9: #60a5fa;
+  --brand-10: #93c5fd;
+  --brand-11: #a6c4ff;
+  --brand-12: #e2ecfe;
+  --brand-contrast: #0b1530;
+
+  --highlight-1: #110f0c;
+  --highlight-2: #19160f;
+  --highlight-3: #3a3010;
+  --highlight-4: #3f3318;
+  --highlight-5: #463610;
+  --highlight-6: #4d3902;
+  --highlight-7: #564001;
+  --highlight-8: #7a5d02;
+  --highlight-9: #fec514;
+  --highlight-10: #ffd674;
+  --highlight-11: #fedf7a;
+  --highlight-12: #ffe9b8;
+  --highlight-contrast: #5c4500;
+
+  --success-1: #0d100e;
+  --success-2: #121813;
+  --success-3: #0f2a1a;
+  --success-4: #172d1b;
+  --success-5: #16361d;
+  --success-6: #174121;
+  --success-7: #155126;
+  --success-8: #117032;
+  --success-9: #4ade80;
+  --success-10: #6fe98c;
+  --success-11: #7bde90;
+  --success-12: #c4fccd;
+  --success-contrast: #001d07;
+
+  --warning-1: #110f0c;
+  --warning-2: #19160f;
+  --warning-3: #3a3010;
+  --warning-4: #3f3318;
+  --warning-5: #463610;
+  --warning-6: #4d3902;
+  --warning-7: #564001;
+  --warning-8: #7a5d02;
+  --warning-9: #fec514;
+  --warning-10: #ffd674;
+  --warning-11: #fedf7a;
+  --warning-12: #ffe9b8;
+  --warning-contrast: #5c4500;
+
+  --danger-1: #130e0e;
+  --danger-2: #1c1412;
+  --danger-3: #3a1c1a;
+  --danger-4: #3e201b;
+  --danger-5: #49201b;
+  --danger-6: #58241e;
+  --danger-7: #712921;
+  --danger-8: #a73f34;
+  --danger-9: #f2796f;
+  --danger-10: #fe8878;
+  --danger-11: #ffab9e;
+  --danger-12: #ffe4e0;
+  --danger-contrast: #2c0805;
+
+  --info-1: #0e1011;
+  --info-2: #12171a;
+  --info-3: #151f28;
+  --info-4: #182733;
+  --info-5: #1b3041;
+  --info-6: #1e3a4e;
+  --info-7: #214764;
+  --info-8: #2c668f;
+  --info-9: #54a6e2;
+  --info-10: #61b3ef;
+  --info-11: #8bccfe;
+  --info-12: #dbeefe;
+  --info-contrast: #00182a;
+
+  --surface-card: var(--neutral-2);
+  --scrim-color: rgb(0 0 0 / 0.6);
+}
