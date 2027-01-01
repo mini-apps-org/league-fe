@@ -1,9 +1,7 @@
-# 2026-12-21
+## [0.8.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.8.0) - 2027-01-01
 
 - feat(match): update logic count innings
 - docs: move domain docs into module docs folders
-
-## [TBD](https://github.com/mini-apps-org/league-fe/releases/tag/TBD) - 2027-01-XX
 
 - [#30](https://github.com/mini-apps-org/league-fe/pull/30)
   - chore(github): update the PR template
