@@ -15,6 +15,7 @@ import {
   SameNightNote,
   useDivision,
 } from '@/modules/division';
+import { getSessionSchedulePath } from '@/modules/session';
 import { TeamCreateDrawer, TeamsTableSkeleton } from '@/modules/team';
 import { PageTitle } from '@/shared/components/PageTitle';
 import { StateCard } from '@/shared/components/StateCard';
@@ -60,6 +61,7 @@ interface DivisionDetailsProps {
 const DivisionDetails = ({ division }: DivisionDetailsProps) => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
+  const canReadSchedule = useHasPermission('schedule.read');
   const canUpdate = useHasPermission('division.update');
   const canCreateTeam = useHasPermission('team.create');
   const [drawer, setDrawer] = useState<DivisionDrawer | null>(null);
@@ -80,6 +82,9 @@ const DivisionDetails = ({ division }: DivisionDetailsProps) => {
     <div className="flex flex-col gap-6">
       <DivisionHeader
         division={division}
+        schedulePath={
+          canReadSchedule ? getSessionSchedulePath(division.session_id, division.id) : undefined
+        }
         onEdit={canUpdate ? openDrawer('edit') : undefined}
         onCreateTeam={handleCreateTeam}
       />

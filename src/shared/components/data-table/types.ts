@@ -24,7 +24,7 @@ export interface RowAction<T> {
   tone?: 'default' | 'destructive';
   isVisible?: boolean;
   getLabel: (row: T) => string;
-  onSelect: (row: T) => void;
+  onSelect: (row: T) => void | Promise<void>;
 }
 
 export interface TableRows<T> {

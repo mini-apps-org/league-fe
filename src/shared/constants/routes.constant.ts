@@ -16,6 +16,7 @@ export const ROUTES = {
   ADMIN_PLAYER: '/admin/players/:id',
   ADMIN_SESSIONS: '/admin/sessions',
   ADMIN_SESSION: '/admin/sessions/:sessionId',
+  ADMIN_SESSION_SCHEDULE: '/admin/sessions/:sessionId/schedule',
   ADMIN_SESSION_MATCH: '/admin/sessions/:sessionId/matches/:matchId',
   ADMIN_TEAMS: '/admin/teams',
   ADMIN_TEAM: '/admin/teams/:id',

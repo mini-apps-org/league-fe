@@ -9,9 +9,18 @@ export interface PageNameProps {
   fallback: string;
 }
 
+// The page one level up, such as a session above its schedule.
+export interface ParentPage {
+  titleKey: ParseKeys;
+  PageName: ComponentType<PageNameProps>;
+  // A route pattern filled with the current page's params.
+  path: string;
+}
+
 export interface RouteHandle {
   titleKey: ParseKeys;
   PageName?: ComponentType<PageNameProps>;
+  parent?: ParentPage;
 }
 
 export const isRouteHandle = (handle: unknown): handle is RouteHandle => {

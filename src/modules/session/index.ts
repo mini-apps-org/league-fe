@@ -1,5 +1,6 @@
 export * from './components/SessionDeleteDrawer';
 export * from './components/SessionFormDrawer';
+export * from './components/SessionPageName';
 export * from './components/SessionsList';
 export * from './components/SessionStats';
 export * from './hooks/useSessionTableState';

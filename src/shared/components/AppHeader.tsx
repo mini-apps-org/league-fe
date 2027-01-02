@@ -25,46 +25,63 @@ import { ThemeToggle } from './ThemeToggle';
 // after it) to leave room for the crumbs that do: "Teams / Riverside Breakers".
 const PHONE_HIDDEN = 'hidden sm:inline-flex';
 
-const isContextOnly = (crumb: Crumb | undefined): boolean => {
-  return crumb !== undefined && crumb.to === undefined && crumb.pageName === undefined;
+const isContextOnly = (crumb: Crumb): boolean => {
+  return crumb.to === undefined && crumb.pageName === undefined;
+};
+
+// The page and its parent: "Spring 2027 / Schedule".
+const PHONE_CRUMB_COUNT = 2;
+
+interface CrumbLabelProps {
+  crumb: Crumb;
+}
+
+const CrumbLabel = ({ crumb }: CrumbLabelProps) => {
+  if (crumb.pageName === undefined) {
+    return crumb.label;
+  }
+
+  const { PageName, params } = crumb.pageName;
+
+  return <PageName params={params} fallback={crumb.label} />;
 };
 
 const HeaderBreadcrumbs = () => {
   const { t } = useTranslation();
   const crumbs = useBreadcrumbs();
+  const phoneHidden = crumbs.map((crumb, index) => {
+    const isSubpage = index === crumbs.length - 1 && crumbs.length > PHONE_CRUMB_COUNT;
+
+    return !isSubpage && (isContextOnly(crumb) || index < crumbs.length - PHONE_CRUMB_COUNT);
+  });
 
   return (
     <Breadcrumb aria-label={t('shell.breadcrumbs')} className="min-w-0 flex-1">
       <BreadcrumbList className="flex-nowrap">
         {crumbs.map((crumb, index) => (
-          <Fragment key={crumb.label}>
+          <Fragment key={crumb.to ?? crumb.label}>
             {index > 0 && (
-              <BreadcrumbSeparator className={cn(isContextOnly(crumbs[index - 1]) && PHONE_HIDDEN)}>
+              <BreadcrumbSeparator className={cn(phoneHidden[index - 1] && PHONE_HIDDEN)}>
                 /
               </BreadcrumbSeparator>
             )}
             <BreadcrumbItem
               className={cn(
                 'min-w-0',
-                isContextOnly(crumb) && PHONE_HIDDEN,
+                phoneHidden[index] && PHONE_HIDDEN,
                 crumb.to !== undefined && 'shrink-0',
               )}
             >
               {index === crumbs.length - 1 && (
                 <BreadcrumbPage className="truncate">
-                  {crumb.pageName === undefined ? (
-                    crumb.label
-                  ) : (
-                    <crumb.pageName.PageName
-                      params={crumb.pageName.params}
-                      fallback={crumb.label}
-                    />
-                  )}
+                  <CrumbLabel crumb={crumb} />
                 </BreadcrumbPage>
               )}
               {index < crumbs.length - 1 && crumb.to !== undefined && (
                 <BreadcrumbLink asChild>
-                  <Link to={crumb.to}>{crumb.label}</Link>
+                  <Link to={crumb.to}>
+                    <CrumbLabel crumb={crumb} />
+                  </Link>
                 </BreadcrumbLink>
               )}
               {index < crumbs.length - 1 && crumb.to === undefined && (

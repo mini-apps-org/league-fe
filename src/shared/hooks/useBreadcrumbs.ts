@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Params } from 'react-router';
-import { matchPath, useLocation, useMatches } from 'react-router';
+import { generatePath, matchPath, useLocation, useMatches } from 'react-router';
 
 import { NAV_SECTIONS, type NavItem } from '@/shared/constants';
 
@@ -26,6 +26,17 @@ export const useBreadcrumbs = (): Breadcrumb[] => {
     pageCrumb.pageName = { PageName: pageMatch.handle.PageName, params: pageMatch.params };
   }
 
+  const parentCrumbs: Breadcrumb[] = [];
+
+  if (pageMatch !== undefined && isRouteHandle(pageMatch.handle) && pageMatch.handle.parent) {
+    const { titleKey, PageName, path } = pageMatch.handle.parent;
+    parentCrumbs.push({
+      label: t(titleKey),
+      to: generatePath(path, pageMatch.params),
+      pageName: { PageName, params: pageMatch.params },
+    });
+  }
+
   const isActiveItem = (candidate: NavItem): boolean => {
     return matchPath({ path: candidate.to, end: candidate.end ?? false }, pathname) !== null;
   };
@@ -33,7 +44,7 @@ export const useBreadcrumbs = (): Breadcrumb[] => {
   const item = section?.items.find(isActiveItem);
 
   if (!section || !item) {
-    return [pageCrumb];
+    return [...parentCrumbs, pageCrumb];
   }
 
   const isNavPage = matchPath({ path: item.to, end: true }, pathname) !== null;
@@ -42,7 +53,7 @@ export const useBreadcrumbs = (): Breadcrumb[] => {
   if (!isNavPage) {
     crumbs.push({ label: t(item.labelKey), to: item.to });
   }
-  crumbs.push(pageCrumb);
+  crumbs.push(...parentCrumbs, pageCrumb);
 
   return crumbs;
 };

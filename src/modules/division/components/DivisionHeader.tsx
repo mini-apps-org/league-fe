@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { ArrowLeft, Pencil, Plus } from '@/components/icons';
+import { ArrowLeft, CalendarDays, Pencil, Plus } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { PageTitle } from '@/shared/components/PageTitle';
 import { ROUTES } from '@/shared/constants';
@@ -14,13 +14,19 @@ import { DivisionStatusBadge } from './DivisionStatusBadge';
 interface DivisionHeaderProps {
   division: Division;
   // Each is set only when the admin holds the permission.
+  schedulePath?: string;
   onEdit?: () => void;
   onCreateTeam?: () => void;
 }
 
 // Desktop: name, status, "Fall 2026 · 8-Ball · Tuesdays at 19:30" and the actions. Phone: back
 // to Divisions, name, session and an Edit icon; New team sits under the settings instead.
-export const DivisionHeader = ({ division, onEdit, onCreateTeam }: DivisionHeaderProps) => {
+export const DivisionHeader = ({
+  division,
+  schedulePath,
+  onEdit,
+  onCreateTeam,
+}: DivisionHeaderProps) => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const { getFormatLabel, getNightLabel } = useDivisionLabels();
@@ -54,16 +60,28 @@ export const DivisionHeader = ({ division, onEdit, onCreateTeam }: DivisionHeade
           >
             {division.name}
           </PageTitle>
-          {onEdit !== undefined && (
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label={t('divisions.detail.editLabel', { name: division.name })}
-              onClick={onEdit}
-            >
-              <Pencil aria-hidden />
-            </Button>
-          )}
+          <div className="flex shrink-0 gap-2">
+            {schedulePath !== undefined && (
+              <Button asChild variant="outline" size="icon">
+                <Link
+                  to={schedulePath}
+                  aria-label={t('schedule.openLabel', { name: division.name })}
+                >
+                  <CalendarDays aria-hidden />
+                </Link>
+              </Button>
+            )}
+            {onEdit !== undefined && (
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label={t('divisions.detail.editLabel', { name: division.name })}
+                onClick={onEdit}
+              >
+                <Pencil aria-hidden />
+              </Button>
+            )}
+          </div>
         </div>
         <span>
           <DivisionStatusBadge status={division.status} />
@@ -87,6 +105,14 @@ export const DivisionHeader = ({ division, onEdit, onCreateTeam }: DivisionHeade
         </span>
       </PageTitle>
       <div className="flex flex-wrap items-center gap-2">
+        {schedulePath !== undefined && (
+          <Button asChild variant="outline">
+            <Link to={schedulePath}>
+              <CalendarDays aria-hidden />
+              {t('schedule.open')}
+            </Link>
+          </Button>
+        )}
         {onEdit !== undefined && (
           <Button variant="outline" onClick={onEdit}>
             <Pencil aria-hidden />
