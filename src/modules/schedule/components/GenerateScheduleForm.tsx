@@ -12,6 +12,7 @@ import type { PlayDay } from '@/modules/division';
 import type { Session } from '@/modules/session';
 import { ResponsiveDrawer } from '@/shared/components/ResponsiveDrawer';
 import { ServerErrorAlert } from '@/shared/components/ServerErrorAlert';
+import { useIsMobile } from '@/shared/hooks/useMobile';
 
 import { useGenerateForm } from '../hooks/useGenerateForm';
 import type {
@@ -20,6 +21,7 @@ import type {
   SessionSchedule,
 } from '../services/schedule.type';
 import { DivisionNoPlayField } from './DivisionNoPlayField';
+import { DrawerButtonRow } from './DrawerButtonRow';
 import { SeasonPreview } from './SeasonPreview';
 
 interface GenerateScheduleFormProps {
@@ -43,6 +45,7 @@ export const GenerateScheduleForm = ({
 }: GenerateScheduleFormProps) => {
   const { t } = useTranslation();
   const id = useId();
+  const isMobile = useIsMobile();
   const canDiscard = useHasPermission('schedule.delete');
   const isDraft = schedule.state === 'DRAFT';
   const form = useGenerateForm({
@@ -66,6 +69,12 @@ export const GenerateScheduleForm = ({
   const firstNightError = plan.firstNightError;
   const isPlanValid = firstNightError === null && plan.nightCountError === null;
 
+  const discardButton = isDraft && canDiscard && (
+    <Button variant="destructive" className="md:mr-auto" disabled={isPending} onClick={onDiscard}>
+      {t('schedule.generate.discard')}
+    </Button>
+  );
+
   return (
     <ResponsiveDrawer
       title={t(isDraft ? 'schedule.generate.settingsTitle' : 'schedule.generate.title')}
@@ -76,23 +85,16 @@ export const GenerateScheduleForm = ({
       isBusy={isPending}
       footer={
         <>
-          {isDraft && canDiscard && (
-            <Button
-              variant="destructive"
-              className="max-md:order-last md:mr-auto"
-              disabled={isPending}
-              onClick={onDiscard}
-            >
-              {t('schedule.generate.discard')}
+          {!isMobile && discardButton}
+          <DrawerButtonRow>
+            <Button variant="outline" disabled={isPending} onClick={onClose}>
+              {t('common.cancel')}
             </Button>
-          )}
-          <Button variant="outline" disabled={isPending} onClick={onClose}>
-            {t('common.cancel')}
-          </Button>
-          <Button disabled={isPending} onClick={form.submit}>
-            {isPending && <LoaderCircle className="animate-spin" aria-hidden />}
-            {t(isDraft ? 'schedule.generate.resubmit' : 'schedule.generate.submit')}
-          </Button>
+            <Button disabled={isPending} onClick={form.submit}>
+              {isPending && <LoaderCircle className="animate-spin" aria-hidden />}
+              {t(isDraft ? 'schedule.generate.resubmit' : 'schedule.generate.submit')}
+            </Button>
+          </DrawerButtonRow>
         </>
       }
       onClose={onClose}
@@ -119,55 +121,63 @@ export const GenerateScheduleForm = ({
           </Alert>
         )}
 
-        <Field data-invalid={firstNightError !== null}>
-          <FieldLabel htmlFor={`${id}-first`}>{t('schedule.generate.firstNight')}</FieldLabel>
-          <Input
-            id={`${id}-first`}
-            type="date"
-            className="tabular"
-            min={session.starts_on}
-            max={session.ends_on}
-            value={plan.firstPlayDate}
-            disabled={isPending}
-            aria-invalid={firstNightError !== null}
-            onChange={(event) => {
-              form.setFirstPlayDate(event.target.value);
-            }}
-          />
-          {firstNightError !== null && (
-            <FieldError>
-              {t(`schedule.generate.errors.${firstNightError}`, {
-                day: t(`common.weekday.${playDay}`),
-              })}
-            </FieldError>
-          )}
-        </Field>
-
-        <Field data-invalid={plan.nightCountError !== null}>
-          <FieldLabel htmlFor={`${id}-nights`}>{t('schedule.generate.nights')}</FieldLabel>
-          <Input
-            id={`${id}-nights`}
-            inputMode="numeric"
-            className="tabular"
-            value={plan.nightCount}
-            disabled={isPending}
-            aria-invalid={plan.nightCountError !== null}
-            onChange={(event) => {
-              form.setNightCount(event.target.value.trim());
-            }}
-          />
-          {plan.nightCountError === null ? (
-            fittingCount > 0 && (
+        <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-[minmax(0,1fr)_8.75rem] gap-3">
+            <Field data-invalid={firstNightError !== null}>
+              <FieldLabel htmlFor={`${id}-first`}>{t('schedule.generate.firstNight')}</FieldLabel>
+              <Input
+                id={`${id}-first`}
+                type="date"
+                className="tabular"
+                min={session.starts_on}
+                max={session.ends_on}
+                value={plan.firstPlayDate}
+                disabled={isPending}
+                aria-invalid={firstNightError !== null}
+                aria-describedby={`${id}-first-message`}
+                onChange={(event) => {
+                  form.setFirstPlayDate(event.target.value);
+                }}
+              />
+            </Field>
+            <Field data-invalid={plan.nightCountError !== null}>
+              <FieldLabel htmlFor={`${id}-nights`}>{t('schedule.generate.nights')}</FieldLabel>
+              <Input
+                id={`${id}-nights`}
+                inputMode="numeric"
+                className="tabular"
+                value={plan.nightCount}
+                disabled={isPending}
+                aria-invalid={plan.nightCountError !== null}
+                aria-describedby={`${id}-nights-message`}
+                onChange={(event) => {
+                  form.setNightCount(event.target.value.trim());
+                }}
+              />
+            </Field>
+          </div>
+          <div id={`${id}-first-message`} className="empty:hidden">
+            {firstNightError !== null && (
+              <FieldError>
+                {t(`schedule.generate.errors.${firstNightError}`, {
+                  day: t(`common.weekday.${playDay}`),
+                })}
+              </FieldError>
+            )}
+          </div>
+          <div id={`${id}-nights-message`} className="empty:hidden">
+            {plan.nightCountError !== null && (
+              <FieldError>
+                {t(`schedule.generate.errors.${plan.nightCountError}`, { count: fittingCount })}
+              </FieldError>
+            )}
+            {plan.nightCountError === null && fittingCount > 0 && (
               <FieldDescription>
                 {t('schedule.generate.nightsHint', { count: fittingCount })}
               </FieldDescription>
-            )
-          ) : (
-            <FieldError>
-              {t(`schedule.generate.errors.${plan.nightCountError}`, { count: fittingCount })}
-            </FieldError>
-          )}
-        </Field>
+            )}
+          </div>
+        </div>
 
         <DivisionNoPlayField
           dates={form.dates}
@@ -197,6 +207,7 @@ export const GenerateScheduleForm = ({
           </Button>
         )}
         <p className="text-body-sm text-muted-foreground">{t('schedule.generate.note')}</p>
+        {isMobile && discardButton}
       </div>
     </ResponsiveDrawer>
   );

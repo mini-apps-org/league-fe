@@ -6,8 +6,19 @@ import {
   getMovedStart,
   getScheduleWeeks,
   getSeasonGrid,
+  getShortCodeStart,
   isNotPlayed,
 } from './season-grid';
+
+describe('getShortCodeStart', () => {
+  it('drops the region the teams share', () => {
+    expect(getShortCodeStart([buildTeam('41525'), buildTeam('41527')])).toBe(2);
+  });
+
+  it('keeps full codes when the regions differ', () => {
+    expect(getShortCodeStart([buildTeam('41525'), buildTeam('42525')])).toBe(0);
+  });
+});
 
 describe('getSeasonGrid', () => {
   it('gives each team its opponent, side and totals', () => {

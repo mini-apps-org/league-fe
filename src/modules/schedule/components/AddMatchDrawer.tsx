@@ -16,6 +16,7 @@ import type { DivisionSchedule, SessionSchedule } from '../services/schedule.typ
 import { formatPlayDate } from '../utils/league-time';
 import { getMatchSchema, getNewMatch, type MatchFormValues } from '../utils/match-form';
 import type { ScheduleWeek } from '../utils/season-grid';
+import { DrawerButtonRow } from './DrawerButtonRow';
 import { MatchClashAlert } from './MatchClashAlert';
 import { MatchFormFields } from './MatchFormFields';
 import { MatchReasonFields } from './MatchReasonFields';
@@ -85,13 +86,15 @@ export const AddMatchDrawer = ({
       isBusy={createMatch.isPending}
       footer={
         <>
-          <Button variant="outline" disabled={createMatch.isPending} onClick={onClose}>
-            {t('common.cancel')}
-          </Button>
-          <Button type="submit" form={FORM_ID} disabled={createMatch.isPending}>
-            {createMatch.isPending && <LoaderCircle className="animate-spin" aria-hidden />}
-            {t('schedule.form.add')}
-          </Button>
+          <DrawerButtonRow>
+            <Button variant="outline" disabled={createMatch.isPending} onClick={onClose}>
+              {t('common.cancel')}
+            </Button>
+            <Button type="submit" form={FORM_ID} disabled={createMatch.isPending}>
+              {createMatch.isPending && <LoaderCircle className="animate-spin" aria-hidden />}
+              {t('schedule.form.add')}
+            </Button>
+          </DrawerButtonRow>
         </>
       }
       onClose={onClose}

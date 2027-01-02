@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { useHasPermission } from '@/modules/auth';
 import { ResponsiveDrawer } from '@/shared/components/ResponsiveDrawer';
 import { ServerErrorAlert } from '@/shared/components/ServerErrorAlert';
+import { useIsMobile } from '@/shared/hooks/useMobile';
 import { ERROR_CODE } from '@/shared/types/errors';
 import { isApiError, isNotFoundError, messageFor } from '@/shared/utils/errors';
 
@@ -29,6 +30,7 @@ import {
   type MatchFormValues,
 } from '../utils/match-form';
 import type { ScheduleWeek } from '../utils/season-grid';
+import { DrawerButtonRow } from './DrawerButtonRow';
 import { MatchChecksPanel } from './MatchChecksPanel';
 import { MatchClashAlert } from './MatchClashAlert';
 import { MatchFormFields } from './MatchFormFields';
@@ -56,6 +58,7 @@ export const EditMatchDrawer = ({
   onClose,
 }: EditMatchDrawerProps) => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
   const canDelete = useHasPermission('schedule.delete');
   const options = useMatchOptions(schedule);
   const key = { divisionId: schedule.division_id, matchId: match.id };
@@ -133,6 +136,18 @@ export const EditMatchDrawer = ({
 
   const isReasonError = updateMatch.error?.code === ERROR_CODE.SCHEDULE_REASON_REQUIRED;
 
+  const deleteButton = canDelete && !match.is_locked && (
+    <Button
+      type="button"
+      variant="destructive"
+      className="md:mr-auto"
+      disabled={updateMatch.isPending}
+      onClick={onDelete}
+    >
+      {t('schedule.form.delete')}
+    </Button>
+  );
+
   return (
     <ResponsiveDrawer
       title={t('schedule.form.editTitle')}
@@ -143,27 +158,20 @@ export const EditMatchDrawer = ({
       isBusy={updateMatch.isPending}
       footer={
         <>
-          {canDelete && !match.is_locked && (
-            <Button
-              variant="destructive"
-              className="max-md:order-last md:mr-auto"
-              disabled={updateMatch.isPending}
-              onClick={onDelete}
-            >
-              {t('schedule.form.delete')}
+          {!isMobile && deleteButton}
+          <DrawerButtonRow>
+            <Button variant="outline" disabled={updateMatch.isPending} onClick={onClose}>
+              {t('common.cancel')}
             </Button>
-          )}
-          <Button variant="outline" disabled={updateMatch.isPending} onClick={onClose}>
-            {t('common.cancel')}
-          </Button>
-          <Button
-            type="submit"
-            form={FORM_ID}
-            disabled={updateMatch.isPending || !isChanged || isBlocked || match.is_locked}
-          >
-            {updateMatch.isPending && <LoaderCircle className="animate-spin" aria-hidden />}
-            {t('schedule.form.save')}
-          </Button>
+            <Button
+              type="submit"
+              form={FORM_ID}
+              disabled={updateMatch.isPending || !isChanged || isBlocked || match.is_locked}
+            >
+              {updateMatch.isPending && <LoaderCircle className="animate-spin" aria-hidden />}
+              {t('schedule.form.save')}
+            </Button>
+          </DrawerButtonRow>
         </>
       }
       onClose={onClose}
@@ -210,6 +218,7 @@ export const EditMatchDrawer = ({
               <MatchReasonFields isCaptainsShown={isDateChanged} />
             </>
           )}
+          {isMobile && deleteButton}
         </form>
       </FormProvider>
     </ResponsiveDrawer>

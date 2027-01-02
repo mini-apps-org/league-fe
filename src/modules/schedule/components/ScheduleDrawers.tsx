@@ -7,7 +7,7 @@ import { DeleteMatchDrawer } from './DeleteMatchDrawer';
 import { DiscardDraftDrawer } from './DiscardDraftDrawer';
 import { EditMatchDrawer } from './EditMatchDrawer';
 import { GenerateScheduleDrawer } from './GenerateScheduleDrawer';
-import { PublishScheduleDrawer } from './PublishScheduleDrawer';
+import { PublishSchedule } from './PublishSchedule';
 import type { ScheduleDrawerKind } from './ScheduleActions';
 
 export type ScheduleDrawerTarget =
@@ -62,7 +62,7 @@ export const ScheduleDrawers = ({
 
   if (target.kind === 'publish') {
     return (
-      <PublishScheduleDrawer
+      <PublishSchedule
         division={division}
         schedule={schedule}
         version={version}

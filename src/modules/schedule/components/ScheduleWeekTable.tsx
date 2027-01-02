@@ -30,7 +30,7 @@ export const ScheduleWeekTable = ({ label, rows, byes, onEdit }: ScheduleWeekTab
   return (
     <div className="overflow-hidden rounded-lg border">
       <Table aria-label={label} className="table-fixed">
-        <TableHeader className="bg-muted">
+        <TableHeader className="bg-muted text-xs [&_th]:text-muted-foreground">
           <TableRow>
             <TableHead className="w-10">{t('schedule.match.number')}</TableHead>
             <TableHead>{t('schedule.match.home')}</TableHead>

@@ -10,6 +10,7 @@ import type { Session } from '@/modules/session';
 import { PageTitle } from '@/shared/components/PageTitle';
 import { StateCard } from '@/shared/components/StateCard';
 import { ROUTES } from '@/shared/constants';
+import { useIsMobile } from '@/shared/hooks/useMobile';
 import { formatDateRange } from '@/shared/utils/format';
 
 import { useScheduleParams } from '../hooks/useScheduleParams';
@@ -25,10 +26,22 @@ interface SessionScheduleViewProps {
 
 export const SessionScheduleView = ({ session }: SessionScheduleViewProps) => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
   const canUpdate = useHasPermission('schedule.update');
   const params = useScheduleParams();
   const schedulesQuery = useSessionSchedules(session.id);
   const [isNoPlayOpen, setIsNoPlayOpen] = useState(false);
+
+  const holidaysButton = canUpdate && (
+    <Button
+      variant="outline"
+      onClick={() => {
+        setIsNoPlayOpen(true);
+      }}
+    >
+      {t('schedule.actions.holidays')}
+    </Button>
+  );
 
   const renderBody = () => {
     if (schedulesQuery.isPending) {
@@ -52,12 +65,16 @@ export const SessionScheduleView = ({ session }: SessionScheduleViewProps) => {
       return (
         <StateCard
           icon={CalendarDays}
+          tone="primary"
           title={t('schedule.empty.noDivisionsTitle')}
           body={t('schedule.empty.noDivisionsBody')}
           action={
-            <Button asChild>
-              <Link to={ROUTES.ADMIN_DIVISIONS}>{t('schedule.actions.createDivision')}</Link>
-            </Button>
+            <div className="flex flex-wrap justify-center gap-2">
+              {isMobile && holidaysButton}
+              <Button asChild>
+                <Link to={ROUTES.ADMIN_DIVISIONS}>{t('schedule.actions.createDivision')}</Link>
+              </Button>
+            </div>
           }
         />
       );
@@ -75,28 +92,22 @@ export const SessionScheduleView = ({ session }: SessionScheduleViewProps) => {
           session={session}
           division={selected}
           params={params}
+          phoneAction={holidaysButton}
         />
       </>
     );
   };
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <PageTitle description={formatDateRange(session.starts_on, session.ends_on)}>
-          {t('schedule.pageTitle', { session: session.name })}
-        </PageTitle>
-        {canUpdate && (
-          <Button
-            variant="outline"
-            onClick={() => {
-              setIsNoPlayOpen(true);
-            }}
-          >
-            {t('schedule.actions.holidays')}
-          </Button>
-        )}
-      </div>
+    <div className="flex flex-col gap-3.5 md:gap-5">
+      {!isMobile && (
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <PageTitle description={formatDateRange(session.starts_on, session.ends_on)}>
+            {t('schedule.pageTitle', { session: session.name })}
+          </PageTitle>
+          {holidaysButton}
+        </div>
+      )}
       {renderBody()}
       {isNoPlayOpen && (
         <SessionNoPlayDrawer

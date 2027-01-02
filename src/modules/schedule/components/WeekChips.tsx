@@ -65,6 +65,7 @@ export const WeekChips = ({
         const isSelected = weekNo === selectedWeekNo;
         const hasIssue = issueWeekNos.has(weekNo);
         const isCurrent = weekNo === currentWeekNo;
+        const isPast = currentWeekNo !== null && weekNo < currentWeekNo;
         const label = [
           t('schedule.weeks.chipLabel', { week: weekNo, date }),
           hasIssue ? t('schedule.weeks.hasIssue') : '',
@@ -80,7 +81,8 @@ export const WeekChips = ({
             className={cn(
               CHIP_CLASS,
               'tabular outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
-              !isSelected && !hasIssue && 'bg-card hover:bg-muted',
+              !isSelected && !hasIssue && 'hover:bg-muted',
+              !isSelected && !hasIssue && (isPast ? 'bg-muted/60' : 'bg-card'),
               !isSelected && hasIssue && 'border-warning-border bg-warning-soft',
               isSelected && 'border-primary bg-primary text-primary-foreground',
             )}
@@ -96,13 +98,13 @@ export const WeekChips = ({
             >
               {date}
             </span>
-            {(hasIssue || isCurrent) && (
+            {(hasIssue || (isCurrent && !isSelected)) && (
               <span
                 aria-hidden
                 className={cn(
                   'absolute top-1 right-1 size-1.5 rounded-full',
                   hasIssue ? 'bg-destructive' : 'bg-primary',
-                  isSelected && 'bg-primary-foreground',
+                  isSelected && 'ring-1 ring-primary-foreground',
                 )}
               />
             )}

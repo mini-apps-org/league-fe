@@ -2,17 +2,21 @@ import { useTranslation } from 'react-i18next';
 
 import { CalendarDays } from '@/components/icons';
 import { StateCard } from '@/shared/components/StateCard';
+import { useIsMobile } from '@/shared/hooks/useMobile';
 
 import { useScheduleLabels } from '../hooks/useScheduleLabels';
 import type { SessionSchedule } from '../services/schedule.type';
 import { getSetupStep } from '../utils/schedule-setup';
+import { ScheduleSetupAction } from './ScheduleSetupAction';
 
 interface ScheduleEmptyProps {
   division: SessionSchedule;
+  onGenerate: () => void;
 }
 
-export const ScheduleEmpty = ({ division }: ScheduleEmptyProps) => {
+export const ScheduleEmpty = ({ division, onGenerate }: ScheduleEmptyProps) => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
   const { getDivisionLine } = useScheduleLabels();
   const step = getSetupStep(division);
 
@@ -36,5 +40,16 @@ export const ScheduleEmpty = ({ division }: ScheduleEmptyProps) => {
 
   const { title, body } = getCopy();
 
-  return <StateCard icon={CalendarDays} bordered={false} title={title} body={body} />;
+  return (
+    <StateCard
+      icon={CalendarDays}
+      tone="primary"
+      bordered={isMobile}
+      title={title}
+      body={body}
+      action={
+        isMobile ? undefined : <ScheduleSetupAction division={division} onGenerate={onGenerate} />
+      }
+    />
+  );
 };

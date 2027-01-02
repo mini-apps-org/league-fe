@@ -59,6 +59,15 @@ export const getScheduleTeams = (
   return [...teams.values()].sort((a, b) => a.code.localeCompare(b.code));
 };
 
+const REGION_LENGTH = 2;
+
+// Where the grid's short team codes start: past the region, unless the teams have several.
+export const getShortCodeStart = (teams: readonly ScheduleTeam[]): number => {
+  const regions = new Set(teams.map((team) => team.code.slice(0, REGION_LENGTH)));
+
+  return regions.size > 1 ? 0 : REGION_LENGTH;
+};
+
 export interface SeasonGridCell {
   weekNo: number;
   // MULTIPLE is a team in two matches, or a match and a bye, in one week.

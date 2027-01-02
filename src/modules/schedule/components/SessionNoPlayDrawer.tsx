@@ -14,6 +14,7 @@ import { useReplaceSessionNoPlayDates, useSessionNoPlayDates } from '../services
 import type { AffectedDivision, SessionNoPlayDate } from '../services/schedule.type';
 import { sortByPlayDate } from '../utils/no-play-dates';
 import { AffectedDivisions } from './AffectedDivisions';
+import { DrawerButtonRow } from './DrawerButtonRow';
 import { NoPlayDateFields } from './NoPlayDateFields';
 import { NoPlayDateRow } from './NoPlayDateRow';
 import { ScheduleLoadError } from './ScheduleLoadError';
@@ -135,18 +136,22 @@ export const SessionNoPlayDrawer = ({ session, onClose }: SessionNoPlayDrawerPro
       isBusy={replaceDates.isPending}
       footer={
         <>
-          <Button variant="outline" disabled={replaceDates.isPending} onClick={onClose}>
-            {t('common.cancel')}
-          </Button>
-          <Button
-            disabled={
-              replaceDates.isPending || !datesQuery.isSuccess || (!editedDates && dateDraft.isEmpty)
-            }
-            onClick={handleSave}
-          >
-            {replaceDates.isPending && <LoaderCircle className="animate-spin" aria-hidden />}
-            {t('schedule.noPlay.save')}
-          </Button>
+          <DrawerButtonRow>
+            <Button variant="outline" disabled={replaceDates.isPending} onClick={onClose}>
+              {t('common.cancel')}
+            </Button>
+            <Button
+              disabled={
+                replaceDates.isPending ||
+                !datesQuery.isSuccess ||
+                (!editedDates && dateDraft.isEmpty)
+              }
+              onClick={handleSave}
+            >
+              {replaceDates.isPending && <LoaderCircle className="animate-spin" aria-hidden />}
+              {t('schedule.noPlay.save')}
+            </Button>
+          </DrawerButtonRow>
         </>
       }
       onClose={onClose}

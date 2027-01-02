@@ -14,12 +14,22 @@ import {
 import { useHasRole } from '@/modules/auth';
 import { ROLE } from '@/modules/auth';
 import { ROUTES } from '@/shared/constants';
-import { type Breadcrumb as Crumb, useBreadcrumbs } from '@/shared/hooks/useBreadcrumbs';
+import {
+  type Breadcrumb as Crumb,
+  useBreadcrumbs,
+  useParentCrumb,
+} from '@/shared/hooks/useBreadcrumbs';
+import { useIsMobile } from '@/shared/hooks/useMobile';
+import { usePageTitle } from '@/shared/hooks/usePageTitle';
 
 import { AccountMenu } from './AccountMenu';
+import { CrumbLabel } from './CrumbLabel';
 import { HeaderMark } from './HeaderMark';
 import { NavDrawer } from './NavDrawer';
+import { PhoneBackBar } from './PhoneBackBar';
 import { ThemeToggle } from './ThemeToggle';
+
+const HEADER_CLASS = 'sticky top-0 z-30 border-b bg-background pt-[env(safe-area-inset-top)]';
 
 // A section label such as "Admin console" names no page, so phones drop it (and the separator
 // after it) to leave room for the crumbs that do: "Teams / Riverside Breakers".
@@ -31,20 +41,6 @@ const isContextOnly = (crumb: Crumb): boolean => {
 
 // The page and its parent: "Spring 2027 / Schedule".
 const PHONE_CRUMB_COUNT = 2;
-
-interface CrumbLabelProps {
-  crumb: Crumb;
-}
-
-const CrumbLabel = ({ crumb }: CrumbLabelProps) => {
-  if (crumb.pageName === undefined) {
-    return crumb.label;
-  }
-
-  const { PageName, params } = crumb.pageName;
-
-  return <PageName params={params} fallback={crumb.label} />;
-};
 
 const HeaderBreadcrumbs = () => {
   const { t } = useTranslation();
@@ -98,9 +94,20 @@ const HeaderBreadcrumbs = () => {
 export const AppHeader = () => {
   const { t } = useTranslation();
   const hasSidebar = useHasRole([ROLE.SUPER_ADMIN]);
+  const isMobile = useIsMobile();
+  const title = usePageTitle();
+  const parent = useParentCrumb();
+
+  if (isMobile && parent) {
+    return (
+      <header className={HEADER_CLASS}>
+        <PhoneBackBar title={title} parent={parent} />
+      </header>
+    );
+  }
 
   return (
-    <header className="sticky top-0 z-30 border-b bg-background pt-[env(safe-area-inset-top)]">
+    <header className={HEADER_CLASS}>
       <div className="flex h-header items-center gap-3 px-4 lg:px-6">
         {hasSidebar ? (
           <>

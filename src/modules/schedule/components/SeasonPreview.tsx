@@ -37,13 +37,15 @@ export const SeasonPreview = ({ teamCount, nightCount, fittingDates }: SeasonPre
   ];
 
   return (
-    <section className="flex flex-col gap-2 rounded-lg border bg-muted/50 p-3">
-      <h3 className="text-body-sm font-semibold">{t('schedule.generate.preview')}</h3>
-      <dl className="flex flex-col gap-1 text-body-sm">
+    <section className="flex flex-col gap-2 rounded-lg border border-primary-border bg-primary-soft p-3.5">
+      <h3 className="text-body-sm font-semibold text-primary-text">
+        {t('schedule.generate.preview')}
+      </h3>
+      <dl className="grid grid-cols-2 gap-x-3 gap-y-2">
         {rows.map((row) => (
-          <div key={row.label} className="flex justify-between gap-3">
-            <dt className="text-muted-foreground">{row.label}</dt>
-            <dd className="tabular text-right font-medium">{row.value}</dd>
+          <div key={row.label} className="flex flex-col">
+            <dt className="text-xs text-muted-foreground">{row.label}</dt>
+            <dd className="tabular font-semibold">{row.value}</dd>
           </div>
         ))}
       </dl>

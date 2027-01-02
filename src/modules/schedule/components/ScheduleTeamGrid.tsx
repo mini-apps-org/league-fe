@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { useTranslation } from 'react-i18next';
 
 import type { DivisionSchedule } from '../services/schedule.type';
-import { getSeasonGrid, type SeasonGridCell } from '../utils/season-grid';
+import { getSeasonGrid, getShortCodeStart, type SeasonGridCell } from '../utils/season-grid';
 
 const CELL_CLASS: Record<SeasonGridCell['kind'], string> = {
   HOME: 'border-primary-border bg-primary-soft text-primary-soft-foreground',
@@ -21,6 +21,7 @@ interface ScheduleTeamGridProps {
 export const ScheduleTeamGrid = ({ schedule, selectedWeekNo }: ScheduleTeamGridProps) => {
   const { t } = useTranslation();
   const rows = getSeasonGrid(schedule);
+  const codeStart = getShortCodeStart(rows.map((row) => row.team));
   const weekNos = rows[0]?.cells.map((cell) => cell.weekNo) ?? [];
 
   const getCellText = ({ kind, opponent }: SeasonGridCell) => {
@@ -32,12 +33,14 @@ export const ScheduleTeamGrid = ({ schedule, selectedWeekNo }: ScheduleTeamGridP
       return { code: '–', side: t('schedule.grid.none') };
     }
 
+    const code = opponent?.code.slice(codeStart);
+
     if (kind === 'MULTIPLE') {
-      return { code: opponent?.code, side: '!' };
+      return { code, side: '!' };
     }
 
     return {
-      code: opponent?.code,
+      code,
       side: t(kind === 'HOME' ? 'schedule.match.homeShort' : 'schedule.match.awayShort'),
     };
   };
@@ -58,7 +61,7 @@ export const ScheduleTeamGrid = ({ schedule, selectedWeekNo }: ScheduleTeamGridP
                 key={weekNo}
                 scope="col"
                 className={cn(
-                  'min-w-13 border-b bg-muted font-medium',
+                  'min-w-10 border-b bg-muted font-medium',
                   weekNo === selectedWeekNo && 'bg-primary-soft font-bold text-primary-text',
                 )}
               >

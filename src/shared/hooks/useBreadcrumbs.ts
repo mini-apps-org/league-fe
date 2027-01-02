@@ -13,10 +13,33 @@ export interface Breadcrumb {
   pageName?: { PageName: ComponentType<PageNameProps>; params: Params };
 }
 
+export type ParentCrumb = Breadcrumb & { to: string };
+
+// The page one level up, for a route whose handle names one.
+export const useParentCrumb = (): ParentCrumb | undefined => {
+  const { t } = useTranslation();
+  const match = useMatches()
+    .filter((candidate) => isRouteHandle(candidate.handle))
+    .at(-1);
+
+  if (!match || !isRouteHandle(match.handle) || !match.handle.parent) {
+    return undefined;
+  }
+
+  const { titleKey, PageName, path } = match.handle.parent;
+
+  return {
+    label: t(titleKey),
+    to: generatePath(path, match.params),
+    pageName: { PageName, params: match.params },
+  };
+};
+
 export const useBreadcrumbs = (): Breadcrumb[] => {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const pageTitle = usePageTitle();
+  const parentCrumb = useParentCrumb();
   const pageMatch = useMatches()
     .filter((match) => isRouteHandle(match.handle))
     .at(-1);
@@ -26,16 +49,7 @@ export const useBreadcrumbs = (): Breadcrumb[] => {
     pageCrumb.pageName = { PageName: pageMatch.handle.PageName, params: pageMatch.params };
   }
 
-  const parentCrumbs: Breadcrumb[] = [];
-
-  if (pageMatch !== undefined && isRouteHandle(pageMatch.handle) && pageMatch.handle.parent) {
-    const { titleKey, PageName, path } = pageMatch.handle.parent;
-    parentCrumbs.push({
-      label: t(titleKey),
-      to: generatePath(path, pageMatch.params),
-      pageName: { PageName, params: pageMatch.params },
-    });
-  }
+  const parentCrumbs: Breadcrumb[] = parentCrumb ? [parentCrumb] : [];
 
   const isActiveItem = (candidate: NavItem): boolean => {
     return matchPath({ path: candidate.to, end: candidate.end ?? false }, pathname) !== null;

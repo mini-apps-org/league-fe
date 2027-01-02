@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
@@ -19,16 +19,21 @@ import { ScheduleEmpty } from './ScheduleEmpty';
 import { ScheduleLoadError } from './ScheduleLoadError';
 import { ScheduleSeason } from './ScheduleSeason';
 
+const SCHEDULE_VIEWS = ['week', 'team'] as const;
+
 interface DivisionSchedulePanelProps {
   session: Session;
   division: SessionSchedule;
   params: ScheduleParams;
+  // Beside the division's summary on a phone, where the page has no title row.
+  phoneAction?: ReactNode;
 }
 
 export const DivisionSchedulePanel = ({
   session,
   division,
   params,
+  phoneAction,
 }: DivisionSchedulePanelProps) => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
@@ -76,7 +81,14 @@ export const DivisionSchedulePanel = ({
     const schedule = scheduleQuery.data;
 
     if (schedule.state === 'NONE') {
-      return <ScheduleEmpty division={division} />;
+      return (
+        <ScheduleEmpty
+          division={division}
+          onGenerate={() => {
+            handleOpen('generate');
+          }}
+        />
+      );
     }
 
     const noPlayLine = getNoPlayLine(schedule);
@@ -89,8 +101,8 @@ export const DivisionSchedulePanel = ({
             {!isMobile && (
               <ToggleGroup
                 type="single"
-                variant="outline"
-                spacing={0}
+                spacing={0.5}
+                className="bg-muted p-0.75"
                 aria-label={t('schedule.view.label')}
                 value={params.view}
                 onValueChange={(view) => {
@@ -99,8 +111,15 @@ export const DivisionSchedulePanel = ({
                   }
                 }}
               >
-                <ToggleGroupItem value="week">{t('schedule.view.week')}</ToggleGroupItem>
-                <ToggleGroupItem value="team">{t('schedule.view.team')}</ToggleGroupItem>
+                {SCHEDULE_VIEWS.map((view) => (
+                  <ToggleGroupItem
+                    key={view}
+                    value={view}
+                    className="text-muted-foreground data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-sm dark:data-[state=on]:bg-accent"
+                  >
+                    {t(`schedule.view.${view}`)}
+                  </ToggleGroupItem>
+                ))}
               </ToggleGroup>
             )}
           </div>
@@ -135,15 +154,20 @@ export const DivisionSchedulePanel = ({
             </p>
           )}
         </div>
-        {isMobile && division.state === 'DRAFT' && canUpdate && (
-          <Button
-            variant="outline"
-            onClick={() => {
-              handleOpen('generate');
-            }}
-          >
-            {t('schedule.actions.settings')}
-          </Button>
+        {isMobile && (
+          <div className="flex flex-wrap gap-2 empty:hidden">
+            {division.state === 'DRAFT' && canUpdate && (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  handleOpen('generate');
+                }}
+              >
+                {t('schedule.actions.settings')}
+              </Button>
+            )}
+            {phoneAction}
+          </div>
         )}
         {(!isMobile || division.state !== 'PUBLISHED' || canCreate) && (
           <ScheduleActions division={division} onOpen={handleOpen} />

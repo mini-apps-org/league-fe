@@ -2,7 +2,7 @@ import { type ReactNode, useId } from 'react';
 import { Controller, type FieldError as FormFieldError, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import { ArrowLeftRight } from '@/components/icons';
+import { ArrowUpDown } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import {
   Field,
@@ -139,8 +139,13 @@ export const MatchFormFields = ({ options, weekLabel, teamNotice }: MatchFormFie
         {renderStartField('time')}
       </div>
       {renderTeamField('homeTeamId')}
-      <Button type="button" variant="outline" className="self-start" onClick={handleSwap}>
-        <ArrowLeftRight aria-hidden />
+      <Button
+        type="button"
+        variant="secondary"
+        className="self-center rounded-full text-primary-text"
+        onClick={handleSwap}
+      >
+        <ArrowUpDown aria-hidden />
         {t('schedule.form.swap')}
       </Button>
       {renderTeamField('awayTeamId')}
