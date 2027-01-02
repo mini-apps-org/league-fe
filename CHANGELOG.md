@@ -1,3 +1,15 @@
+## [TBD](https://github.com/mini-apps-org/league-fe/releases/tag/TBD) - 2027-01-XX
+
+- [#31](https://github.com/mini-apps-org/league-fe/pull/31)
+  - feat(schedule): view a division's season by week or by team at `/admin/sessions/:sessionId/schedule`, with its issues; needs the schedule endpoints from league-be #24
+  - feat(schedule): set session holidays, then generate, regenerate, discard or publish a draft season
+  - feat(schedule): add, edit and delete matches, with clash checks, a free team to pick, and a reason for rule breaks once published
+  - feat(schedule): show the schedule errors league-be sends, `409016` to `409024`
+  - feat(session): open the schedule from the sessions list, session page and division page; the session page shows its name and dates
+  - feat(header): breadcrumbs support a parent page; on phones, deeper pages show only the parent and the current page, and a page with a parent, such as the schedule, gets a back button instead
+  - style(schedule): match the Schedule artboards: view switch, past weeks, team grid codes, publish dialog, empty state and phone layout
+  - refactor(shared): move `ServerErrorAlert` from the session module to `src/shared/components/`
+
 ## [0.8.0](https://github.com/mini-apps-org/league-fe/releases/tag/0.8.0) - 2027-01-01
 
 - feat(match): update logic count innings

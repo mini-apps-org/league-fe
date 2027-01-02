@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
-import { Pencil, Trash2 } from '@/components/icons';
+import { CalendarDays, Pencil, Trash2 } from '@/components/icons';
 import { useHasPermission } from '@/modules/auth';
 import {
   type Column,
@@ -21,7 +21,7 @@ import { getSessionListParams, type SessionTableState } from '../hooks/useSessio
 import { useSessionPage } from '../services/session.hook';
 import type { Session } from '../services/session.type';
 import { SESSION_SORTS, SESSION_STATUSES, SESSION_TYPES } from '../utils/session-filters';
-import { getSessionPath } from '../utils/session-paths';
+import { getSessionPath, getSessionSchedulePath } from '../utils/session-paths';
 import { SessionCard } from './SessionCard';
 import { SessionStatusBadge } from './SessionStatusBadge';
 
@@ -42,6 +42,8 @@ export const SessionsList = ({
   onDelete,
 }: SessionsListProps) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const canReadSchedule = useHasPermission('schedule.read');
   const canUpdate = useHasPermission('session.update');
   const canDelete = useHasPermission('session.delete');
   const listParams = getSessionListParams(tableState);
@@ -51,6 +53,10 @@ export const SessionsList = ({
   const firstPageQuery = useSessionPage(listParams, { limit });
   const { q, filters } = tableState.params;
 
+  const getSessionHref = (session: Session): string => {
+    return canReadSchedule ? getSessionSchedulePath(session.id) : getSessionPath(session.id);
+  };
+
   const columns: Column<Session>[] = [
     {
       id: 'name',
@@ -58,7 +64,7 @@ export const SessionsList = ({
       sortKey: 'name',
       cell: (session) => (
         <>
-          <Link to={getSessionPath(session.id)} className="font-semibold hover:underline">
+          <Link to={getSessionHref(session)} className="font-semibold hover:underline">
             {session.name}
           </Link>
           <span className="block text-xs text-muted-foreground">
@@ -116,6 +122,15 @@ export const SessionsList = ({
   ];
 
   const rowActions: RowAction<Session>[] = [
+    {
+      id: 'schedule',
+      icon: CalendarDays,
+      isVisible: canReadSchedule,
+      getLabel: (session) => t('schedule.openLabel', { name: session.name }),
+      onSelect: async (session) => {
+        await navigate(getSessionSchedulePath(session.id));
+      },
+    },
     {
       id: 'edit',
       icon: Pencil,
@@ -192,8 +207,8 @@ export const SessionsList = ({
           rowActions={rowActions}
           getRowId={(session) => session.id}
           getRowLabel={(session) => session.name}
-          getRowHref={(session) => getSessionPath(session.id)}
-          renderCard={(session) => <SessionCard session={session} />}
+          getRowHref={getSessionHref}
+          renderCard={(session) => <SessionCard session={session} href={getSessionHref(session)} />}
         />
       </div>
     </DataTableProvider>

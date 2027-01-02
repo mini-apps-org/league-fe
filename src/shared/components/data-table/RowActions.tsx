@@ -40,9 +40,9 @@ export const RowActions = <T,>({ row, rowLabel, actions, layout }: RowActionsPro
             variant="ghost"
             size="icon"
             aria-label={getLabel(row)}
-            onClick={(event) => {
+            onClick={async (event) => {
               stopRowClick(event);
-              onSelect(row);
+              await onSelect(row);
             }}
           >
             <Icon aria-hidden />
@@ -68,8 +68,8 @@ export const RowActions = <T,>({ row, rowLabel, actions, layout }: RowActionsPro
           <DropdownMenuItem
             key={id}
             variant={tone === 'destructive' ? 'destructive' : 'default'}
-            onSelect={() => {
-              onSelect(row);
+            onSelect={async () => {
+              await onSelect(row);
             }}
           >
             <Icon aria-hidden />

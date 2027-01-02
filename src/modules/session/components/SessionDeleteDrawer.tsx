@@ -5,11 +5,11 @@ import { LoaderCircle, TriangleAlert } from '@/components/icons';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { DrawerClose, DrawerFooter } from '@/components/ui/drawer';
+import { ServerErrorAlert } from '@/shared/components/ServerErrorAlert';
 
 import { useDeleteSession } from '../services/session.hook';
 import type { Session } from '../services/session.type';
 import { ResponsiveDrawer } from './ResponsiveDrawer';
-import { ServerErrorAlert } from './ServerErrorAlert';
 
 interface DeleteSessionBodyProps {
   session: Session;

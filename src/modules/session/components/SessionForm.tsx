@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { LoaderCircle } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { DrawerClose, DrawerFooter } from '@/components/ui/drawer';
+import { ServerErrorAlert } from '@/shared/components/ServerErrorAlert';
 import { ERROR_CODE } from '@/shared/types/errors';
 import { isApiError } from '@/shared/utils/errors';
 
@@ -21,7 +22,6 @@ import {
   sessionFormSchema,
   type SessionFormValues,
 } from '../utils/session-form';
-import { ServerErrorAlert } from './ServerErrorAlert';
 import { SessionFormFields } from './SessionFormFields';
 
 interface SessionFormProps {

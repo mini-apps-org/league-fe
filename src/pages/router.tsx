@@ -5,6 +5,7 @@ import { RequirePermission, RequireRole } from '@/modules/auth';
 import { ROLE } from '@/modules/auth';
 import { DivisionPageName } from '@/modules/division';
 import { PlayerPageName } from '@/modules/player';
+import { SessionPageName } from '@/modules/session';
 import { TeamPageName } from '@/modules/team';
 import { AuditPage } from '@/pages/audit/audit.page';
 import { LoginPage } from '@/pages/auth/login.page';
@@ -25,6 +26,7 @@ import { PlayersPage } from '@/pages/player/players.page';
 import { ProfilePage } from '@/pages/profile/profile.page';
 import { SchedulePage } from '@/pages/schedule/schedule.page';
 import { SessionDetailPage } from '@/pages/session/session-detail.page';
+import { SessionSchedulePage } from '@/pages/session/session-schedule.page';
 import { SessionsPage } from '@/pages/session/sessions.page';
 import { TeamMatchDetailPage } from '@/pages/session/team-match-detail.page';
 import { StandingsPage } from '@/pages/standings/standings.page';
@@ -146,7 +148,19 @@ export const router = createBrowserRouter([
                   {
                     path: ROUTES.ADMIN_SESSION,
                     element: <SessionDetailPage />,
-                    handle: titled('admin.sessions.detailTitle'),
+                    handle: { ...titled('admin.sessions.detailTitle'), PageName: SessionPageName },
+                  },
+                  {
+                    path: ROUTES.ADMIN_SESSION_SCHEDULE,
+                    element: <SessionSchedulePage />,
+                    handle: {
+                      ...titled('schedule.title'),
+                      parent: {
+                        ...titled('admin.sessions.detailTitle'),
+                        PageName: SessionPageName,
+                        path: ROUTES.ADMIN_SESSION,
+                      },
+                    },
                   },
                   {
                     path: ROUTES.ADMIN_SESSION_MATCH,

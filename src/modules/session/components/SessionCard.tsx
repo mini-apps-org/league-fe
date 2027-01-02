@@ -4,20 +4,20 @@ import { Link } from 'react-router';
 import { formatDateRange } from '@/shared/utils/format';
 
 import type { Session } from '../services/session.type';
-import { getSessionPath } from '../utils/session-paths';
 import { SessionStatusBadge } from './SessionStatusBadge';
 
 interface SessionCardProps {
   session: Session;
+  href: string;
 }
 
-export const SessionCard = ({ session }: SessionCardProps) => {
+export const SessionCard = ({ session, href }: SessionCardProps) => {
   const { t } = useTranslation();
 
   return (
     <div className="flex flex-col gap-1.5">
       <span className="flex items-center justify-between gap-2">
-        <Link to={getSessionPath(session.id)} className="truncate font-semibold text-foreground">
+        <Link to={href} className="truncate font-semibold text-foreground">
           {session.name}
         </Link>
         <SessionStatusBadge status={session.status} />

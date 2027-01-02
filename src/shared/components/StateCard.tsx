@@ -1,10 +1,11 @@
 import { cn } from 'cn';
 import type { ComponentType, ReactNode } from 'react';
 
-export type StateCardTone = 'neutral' | 'highlight' | 'destructive';
+export type StateCardTone = 'neutral' | 'primary' | 'highlight' | 'destructive';
 
 const ICON_TILE_CLASS: Record<StateCardTone, string> = {
   neutral: 'bg-muted text-muted-foreground',
+  primary: 'bg-primary-soft text-primary',
   highlight: 'bg-highlight-soft text-highlight-soft-foreground',
   destructive: 'bg-destructive-soft text-destructive-soft-foreground',
 };

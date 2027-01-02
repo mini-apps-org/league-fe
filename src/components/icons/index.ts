@@ -5,6 +5,7 @@ export {
   ArrowLeft,
   ArrowLeftRight,
   ArrowRightLeft,
+  ArrowUpDown,
   Bold,
   CalendarDays,
   CalendarOff,
