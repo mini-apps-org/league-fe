@@ -708,7 +708,9 @@
         "nameTooLong": "Use 100 characters or fewer.",
         "divisionId": "Paste the division's full ID.",
         "id": "Paste the full ID, or leave it empty.",
-        "targetTeam": "Choose the team to move to."
+        "targetTeam": "Choose the team to move to.",
+        "memberIdRequired": "Enter the member ID.",
+        "memberNotFound": "No player has this member ID."
       },
       "venueLocked": "The venue can't be changed here."
     },
@@ -790,8 +792,8 @@
     "addPlayer": {
       "title": "Add player",
       "description": "To {{team}} in this division.",
-      "playerId": "Player ID",
-      "playerIdHint": "A player can be on only one team per division.",
+      "memberId": "Member ID",
+      "memberIdHint": "The ID shown in the Players list. A player can be on only one team per division.",
       "submit": "Add to roster",
       "success": "{{name}} added to {{team}}."
     },

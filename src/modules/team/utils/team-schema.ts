@@ -17,6 +17,8 @@ export const TEAM_FORM_ERRORS = [
   'divisionId',
   'id',
   'targetTeam',
+  'memberIdRequired',
+  'memberNotFound',
 ] as const;
 
 export type TeamFormError = (typeof TEAM_FORM_ERRORS)[number];
@@ -58,11 +60,12 @@ export const editTeamSchema = z.object({
 
 export type EditTeamValues = z.infer<typeof editTeamSchema>;
 
-export const playerIdSchema = z.object({
-  player_id: z.string().trim().refine(isUUID, { error: 'id' }),
+// Only presence is checked: member IDs from before league-be generated them have no fixed format.
+export const addPlayerSchema = z.object({
+  member_id: z.string().trim().min(1, { error: 'memberIdRequired' }),
 });
 
-export type PlayerIdValues = z.infer<typeof playerIdSchema>;
+export type AddPlayerValues = z.infer<typeof addPlayerSchema>;
 
 export const divisionIdSchema = z.object({
   division_id: z.string().trim().refine(isUUID, { error: 'divisionId' }),

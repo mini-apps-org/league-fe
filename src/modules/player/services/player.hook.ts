@@ -124,6 +124,20 @@ export const useAddPlayerToTeam = (): UseMutationResult<
   });
 };
 
+// A lookup on submit, so a mutation: it runs once per submit and always asks the server.
+// Null when no player has that member ID.
+export const useFindPlayerByMemberId = (): UseMutationResult<
+  PlayerListItem | null,
+  ApiRequestError,
+  string
+> => {
+  return useMutation<PlayerListItem | null, ApiRequestError, string>({
+    mutationFn: (memberId) => {
+      return PlayersAPI.fetchPlayerByMemberId(memberId);
+    },
+  });
+};
+
 export const usePlayers = (
   params: PlayerListParams,
 ): UseInfiniteQueryResult<InfiniteData<ApiPage<PlayerListItem>>> => {
