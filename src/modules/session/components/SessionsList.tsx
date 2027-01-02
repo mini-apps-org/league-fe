@@ -53,6 +53,10 @@ export const SessionsList = ({
   const firstPageQuery = useSessionPage(listParams, { limit });
   const { q, filters } = tableState.params;
 
+  const getSessionHref = (session: Session): string => {
+    return canReadSchedule ? getSessionSchedulePath(session.id) : getSessionPath(session.id);
+  };
+
   const columns: Column<Session>[] = [
     {
       id: 'name',
@@ -60,7 +64,7 @@ export const SessionsList = ({
       sortKey: 'name',
       cell: (session) => (
         <>
-          <Link to={getSessionPath(session.id)} className="font-semibold hover:underline">
+          <Link to={getSessionHref(session)} className="font-semibold hover:underline">
             {session.name}
           </Link>
           <span className="block text-xs text-muted-foreground">
@@ -203,8 +207,8 @@ export const SessionsList = ({
           rowActions={rowActions}
           getRowId={(session) => session.id}
           getRowLabel={(session) => session.name}
-          getRowHref={(session) => getSessionPath(session.id)}
-          renderCard={(session) => <SessionCard session={session} />}
+          getRowHref={getSessionHref}
+          renderCard={(session) => <SessionCard session={session} href={getSessionHref(session)} />}
         />
       </div>
     </DataTableProvider>
