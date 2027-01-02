@@ -47,7 +47,7 @@ error copy, sort parsing) in `utils/team-*.ts` and `utils/roster-sort.ts`.
 | `RosterTable` / `RosterCards`       | Desktop table with sortable headers / mobile cards. Both share `RosterListProps`                       |
 | `PlayerActionsMenu`                 | Per-player ⋮ menu: make captain, transfer, remove                                                      |
 | `RosterHistory`                     | History tab: joins, leaves and transfers for this division                                             |
-| `AddPlayerDrawer`                   | Add a player to the roster by player ID                                                                |
+| `AddPlayerDrawer`                   | Add a player to the roster by member ID                                                                |
 | `TransferPlayerDrawer`              | Move a player to another team in the same division                                                     |
 | `RemovePlayerDrawer`                | Take a player off the roster                                                                           |
 | `ConfirmRosterDrawer`               | `PATCH …/confirm`. A rule failure shows one translated message (`getConfirmRosterErrorMessage`)        |
@@ -94,7 +94,7 @@ themselves.
 
 ## Known gaps
 
-- `AddPlayerDrawer` takes a player ID, not a name search (waits on `GET /players`).
+- `AddPlayerDrawer` takes an exact member ID, not a name search.
 - The roster has no fee or skill filter, because league-be doesn't support them yet. Filtering on
   the client would be wrong with cursor paging.
 - `RosterPage` and `TeamSettingsPage` in `pages/team/` are still "coming soon" stubs.

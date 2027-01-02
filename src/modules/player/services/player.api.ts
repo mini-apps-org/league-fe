@@ -1,5 +1,6 @@
 import { BaseAPI } from '@/shared/services/api.base';
 import type { ApiEnvelope, ApiPage } from '@/shared/types/api';
+import { FIRST_PAGE_CURSOR } from '@/shared/utils/paging';
 
 import { PLAYER_ENDPOINTS } from './player.endpoint';
 import type {
@@ -22,6 +23,14 @@ class BasePlayersAPI extends BaseAPI {
     const { data } = await this.get<ApiEnvelope<Player>>(`${PLAYER_ENDPOINTS.PLAYERS}/${playerId}`);
 
     return data;
+  }
+
+  // `q` matches member IDs by prefix and names too, so only an exact member ID counts. Sorted by
+  // member ID, the exact match comes before the longer IDs it is a prefix of.
+  async fetchPlayerByMemberId(memberId: string): Promise<PlayerListItem | null> {
+    const { data } = await this.fetchPlayers({ q: memberId, sort: 'member_id' }, FIRST_PAGE_CURSOR);
+
+    return data.find((player) => player.member_id === memberId) ?? null;
   }
 
   // A 409 when the member ID is already taken.

@@ -708,7 +708,9 @@
         "nameTooLong": "Tối đa 100 ký tự.",
         "divisionId": "Dán ID đầy đủ của bảng đấu.",
         "id": "Dán ID đầy đủ hoặc để trống.",
-        "targetTeam": "Chọn đội muốn chuyển đến."
+        "targetTeam": "Chọn đội muốn chuyển đến.",
+        "memberIdRequired": "Nhập mã hội viên.",
+        "memberNotFound": "Không có cơ thủ nào dùng mã hội viên này."
       },
       "venueLocked": "Không thể đổi địa điểm ở đây."
     },
@@ -790,8 +792,8 @@
     "addPlayer": {
       "title": "Thêm cơ thủ",
       "description": "Vào {{team}} trong bảng đấu này.",
-      "playerId": "ID cơ thủ",
-      "playerIdHint": "Mỗi cơ thủ chỉ ở một đội trong một bảng đấu.",
+      "memberId": "Mã hội viên",
+      "memberIdHint": "Mã hiện trong danh sách cơ thủ. Mỗi cơ thủ chỉ ở một đội trong một bảng đấu.",
       "submit": "Thêm vào danh sách",
       "success": "Đã thêm {{name}} vào {{team}}."
     },
